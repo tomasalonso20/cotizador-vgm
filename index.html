@@ -4,8 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cotizador Comercial VGM Pro | VGM Herramientas y Soluciones SpA</title>
-  <!-- Librería SheetJS para exportar a Excel (.xlsx) real con fórmulas -->
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- ExcelJS: genera archivos .xlsx corporativos con estilos, bordes, colores, imágenes y fórmulas -->
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+  <!-- jsPDF + AutoTable: genera archivos .pdf descargables reales (funciona dentro de Google Sites iframe) -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
   <!-- Base de datos local generada desde el catálogo PDF -->
   <script src="catalogo_data.js"></script>
   <style>
@@ -115,9 +118,15 @@
       cursor: pointer;
       border: 1px solid transparent;
       transition: all 0.15s ease;
+      text-decoration: none;
     }
 
-    .btn:active {
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .btn:active:not(:disabled) {
       transform: translateY(1px);
     }
 
@@ -125,7 +134,7 @@
       background: var(--vgm-yellow);
       color: #111827;
     }
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--vgm-yellow-dark);
       color: #fff;
     }
@@ -134,7 +143,7 @@
       background: var(--vgm-dark);
       color: #fff;
     }
-    .btn-dark:hover {
+    .btn-dark:hover:not(:disabled) {
       background: #374151;
     }
 
@@ -142,8 +151,16 @@
       background: var(--green);
       color: #fff;
     }
-    .btn-success:hover {
+    .btn-success:hover:not(:disabled) {
       background: #047857;
+    }
+
+    .btn-danger {
+      background: var(--red);
+      color: #fff;
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: #b91c1c;
     }
 
     .btn-outline {
@@ -151,9 +168,19 @@
       color: var(--text-main);
       border-color: #d1d5db;
     }
-    .btn-outline:hover {
+    .btn-outline:hover:not(:disabled) {
       background: #f9fafb;
       border-color: #9ca3af;
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e5e7eb;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .btn-ghost-light:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
     }
 
     .btn-danger-ghost {
@@ -161,7 +188,7 @@
       color: var(--red);
       padding: 4px 8px;
     }
-    .btn-danger-ghost:hover {
+    .btn-danger-ghost:hover:not(:disabled) {
       background: #fee2e2;
     }
 
@@ -203,6 +230,7 @@
       margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
+      gap: 10px;
     }
 
     .card-title {
@@ -598,7 +626,7 @@
       max-width: 560px;
       width: 100%;
       padding: 20px;
-      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
     }
 
     .modal-header {
@@ -610,11 +638,18 @@
       border-bottom: 1px solid var(--border);
     }
 
+    .modal-body-text {
+      font-size: 0.9rem;
+      color: #374151;
+      white-space: pre-line;
+      line-height: 1.5;
+    }
+
     .modal-footer {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
     /* TOAST NOTIFICACIÓN */
@@ -637,163 +672,14 @@
       z-index: 999;
     }
 
+    .toast.error {
+      border-left-color: #ef4444;
+      background: #7f1d1d;
+    }
+
     .toast.show {
       opacity: 1;
       transform: translateY(0);
-    }
-
-    /* =========================================================================
-       ESTILOS DE IMPRESIÓN / PDF CORPORATIVO (HOMOLOGADO A PORTAL VGMHS)
-       ========================================================================= */
-    #print-area {
-      display: none;
-    }
-
-    @media print {
-      @page {
-        size: letter portrait;
-        margin: 12mm 14mm;
-      }
-
-      body {
-        background: #fff !important;
-        color: #111827 !important;
-        font-size: 9.5pt;
-      }
-
-      .topbar,
-      .container,
-      .modal-backdrop,
-      .toast {
-        display: none !important;
-      }
-
-      #print-area {
-        display: block !important;
-        width: 100%;
-      }
-
-      .pdf-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        margin-bottom: 12px;
-      }
-
-      .pdf-logo-block img {
-        height: 54px;
-        width: auto;
-        margin-bottom: 6px;
-      }
-
-      .pdf-company-info {
-        font-size: 8.5pt;
-        color: #374151;
-        line-height: 1.35;
-      }
-
-      .pdf-company-info strong {
-        font-size: 9.5pt;
-        color: #111827;
-      }
-
-      .pdf-folio-block {
-        text-align: right;
-      }
-
-      .pdf-folio-title {
-        font-size: 16pt;
-        font-weight: 800;
-        color: #111827;
-        letter-spacing: 0.4px;
-      }
-
-      .pdf-folio-dates {
-        font-size: 8.5pt;
-        color: #4b5563;
-        margin-top: 4px;
-        line-height: 1.4;
-      }
-
-      .pdf-client-box {
-        margin: 10px 0 12px;
-        font-size: 9pt;
-        line-height: 1.45;
-      }
-
-      .pdf-intro {
-        margin-bottom: 8px;
-        font-size: 9pt;
-      }
-
-      table.pdf-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 8.3pt;
-        margin-bottom: 12px;
-      }
-
-      table.pdf-table th {
-        background-color: #f3f4f6 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-        border: 1px solid #9ca3af;
-        padding: 6px 5px;
-        font-weight: 700;
-        text-align: center;
-      }
-
-      table.pdf-table td {
-        border: 1px solid #9ca3af;
-        padding: 5px 6px;
-        vertical-align: middle;
-      }
-
-      table.pdf-table tr {
-        break-inside: avoid;
-      }
-
-      .pdf-img-cell {
-        text-align: center;
-        width: 72px;
-      }
-
-      .pdf-img-cell img {
-        max-width: 64px;
-        max-height: 64px;
-        object-fit: contain;
-      }
-
-      .pdf-total-row td {
-        background-color: #f3f4f6 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-        font-weight: 800;
-        font-size: 9pt;
-      }
-
-      .pdf-conditions {
-        margin-top: 10px;
-        font-size: 8.8pt;
-        line-height: 1.45;
-        break-inside: avoid;
-      }
-
-      .pdf-signature {
-        margin-top: 14px;
-        font-size: 9pt;
-        line-height: 1.4;
-        break-inside: avoid;
-      }
-
-      .pdf-footer-line {
-        margin-top: 22px;
-        padding-top: 6px;
-        border-top: 1px solid #e5e7eb;
-        text-align: center;
-        font-size: 8pt;
-        color: #6b7280;
-      }
     }
   </style>
 </head>
@@ -814,8 +700,9 @@
       <button class="btn btn-outline btn-sm" onclick="abrirModalImportar()">📋 Pegar Lista Rápida</button>
       <button class="btn btn-outline btn-sm" onclick="abrirModalManual()">➕ Ítem Fuera Catálogo</button>
       <button class="btn btn-outline btn-sm" onclick="copiarParaPortal()">📑 Copiar p/ Portal</button>
-      <button class="btn btn-success btn-sm" onclick="exportarExcel()">📊 Descargar Excel</button>
-      <button class="btn btn-primary btn-sm" onclick="generarPDF()">🖨️ Generar PDF</button>
+      <button id="btn-excel" class="btn btn-success btn-sm" onclick="exportarExcel()">📊 Descargar Excel</button>
+      <button id="btn-pdf" class="btn btn-primary btn-sm" onclick="generarPDF()">📄 Descargar PDF</button>
+      <a id="btn-standalone" class="btn btn-ghost-light btn-sm" href="#" target="_blank" rel="noopener" title="Abrir en pestaña nueva">↗ Pantalla completa</a>
     </div>
   </header>
 
@@ -880,6 +767,31 @@
           </div>
 
           <div class="input-group">
+            <label>RUT Empresa (Opcional)</label>
+            <input type="text" id="client-rut" placeholder="Ej: 78.511.870-7" />
+          </div>
+
+          <div class="input-group span-2">
+            <label>Nombre / Cliente / Razón Social</label>
+            <input type="text" id="client-name" placeholder="Ej: EMPRESA DE TRANSPORTE DE PASAJEROS QUILICAL SPA" />
+          </div>
+
+          <div class="input-group">
+            <label>Contacto (Sr. / Srta.)</label>
+            <input type="text" id="client-contact" placeholder="Ej: Peter Henríquez" />
+          </div>
+
+          <div class="input-group">
+            <label>Correo Electrónico</label>
+            <input type="email" id="client-email" placeholder="cliente@empresa.cl" />
+          </div>
+
+          <div class="input-group span-2">
+            <label>Dirección / Sucursal Despacho</label>
+            <input type="text" id="client-dispatch" placeholder="Ej: Taller central - Quinta Normal" />
+          </div>
+
+          <div class="input-group span-2">
             <label>Condición de Pago</label>
             <input
               type="text"
@@ -895,29 +807,12 @@
             </datalist>
           </div>
 
-          <div class="input-group span-2">
-            <label>Nombre / Cliente / Razón Social</label>
-            <input type="text" id="client-name" placeholder="Ej: EMPRESA DE TRANSPORTE DE PASAJEROS QUILICAL SPA" />
-          </div>
-
           <div class="input-group">
-            <label>RUT Empresa (Opcional)</label>
-            <input type="text" id="client-rut" placeholder="Ej: 78.511.870-7" />
-          </div>
-
-          <div class="input-group">
-            <label>Contacto (Sr. / Srta.)</label>
-            <input type="text" id="client-contact" placeholder="Ej: Peter Henríquez" />
-          </div>
-
-          <div class="input-group">
-            <label>Correo Electrónico</label>
-            <input type="email" id="client-email" placeholder="cliente@empresa.cl" />
-          </div>
-
-          <div class="input-group">
-            <label>Dirección / Sucursal Despacho</label>
-            <input type="text" id="client-dispatch" placeholder="Ej: Taller central - Quinta Normal" />
+            <label>Incluir fotos en PDF y Excel</label>
+            <select id="include-images">
+              <option value="yes">Sí, incrustar fotos</option>
+              <option value="no">No, solo texto</option>
+            </select>
           </div>
 
           <div class="input-group span-3">
@@ -983,9 +878,6 @@
       </section>
     </div>
   </main>
-
-  <!-- ÁREA OCULTA SOLO PARA GENERACIÓN DE PDF LIMPIO -->
-  <div id="print-area"></div>
 
   <!-- MODAL: AGREGAR ÍTEM FUERA DE CATÁLOGO -->
   <div id="modal-manual" class="modal-backdrop">
@@ -1058,6 +950,18 @@
     </div>
   </div>
 
+  <!-- MODAL: AVISOS Y CONFIRMACIONES PROPIAS (reemplaza alert/confirm bloqueados en Google Sites) -->
+  <div id="modal-dialog" class="modal-backdrop" onclick="cerrarModal('modal-dialog')">
+    <div class="modal" style="max-width: 440px;" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <strong id="dialog-title">Aviso</strong>
+        <button class="btn btn-danger-ghost btn-sm" onclick="cerrarModal('modal-dialog')">✕</button>
+      </div>
+      <div id="dialog-message" class="modal-body-text"></div>
+      <div class="modal-footer" id="dialog-footer"></div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script>
@@ -1067,6 +971,7 @@
     let CATALOGO = [];
     let MAPA_CODIGO = new Map();
     let CARRITO = [];
+    const IMAGE_CACHE = new Map();
 
     const CLP = new Intl.NumberFormat("es-CL", {
       style: "currency",
@@ -1078,12 +983,37 @@
       return CLP.format(Math.round(val || 0));
     }
 
-    function showToast(msg) {
+    function showToast(msg, isError = false) {
       const el = document.getElementById("toast");
       el.textContent = msg;
+      el.classList.toggle("error", Boolean(isError));
       el.classList.add("show");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 3600);
+    }
+
+    function mostrarAviso(titulo, mensaje) {
+      document.getElementById("dialog-title").textContent = titulo;
+      document.getElementById("dialog-message").textContent = mensaje;
+      const footer = document.getElementById("dialog-footer");
+      footer.innerHTML = `<button class="btn btn-primary btn-sm" onclick="cerrarModal('modal-dialog')">Entendido</button>`;
+      document.getElementById("modal-dialog").classList.add("open");
+    }
+
+    function confirmarAccion(titulo, mensaje, textoConfirmar, onConfirm) {
+      document.getElementById("dialog-title").textContent = titulo;
+      document.getElementById("dialog-message").textContent = mensaje;
+      const footer = document.getElementById("dialog-footer");
+      footer.innerHTML = `
+        <button class="btn btn-outline btn-sm" id="dlg-cancel">Cancelar</button>
+        <button class="btn btn-danger btn-sm" id="dlg-ok">${escapeHTML(textoConfirmar)}</button>
+      `;
+      document.getElementById("dlg-cancel").onclick = () => cerrarModal("modal-dialog");
+      document.getElementById("dlg-ok").onclick = () => {
+        cerrarModal("modal-dialog");
+        onConfirm();
+      };
+      document.getElementById("modal-dialog").classList.add("open");
     }
 
     function normalizarTexto(str) {
@@ -1103,11 +1033,90 @@
         .replace(/"/g, "&quot;");
     }
 
+    function limpiarNombreArchivo(str) {
+      return (str || "cliente")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-zA-Z0-9_-]+/g, "_")
+        .replace(/^_+|_+$/g, "")
+        .slice(0, 32) || "cliente";
+    }
+
+    function descargarBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 1500);
+    }
+
+    // Convierte logo.jpg o imagenes/*.webp a PNG dataURL (con fondo blanco) + dimensiones reales
+    function cargarImagenPNG(src, maxPx = 320) {
+      if (!src) return Promise.resolve(null);
+      const cacheKey = `${src}|${maxPx}`;
+      if (IMAGE_CACHE.has(cacheKey)) return Promise.resolve(IMAGE_CACHE.get(cacheKey));
+
+      return new Promise(resolve => {
+        const img = new Image();
+        if (window.location.protocol !== "file:") {
+          img.crossOrigin = "anonymous";
+        }
+        img.onload = () => {
+          try {
+            const natW = img.naturalWidth || 1;
+            const natH = img.naturalHeight || 1;
+            const scale = Math.min(1, maxPx / Math.max(natW, natH));
+            const w = Math.max(1, Math.round(natW * scale));
+            const h = Math.max(1, Math.round(natH * scale));
+
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+
+            const dataUrl = canvas.toDataURL("image/png");
+            const result = { dataUrl, width: w, height: h };
+            IMAGE_CACHE.set(cacheKey, result);
+            resolve(result);
+          } catch (e) {
+            resolve(null);
+          }
+        };
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    function ajustarProporcion(natW, natH, maxW, maxH) {
+      const ratio = Math.min(maxW / (natW || 1), maxH / (natH || 1));
+      return { w: natW * ratio, h: natH * ratio };
+    }
+
+    function estimarLineasTexto(texto, charsPorLinea) {
+      const str = (texto || "").toString();
+      if (!str) return 1;
+      return str.split(/\r?\n/).reduce((acc, linea) => {
+        return acc + Math.max(1, Math.ceil(linea.length / charsPorLinea));
+      }, 0);
+    }
+
     // =========================================================================
     // INICIALIZACIÓN DEL CATÁLOGO Y PERSISTENCIA LOCAL
     // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
       const statusEl = document.getElementById("db-status");
+      const standaloneLink = document.getElementById("btn-standalone");
+      if (standaloneLink) {
+        standaloneLink.href = window.location.href;
+      }
 
       if (Array.isArray(window.CATALOGO_VGM) && window.CATALOGO_VGM.length > 0) {
         CATALOGO = window.CATALOGO_VGM;
@@ -1129,7 +1138,6 @@
       document.getElementById("filter-brand").addEventListener("change", ejecutarBusqueda);
       document.getElementById("filter-img").addEventListener("change", ejecutarBusqueda);
 
-      // Guardar automáticamente cambios en campos del encabezado
       [
         "quote-number",
         "quote-validity-days",
@@ -1141,7 +1149,8 @@
         "client-dispatch",
         "quote-notes",
         "global-discount",
-        "promo-mode"
+        "promo-mode",
+        "include-images"
       ].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener("change", guardarEstadoLocal);
@@ -1177,6 +1186,7 @@
         notes: document.getElementById("quote-notes").value,
         globalDiscount: document.getElementById("global-discount").value,
         promoMode: document.getElementById("promo-mode").checked,
+        includeImages: document.getElementById("include-images").value,
         carrito: CARRITO
       };
       try {
@@ -1200,6 +1210,7 @@
         if (s.notes) document.getElementById("quote-notes").value = s.notes;
         if (s.globalDiscount !== undefined) document.getElementById("global-discount").value = s.globalDiscount;
         if (s.promoMode !== undefined) document.getElementById("promo-mode").checked = s.promoMode;
+        if (s.includeImages) document.getElementById("include-images").value = s.includeImages;
         if (Array.isArray(s.carrito)) CARRITO = s.carrito;
       } catch (e) {}
     }
@@ -1352,17 +1363,19 @@
 
     function vaciarCarrito() {
       if (CARRITO.length === 0) return;
-      if (confirm("¿Seguro que deseas quitar todos los productos de esta cotización?")) {
-        CARRITO = [];
-        renderCarrito();
-      }
+      confirmarAccion(
+        "Vaciar ítems",
+        "¿Seguro que deseas quitar todos los productos de esta cotización?",
+        "Sí, vaciar",
+        () => {
+          CARRITO = [];
+          renderCarrito();
+          showToast("Cotización vaciada");
+        }
+      );
     }
 
-    function nuevaCotizacion() {
-      if (CARRITO.length > 0 && !confirm("¿Iniciar una cotización nueva? Se limpiarán los ítems actuales y se incrementará el folio.")) {
-        return;
-      }
-      // Incrementar folio automático (ej. E-0027 -> E-0028)
+    function ejecutarNuevaCotizacion() {
       const folioInput = document.getElementById("quote-number");
       const match = folioInput.value.match(/^(.*?)(\d+)$/);
       if (match) {
@@ -1382,6 +1395,19 @@
       showToast(`Nueva cotización ${folioInput.value} lista`);
     }
 
+    function nuevaCotizacion() {
+      if (CARRITO.length > 0) {
+        confirmarAccion(
+          "Nueva Cotización",
+          "Se limpiarán los ítems y datos del cliente actuales y se incrementará el folio. ¿Continuar?",
+          "Iniciar nueva",
+          ejecutarNuevaCotizacion
+        );
+      } else {
+        ejecutarNuevaCotizacion();
+      }
+    }
+
     function renderCarrito() {
       const promoMode = document.getElementById("promo-mode").checked;
       const thead = document.getElementById("quote-thead");
@@ -1389,7 +1415,6 @@
 
       document.getElementById("items-count-badge").textContent = CARRITO.length;
 
-      // Encabezado dinámico según Modo Estándar o Modo Promoción
       thead.innerHTML = `
         <tr>
           <th style="width: 60px; text-align: center;">Img</th>
@@ -1506,7 +1531,7 @@
       const qty = Math.max(1, parseInt(document.getElementById("man-qty").value, 10) || 1);
 
       if (!desc) {
-        alert("Ingresa la descripción del producto.");
+        mostrarAviso("Falta información", "Ingresa la descripción técnica del producto.");
         return;
       }
 
@@ -1535,10 +1560,9 @@
       const texto = document.getElementById("bulk-text").value;
       const lineas = texto.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       let agregados = 0;
-      let noEncontrados = [];
+      const noEncontrados = [];
 
       lineas.forEach(linea => {
-        // Acepta formatos como: "YT14421 3", "YT14421;3", "YT14421, 3", "YT14421"
         const partes = linea.split(/[\s,;|\t]+/).filter(Boolean);
         const cod = partes[0].toUpperCase();
         const cant = partes.length > 1 ? parseInt(partes[partes.length - 1], 10) || 1 : 1;
@@ -1553,16 +1577,19 @@
 
       cerrarModal("modal-import");
       if (noEncontrados.length > 0) {
-        alert(`Se agregaron ${agregados} códigos.\nNo se encontraron en lista: ${noEncontrados.join(", ")}`);
+        mostrarAviso(
+          "Carga rápida completada",
+          `Se agregaron ${agregados} códigos.\n\nNo se encontraron en la lista de precios:\n${noEncontrados.join(", ")}`
+        );
       } else {
         showToast(`${agregados} productos cargados a la cotización`);
       }
     }
 
     // =========================================================================
-    // FECHAS SANTIAGO CHILE
+    // DATOS Y FECHAS DE LA COTIZACIÓN
     // =========================================================================
-    function obtenerFechasCotizacion() {
+    function obtenerDatosEncabezado() {
       const dias = Math.max(1, parseInt(document.getElementById("quote-validity-days").value, 10) || 10);
       const ahora = new Date();
       const vence = new Date(ahora.getTime() + dias * 24 * 60 * 60 * 1000);
@@ -1577,6 +1604,16 @@
       };
 
       return {
+        folio: document.getElementById("quote-number").value.trim() || "E-0000",
+        cliente: document.getElementById("client-name").value.trim() || "Cliente por confirmar",
+        rut: document.getElementById("client-rut").value.trim(),
+        contacto: document.getElementById("client-contact").value.trim(),
+        correo: document.getElementById("client-email").value.trim(),
+        despacho: document.getElementById("client-dispatch").value.trim() || "Por confirmar",
+        condicion: document.getElementById("quote-payment").value.trim() || "Stock, despacho y condiciones de pago sujetos a confirmación.",
+        notas: document.getElementById("quote-notes").value.trim(),
+        promoMode: document.getElementById("promo-mode").checked,
+        includeImages: document.getElementById("include-images").value === "yes",
         dias,
         emision: fmt(ahora),
         vencimiento: fmt(vence),
@@ -1589,273 +1626,870 @@
     // =========================================================================
     function copiarParaPortal() {
       if (CARRITO.length === 0) {
-        alert("Agrega al menos un producto antes de copiar.");
+        mostrarAviso("Cotización vacía", "Agrega al menos un producto antes de copiar.");
         return;
       }
       const filas = ["CÓDIGO\tMARCA\tCANT.\tPRECIO UNIT. NETO\tTOTAL NETO"];
       CARRITO.forEach(it => {
         filas.push(`${it.codigo}\t${it.marca}\t${it.cantidad}\t${it.precio_unitario}\t${it.precio_unitario * it.cantidad}`);
       });
-      navigator.clipboard.writeText(filas.join("\n")).then(() => {
-        showToast("Tabla copiada al portapapeles (lista para pegar)");
-      });
-    }
+      const texto = filas.join("\n");
 
-    // =========================================================================
-    // EXPORTACIÓN 2: GENERAR PDF CORPORATIVO CON IMÁGENES
-    // =========================================================================
-    function generarPDF() {
-      if (CARRITO.length === 0) {
-        alert("Agrega al menos un producto para generar el PDF.");
-        return;
-      }
-
-      const folio = document.getElementById("quote-number").value.trim() || "E-0000";
-      const cliente = document.getElementById("client-name").value.trim() || "Cliente por confirmar";
-      const rut = document.getElementById("client-rut").value.trim();
-      const contacto = document.getElementById("client-contact").value.trim();
-      const correo = document.getElementById("client-email").value.trim();
-      const despacho = document.getElementById("client-dispatch").value.trim() || "Por confirmar";
-      const condicion = document.getElementById("quote-payment").value.trim();
-      const notas = document.getElementById("quote-notes").value.trim();
-      const promoMode = document.getElementById("promo-mode").checked;
-      const fechas = obtenerFechasCotizacion();
-
-      let totalNeto = 0;
-      let totalLista = 0;
-
-      const rowsHtml = CARRITO.map(it => {
-        const subNeto = it.precio_unitario * it.cantidad;
-        const ivaFila = Math.round(subNeto * 0.19);
-        const totFila = subNeto + ivaFila;
-        totalNeto += subNeto;
-        totalLista += it.precio_lista * it.cantidad;
-
-        const imgTag = it.imagen
-          ? `<img src="${escapeHTML(it.imagen)}" alt="" onerror="this.style.display='none'" />`
-          : "";
-
-        return `
-          <tr>
-            <td style="text-align:center;font-weight:700;">${escapeHTML(it.codigo)}</td>
-            <td style="text-align:center;">${escapeHTML(it.marca)}</td>
-            <td style="white-space:pre-line;">${escapeHTML(it.descripcion)}</td>
-            <td class="pdf-img-cell">${imgTag}</td>
-            ${promoMode ? `<td style="text-align:right;color:#6b7280;text-decoration:line-through;">${formatCLP(it.precio_lista)}</td>` : ""}
-            ${promoMode ? `<td style="text-align:center;font-weight:700;color:#059669;">${it.descuento}%</td>` : ""}
-            <td style="text-align:right;">${formatCLP(it.precio_unitario)}</td>
-            <td style="text-align:center;">${it.cantidad}</td>
-            <td style="text-align:right;">${formatCLP(subNeto)}</td>
-            <td style="text-align:right;">${formatCLP(ivaFila)}</td>
-            <td style="text-align:right;font-weight:700;">${formatCLP(totFila)}</td>
-          </tr>
-        `;
-      }).join("");
-
-      const totalIva = Math.round(totalNeto * 0.19);
-      const totalFinal = totalNeto + totalIva;
-      const ahorroTotal = Math.max(0, totalLista - totalNeto);
-      const colspanTotal = promoMode ? 8 : 6;
-
-      const printArea = document.getElementById("print-area");
-      printArea.innerHTML = `
-        <div class="pdf-header">
-          <div class="pdf-logo-block">
-            <img src="logo.jpg" alt="VGM" onerror="this.style.display='none'" />
-            <div class="pdf-company-info">
-              <strong>VGM HERRAMIENTAS Y SOLUCIONES SpA</strong><br>
-              RUT 76.834.968-1 | Chopin 2848, San Joaquín, Santiago<br>
-              +56 9 7397 7696 | ventas@vgmhs.cl
-            </div>
-          </div>
-
-          <div class="pdf-folio-block">
-            <div class="pdf-folio-title">COTIZACIÓN ${escapeHTML(folio)}</div>
-            <div class="pdf-folio-dates">
-              Emisión: ${fechas.emision} (Santiago)<br>
-              Vigente hasta: ${fechas.vencimiento}
-            </div>
-          </div>
-        </div>
-
-        <div class="pdf-client-box">
-          <strong>Cliente / Razón social:</strong> ${escapeHTML(cliente)}${rut ? ` · RUT ${escapeHTML(rut)}` : ""}<br>
-          ${contacto ? `<strong>Atención:</strong> ${escapeHTML(contacto)}<br>` : ""}
-          ${correo ? `${escapeHTML(correo)}<br>` : ""}
-          <strong>Despacho:</strong> ${escapeHTML(despacho)}
-        </div>
-
-        <div class="pdf-intro">
-          En atención a su solicitud, tenemos el agrado de presentar nuestra propuesta. Precios en CLP.
-        </div>
-
-        <table class="pdf-table">
-          <thead>
-            <tr>
-              <th>Código</th>
-              <th>Marca</th>
-              <th>Descripción</th>
-              <th>Imagen</th>
-              ${promoMode ? "<th>Precio<br>Lista</th>" : ""}
-              ${promoMode ? "<th>Desc.</th>" : ""}
-              <th>Precio<br>unitario<br>neto</th>
-              <th>Cant.</th>
-              <th>Total<br>neto</th>
-              <th>IVA</th>
-              <th>Total con<br>IVA</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rowsHtml}
-            <tr class="pdf-total-row">
-              <td colspan="${colspanTotal}" style="text-align:right;">TOTAL CLP</td>
-              <td style="text-align:right;">${formatCLP(totalNeto)}</td>
-              <td style="text-align:right;">${formatCLP(totalIva)}</td>
-              <td style="text-align:right;">${formatCLP(totalFinal)}</td>
-            </tr>
-          </tbody>
-        </table>
-
-        ${promoMode && ahorroTotal > 0 ? `<div style="font-size:8.8pt;font-weight:700;color:#059669;margin-bottom:8px;">Ahorro promocional aplicado: ${formatCLP(ahorroTotal)} + IVA</div>` : ""}
-
-        <div class="pdf-conditions">
-          <strong>Condiciones de venta</strong><br>
-          Vigencia: ${fechas.dias} días desde la emisión, hasta ${fechas.vencimiento} (Santiago).<br>
-          ${escapeHTML(condicion)}
-          ${notas ? `<br>${escapeHTML(notas)}` : ""}
-        </div>
-
-        <div class="pdf-signature">
-          <strong>Enrique</strong><br>
-          ehernandez@vgmhs.cl | VGM Herramientas y Soluciones SpA
-        </div>
-
-        <div class="pdf-footer-line">
-          VGMHS | Cotización ${escapeHTML(folio)}
-        </div>
-      `;
-
-      const prevTitle = document.title;
-      document.title = `Cotizacion_${folio}_${cliente.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 30)}`;
-      setTimeout(() => {
-        window.print();
-        document.title = prevTitle;
-      }, 150);
-    }
-
-    // =========================================================================
-    // EXPORTACIÓN 3: GENERAR EXCEL (.XLSX) CON FÓRMULAS ACTIVAS
-    // =========================================================================
-    function exportarExcel() {
-      if (CARRITO.length === 0) {
-        alert("Agrega al menos un producto para exportar a Excel.");
-        return;
-      }
-      if (typeof XLSX === "undefined") {
-        alert("No se pudo cargar el generador de Excel. Verifica tu conexión a internet.");
-        return;
-      }
-
-      const folio = document.getElementById("quote-number").value.trim() || "E-0000";
-      const cliente = document.getElementById("client-name").value.trim() || "Cliente por confirmar";
-      const rut = document.getElementById("client-rut").value.trim();
-      const contacto = document.getElementById("client-contact").value.trim();
-      const correo = document.getElementById("client-email").value.trim();
-      const despacho = document.getElementById("client-dispatch").value.trim() || "Por confirmar";
-      const condicion = document.getElementById("quote-payment").value.trim();
-      const notas = document.getElementById("quote-notes").value.trim();
-      const promoMode = document.getElementById("promo-mode").checked;
-      const fechas = obtenerFechasCotizacion();
-
-      const rows = [
-        ["VGM HERRAMIENTAS Y SOLUCIONES SpA", "", "", "", "", "", `COTIZACIÓN ${folio}`],
-        ["RUT 76.834.968-1 | Chopin 2848, San Joaquín, Santiago", "", "", "", "", "", `Emisión: ${fechas.emision}`],
-        ["+56 9 7397 7696 | ventas@vgmhs.cl", "", "", "", "", "", `Vigente hasta: ${fechas.vencimiento}`],
-        [],
-        ["Cliente / Razón social:", `${cliente}${rut ? " · RUT " + rut : ""}`],
-        ["Contacto:", contacto],
-        ["Correo:", correo],
-        ["Despacho:", despacho],
-        [],
-        ["En atención a su solicitud, tenemos el agrado de presentar nuestra propuesta. Precios en CLP."],
-        []
-      ];
-
-      const startRow = rows.length + 1; // Fila 12 (encabezados)
-
-      if (promoMode) {
-        rows.push(["Código", "Marca", "Descripción", "Precio Lista", "% Desc.", "Precio unitario neto", "Cant.", "Total neto", "IVA", "Total con IVA"]);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto)
+          .then(() => showToast("Tabla copiada al portapapeles (lista para pegar)"))
+          .catch(() => copiarFallback(texto));
       } else {
-        rows.push(["Código", "Marca", "Descripción", "Precio unitario neto", "Cant.", "Total neto", "IVA", "Total con IVA"]);
+        copiarFallback(texto);
+      }
+    }
+
+    function copiarFallback(texto) {
+      const ta = document.createElement("textarea");
+      ta.value = texto;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Tabla copiada al portapapeles");
+      } catch (e) {
+        mostrarAviso("Copia manual", texto);
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // EXPORTACIÓN 2: GENERAR PDF CORPORATIVO REAL (jsPDF + AutoTable)
+    // Funciona 100% dentro de Google Sites (no usa window.print bloqueado)
+    // =========================================================================
+    async function generarPDF() {
+      if (CARRITO.length === 0) {
+        mostrarAviso("Cotización vacía", "Agrega al menos un producto para generar el PDF.");
+        return;
+      }
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        mostrarAviso("Error de librería PDF", "No se pudo cargar el generador de PDF (jsPDF). Revisa tu conexión a internet y recarga la página.");
+        return;
       }
 
-      CARRITO.forEach((it, idx) => {
-        const r = startRow + 1 + idx;
-        if (promoMode) {
-          rows.push([
-            it.codigo,
-            it.marca,
-            it.descripcion,
-            it.precio_lista,
-            it.descuento / 100,
-            { f: `ROUND(D${r}*(1-E${r}),0)` },
-            it.cantidad,
-            { f: `F${r}*G${r}` },
-            { f: `ROUND(H${r}*0.19,0)` },
-            { f: `H${r}+I${r}` }
-          ]);
+      const btn = document.getElementById("btn-pdf");
+      const textoOriginal = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ Generando PDF...";
+
+      try {
+        const info = obtenerDatosEncabezado();
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "letter" });
+        const pageW = doc.internal.pageSize.getWidth(); // 215.9
+        const pageH = doc.internal.pageSize.getHeight(); // 279.4
+        const marginX = 12;
+        const usableW = pageW - marginX * 2; // 191.9
+
+        // Pre-cargar logo y fotos en paralelo
+        const logoPromise = cargarImagenPNG("logo.jpg", 420);
+        const itemImgPromises = info.includeImages
+          ? CARRITO.map(it => cargarImagenPNG(it.imagen, 260))
+          : CARRITO.map(() => Promise.resolve(null));
+
+        const [logoObj, ...itemImgs] = await Promise.all([logoPromise, ...itemImgPromises]);
+
+        // --- ENCABEZADO CORPORATIVO ---
+        let yLeft = 12;
+        if (logoObj) {
+          const dim = ajustarProporcion(logoObj.width, logoObj.height, 48, 16);
+          doc.addImage(logoObj.dataUrl, "PNG", marginX, yLeft, dim.w, dim.h);
+          yLeft += dim.h + 3;
         } else {
-          rows.push([
-            it.codigo,
-            it.marca,
-            it.descripcion,
-            it.precio_unitario,
-            it.cantidad,
-            { f: `D${r}*E${r}` },
-            { f: `ROUND(F${r}*0.19,0)` },
-            { f: `F${r}+G${r}` }
-          ]);
+          yLeft += 2;
         }
-      });
 
-      const firstItemRow = startRow + 1;
-      const lastItemRow = startRow + CARRITO.length;
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.5);
+        doc.setTextColor(17, 24, 39);
+        doc.text("VGM HERRAMIENTAS Y SOLUCIONES SpA", marginX, yLeft + 3);
 
-      if (promoMode) {
-        rows.push([
-          "", "", "", "", "", "", "TOTAL CLP",
-          { f: `SUM(H${firstItemRow}:H${lastItemRow})` },
-          { f: `SUM(I${firstItemRow}:I${lastItemRow})` },
-          { f: `SUM(J${firstItemRow}:J${lastItemRow})` }
-        ]);
-      } else {
-        rows.push([
-          "", "", "", "", "TOTAL CLP",
-          { f: `SUM(F${firstItemRow}:F${lastItemRow})` },
-          { f: `SUM(G${firstItemRow}:G${lastItemRow})` },
-          { f: `SUM(H${firstItemRow}:H${lastItemRow})` }
-        ]);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8);
+        doc.setTextColor(75, 85, 99);
+        doc.text("RUT 76.834.968-1 | Chopin 2848, San Joaquín, Santiago", marginX, yLeft + 7.2);
+        doc.text("+56 9 7397 7696 | ventas@vgmhs.cl", marginX, yLeft + 11.2);
+
+        // Bloque folio derecha
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(16);
+        doc.setTextColor(17, 24, 39);
+        doc.text(`COTIZACIÓN ${info.folio}`, pageW - marginX, 18, { align: "right" });
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8.5);
+        doc.setTextColor(75, 85, 99);
+        doc.text(`Emisión: ${info.emision} (Santiago)`, pageW - marginX, 24, { align: "right" });
+        doc.text(`Vigente hasta: ${info.vencimiento}`, pageW - marginX, 28.5, { align: "right" });
+
+        // Franja acento amarillo VGM
+        let cursorY = Math.max(yLeft + 15, 36);
+        doc.setFillColor(245, 158, 11);
+        doc.rect(marginX, cursorY, usableW, 1.3, "F");
+        cursorY += 5;
+
+        // --- BLOQUE CLIENTE Y DESPACHO ---
+        const clienteTexto = `${info.cliente}${info.rut ? " · RUT " + info.rut : ""}`;
+        const lineasCliente = [
+          { label: "Cliente / Razón social: ", value: clienteTexto }
+        ];
+        if (info.contacto) lineasCliente.push({ label: "Atención: ", value: info.contacto });
+        if (info.correo) lineasCliente.push({ label: "Correo: ", value: info.correo });
+        lineasCliente.push({ label: "Despacho: ", value: info.despacho });
+
+        doc.setFontSize(8.8);
+        let boxContentHeight = 5;
+        const measuredLines = lineasCliente.map(item => {
+          const fullText = doc.splitTextToSize(`${item.label}${item.value}`, usableW - 8);
+          boxContentHeight += fullText.length * 4.5;
+          return { ...item, rows: fullText.length };
+        });
+
+        doc.setFillColor(248, 250, 252);
+        doc.setDrawColor(203, 213, 225);
+        doc.setLineWidth(0.3);
+        doc.roundedRect(marginX, cursorY, usableW, boxContentHeight + 2, 1.5, 1.5, "FD");
+
+        let boxY = cursorY + 5.8;
+        measuredLines.forEach(item => {
+          doc.setFont("helvetica", "bold");
+          doc.setTextColor(17, 24, 39);
+          doc.text(item.label, marginX + 4, boxY);
+          const lblW = doc.getTextWidth(item.label);
+          doc.setFont("helvetica", "normal");
+          doc.setTextColor(31, 41, 55);
+          const wrappedVal = doc.splitTextToSize(item.value, usableW - 8 - lblW);
+          doc.text(wrappedVal, marginX + 4 + lblW, boxY);
+          boxY += Math.max(1, wrappedVal.length) * 4.5;
+        });
+
+        cursorY += boxContentHeight + 7;
+
+        // Intro
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8.8);
+        doc.setTextColor(31, 41, 55);
+        doc.text("En atención a su solicitud, tenemos el agrado de presentar nuestra propuesta. Precios en CLP.", marginX, cursorY);
+        cursorY += 3.5;
+
+        // --- TABLA DE PRODUCTOS ---
+        let totalNeto = 0;
+        let totalLista = 0;
+
+        const head = info.promoMode
+          ? [["Código", "Marca", "Descripción", "Imagen", "Precio\nLista", "Desc.", "Precio\nunit. neto", "Cant.", "Total\nneto", "IVA", "Total con\nIVA"]]
+          : [["Código", "Marca", "Descripción", "Imagen", "Precio\nunitario\nneto", "Cant.", "Total\nneto", "IVA", "Total con\nIVA"]];
+
+        const body = CARRITO.map((it, idx) => {
+          const subNeto = it.precio_unitario * it.cantidad;
+          const ivaFila = Math.round(subNeto * 0.19);
+          const totFila = subNeto + ivaFila;
+          totalNeto += subNeto;
+          totalLista += it.precio_lista * it.cantidad;
+
+          const base = [it.codigo, it.marca, it.descripcion, ""];
+          if (info.promoMode) {
+            base.push(
+              formatCLP(it.precio_lista),
+              `${it.descuento}%`,
+              formatCLP(it.precio_unitario),
+              String(it.cantidad),
+              formatCLP(subNeto),
+              formatCLP(ivaFila),
+              formatCLP(totFila)
+            );
+          } else {
+            base.push(
+              formatCLP(it.precio_unitario),
+              String(it.cantidad),
+              formatCLP(subNeto),
+              formatCLP(ivaFila),
+              formatCLP(totFila)
+            );
+          }
+          return base;
+        });
+
+        const totalIva = Math.round(totalNeto * 0.19);
+        const totalFinal = totalNeto + totalIva;
+        const ahorroTotal = Math.max(0, totalLista - totalNeto);
+
+        const foot = info.promoMode
+          ? [[
+              { content: "TOTAL CLP", colSpan: 8, styles: { halign: "right", fontStyle: "bold" } },
+              { content: formatCLP(totalNeto), styles: { halign: "right", fontStyle: "bold" } },
+              { content: formatCLP(totalIva), styles: { halign: "right", fontStyle: "bold" } },
+              { content: formatCLP(totalFinal), styles: { halign: "right", fontStyle: "bold" } }
+            ]]
+          : [[
+              { content: "TOTAL CLP", colSpan: 6, styles: { halign: "right", fontStyle: "bold" } },
+              { content: formatCLP(totalNeto), styles: { halign: "right", fontStyle: "bold" } },
+              { content: formatCLP(totalIva), styles: { halign: "right", fontStyle: "bold" } },
+              { content: formatCLP(totalFinal), styles: { halign: "right", fontStyle: "bold" } }
+            ]];
+
+        const columnStyles = info.promoMode
+          ? {
+              0: { cellWidth: 18, halign: "center", fontStyle: "bold" },
+              1: { cellWidth: 14, halign: "center" },
+              2: { cellWidth: 40.9, halign: "left" },
+              3: { cellWidth: 18, halign: "center" },
+              4: { cellWidth: 16, halign: "right", textColor: [107, 114, 128] },
+              5: { cellWidth: 11, halign: "center", textColor: [5, 150, 105], fontStyle: "bold" },
+              6: { cellWidth: 17, halign: "right" },
+              7: { cellWidth: 9, halign: "center" },
+              8: { cellWidth: 16, halign: "right" },
+              9: { cellWidth: 15, halign: "right" },
+              10: { cellWidth: 17, halign: "right", fontStyle: "bold" }
+            }
+          : {
+              0: { cellWidth: 20, halign: "center", fontStyle: "bold" },
+              1: { cellWidth: 16, halign: "center" },
+              2: { cellWidth: 53.9, halign: "left" },
+              3: { cellWidth: 21, halign: "center" },
+              4: { cellWidth: 18, halign: "right" },
+              5: { cellWidth: 10, halign: "center" },
+              6: { cellWidth: 18, halign: "right" },
+              7: { cellWidth: 17, halign: "right" },
+              8: { cellWidth: 18, halign: "right", fontStyle: "bold" }
+            };
+
+        doc.autoTable({
+          startY: cursorY,
+          head,
+          body,
+          foot,
+          showFoot: "lastPage",
+          margin: { left: marginX, right: marginX, bottom: 18 },
+          theme: "grid",
+          styles: {
+            font: "helvetica",
+            fontSize: 8,
+            cellPadding: { top: 2.5, right: 2, bottom: 2.5, left: 2 },
+            valign: "middle",
+            textColor: [17, 24, 39],
+            lineColor: [203, 213, 225],
+            lineWidth: 0.25
+          },
+          headStyles: {
+            fillColor: [31, 41, 55],
+            textColor: [255, 255, 255],
+            fontStyle: "bold",
+            halign: "center",
+            lineColor: [31, 41, 55],
+            lineWidth: 0.25
+          },
+          alternateRowStyles: {
+            fillColor: [249, 250, 251]
+          },
+          footStyles: {
+            fillColor: [254, 243, 199],
+            textColor: [17, 24, 39],
+            fontStyle: "bold",
+            fontSize: 8.5,
+            lineColor: [217, 119, 6],
+            lineWidth: 0.35
+          },
+          columnStyles,
+          didParseCell: data => {
+            if (data.section === "body") {
+              if (itemImgs[data.row.index]) {
+                data.cell.styles.minCellHeight = 20;
+              }
+            }
+          },
+          didDrawCell: data => {
+            if (data.section === "body" && data.column.index === 3) {
+              const imgObj = itemImgs[data.row.index];
+              if (imgObj) {
+                const pad = 1.6;
+                const maxW = data.cell.width - pad * 2;
+                const maxH = data.cell.height - pad * 2;
+                const dim = ajustarProporcion(imgObj.width, imgObj.height, maxW, maxH);
+                const x = data.cell.x + (data.cell.width - dim.w) / 2;
+                const y = data.cell.y + (data.cell.height - dim.h) / 2;
+                doc.addImage(imgObj.dataUrl, "PNG", x, y, dim.w, dim.h);
+              }
+            }
+          }
+        });
+
+        let afterY = doc.lastAutoTable.finalY + 7;
+        if (afterY > pageH - 52) {
+          doc.addPage();
+          afterY = 18;
+        }
+
+        if (info.promoMode && ahorroTotal > 0) {
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(8.8);
+          doc.setTextColor(5, 150, 105);
+          doc.text(`Ahorro promocional aplicado: ${formatCLP(ahorroTotal)} + IVA`, marginX, afterY);
+          afterY += 6;
+        }
+
+        // --- CONDICIONES DE VENTA Y FIRMA ---
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.5);
+        doc.setTextColor(17, 24, 39);
+        doc.text("Condiciones de venta", marginX, afterY);
+        doc.setDrawColor(245, 158, 11);
+        doc.setLineWidth(0.5);
+        doc.line(marginX, afterY + 1.5, marginX + 42, afterY + 1.5);
+        afterY += 6;
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8.6);
+        doc.setTextColor(55, 65, 81);
+        doc.text(`Vigencia: ${info.dias} días desde la emisión, hasta ${info.vencimiento} (Santiago).`, marginX, afterY);
+        afterY += 4.6;
+
+        const condLines = doc.splitTextToSize(info.condicion, usableW);
+        doc.text(condLines, marginX, afterY);
+        afterY += condLines.length * 4.6;
+
+        if (info.notas) {
+          const noteLines = doc.splitTextToSize(`Observaciones: ${info.notas}`, usableW);
+          doc.text(noteLines, marginX, afterY);
+          afterY += noteLines.length * 4.6;
+        }
+
+        afterY += 8;
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9.5);
+        doc.setTextColor(17, 24, 39);
+        doc.text("Enrique", marginX, afterY);
+        afterY += 4.5;
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8.5);
+        doc.setTextColor(75, 85, 99);
+        doc.text("ehernandez@vgmhs.cl | VGM Herramientas y Soluciones SpA", marginX, afterY);
+
+        // --- PIE DE PÁGINA EN TODAS LAS HOJAS ---
+        const totalPages = doc.getNumberOfPages();
+        for (let p = 1; p <= totalPages; p++) {
+          doc.setPage(p);
+          doc.setDrawColor(229, 231, 235);
+          doc.setLineWidth(0.25);
+          doc.line(marginX, pageH - 13, pageW - marginX, pageH - 13);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(7.8);
+          doc.setTextColor(107, 114, 128);
+          doc.text(`VGMHS | Cotización ${info.folio} | Página ${p} / ${totalPages}`, pageW / 2, pageH - 8.5, { align: "center" });
+        }
+
+        const pdfBlob = doc.output("blob");
+        const filename = `Cotizacion_${info.folio}_${limpiarNombreArchivo(info.cliente)}_${info.fechaArchivo}.pdf`;
+        descargarBlob(pdfBlob, filename);
+        showToast("PDF corporativo descargado");
+      } catch (err) {
+        console.error(err);
+        mostrarAviso("Error al generar PDF", `Ocurrió un problema inesperado: ${err.message || err}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = textoOriginal;
+      }
+    }
+
+    // =========================================================================
+    // EXPORTACIÓN 3: GENERAR EXCEL (.XLSX) CORPORATIVO CON EXCELJS
+    // Incluye logo, fotos, colores VGM, bordes, moneda CLP y fórmulas activas
+    // =========================================================================
+    async function exportarExcel() {
+      if (CARRITO.length === 0) {
+        mostrarAviso("Cotización vacía", "Agrega al menos un producto para exportar a Excel.");
+        return;
+      }
+      if (typeof ExcelJS === "undefined") {
+        mostrarAviso("Error de librería Excel", "No se pudo cargar el generador de Excel (ExcelJS). Revisa tu conexión a internet y recarga la página.");
+        return;
       }
 
-      rows.push([]);
-      rows.push(["Condiciones de venta"]);
-      rows.push([`Vigencia: ${fechas.dias} días desde la emisión, hasta ${fechas.vencimiento} (Santiago).`]);
-      rows.push([condicion]);
-      if (notas) rows.push([notas]);
-      rows.push([]);
-      rows.push(["Enrique"]);
-      rows.push(["ehernandez@vgmhs.cl | VGM Herramientas y Soluciones SpA"]);
+      const btn = document.getElementById("btn-excel");
+      const textoOriginal = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ Generando Excel...";
 
-      const ws = XLSX.utils.aoa_to_sheet(rows);
-      ws["!cols"] = promoMode
-        ? [{ wch: 14 }, { wch: 16 }, { wch: 52 }, { wch: 14 }, { wch: 10 }, { wch: 16 }, { wch: 8 }, { wch: 15 }, { wch: 13 }, { wch: 16 }]
-        : [{ wch: 14 }, { wch: 16 }, { wch: 56 }, { wch: 16 }, { wch: 8 }, { wch: 15 }, { wch: 13 }, { wch: 16 }];
+      try {
+        const info = obtenerDatosEncabezado();
+        const promo = info.promoMode;
+        const lastColIdx = promo ? 11 : 9; // K = 11, I = 9
+        const lastColLetter = promo ? "K" : "I";
 
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, "Cotizacion");
-      const safeClient = cliente.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 28);
-      XLSX.writeFile(wb, `Cotizacion_${folio}_${safeClient}_${fechas.fechaArchivo}.xlsx`);
-      showToast("Archivo Excel descargado");
+        // Pre-cargar logo e imágenes
+        const logoPromise = cargarImagenPNG("logo.jpg", 420);
+        const itemImgPromises = info.includeImages
+          ? CARRITO.map(it => cargarImagenPNG(it.imagen, 240))
+          : CARRITO.map(() => Promise.resolve(null));
+
+        const [logoObj, ...itemImgs] = await Promise.all([logoPromise, ...itemImgPromises]);
+
+        const workbook = new ExcelJS.Workbook();
+        workbook.creator = "VGM Herramientas y Soluciones SpA";
+        workbook.created = new Date();
+
+        const ws = workbook.addWorksheet("Cotizacion", {
+          views: [{ showGridLines: false }],
+          pageSetup: {
+            paperSize: 1, // Letter
+            orientation: "portrait",
+            fitToPage: true,
+            fitToWidth: 1,
+            fitToHeight: 0,
+            margins: { left: 0.35, right: 0.35, top: 0.4, bottom: 0.4, header: 0.2, footer: 0.2 }
+          }
+        });
+
+        // Anchos de columna calibrados para evitar texto cortado
+        ws.columns = promo
+          ? [
+              { width: 14 }, // A Código
+              { width: 14 }, // B Marca
+              { width: 42 }, // C Descripción
+              { width: 14 }, // D Imagen
+              { width: 14 }, // E Precio Lista
+              { width: 10 }, // F % Desc.
+              { width: 16 }, // G Precio unit. neto
+              { width: 9 },  // H Cant.
+              { width: 15 }, // I Total neto
+              { width: 14 }, // J IVA
+              { width: 16 }  // K Total con IVA
+            ]
+          : [
+              { width: 15 }, // A Código
+              { width: 15 }, // B Marca
+              { width: 46 }, // C Descripción
+              { width: 15 }, // D Imagen
+              { width: 17 }, // E Precio unit. neto
+              { width: 9 },  // F Cant.
+              { width: 16 }, // G Total neto
+              { width: 14 }, // H IVA
+              { width: 17 }  // I Total con IVA
+            ];
+
+        const thinBorderGray = {
+          top: { style: "thin", color: { argb: "FFCBD5E1" } },
+          left: { style: "thin", color: { argb: "FFCBD5E1" } },
+          bottom: { style: "thin", color: { argb: "FFCBD5E1" } },
+          right: { style: "thin", color: { argb: "FFCBD5E1" } }
+        };
+
+        const clpFmt = '"$"#,##0;-"$"#,##0;"$"0';
+        const fontBase = "Calibri";
+
+        // --- FILAS 1 a 3: MEMBRETE Y LOGO ---
+        ws.getRow(1).height = 24;
+        ws.getRow(2).height = 18;
+        ws.getRow(3).height = 18;
+
+        if (logoObj) {
+          ws.mergeCells("A1:B3");
+          const logoId = workbook.addImage({
+            base64: logoObj.dataUrl,
+            extension: "png"
+          });
+          const dim = ajustarProporcion(logoObj.width, logoObj.height, 185, 68);
+          ws.addImage(logoId, {
+            tl: { col: 0.08, row: 0.15 },
+            ext: { width: dim.w, height: dim.h },
+            editAs: "oneCell"
+          });
+        }
+
+        const companyStartCol = logoObj ? "C" : "A";
+        const companyEndCol = promo ? "G" : "F";
+        const folioStartCol = promo ? "H" : "G";
+
+        ws.mergeCells(`${companyStartCol}1:${companyEndCol}1`);
+        const c1 = ws.getCell(`${companyStartCol}1`);
+        c1.value = "VGM HERRAMIENTAS Y SOLUCIONES SpA";
+        c1.font = { name: fontBase, size: 13, bold: true, color: { argb: "FF111827" } };
+        c1.alignment = { vertical: "bottom", horizontal: "left" };
+
+        ws.mergeCells(`${companyStartCol}2:${companyEndCol}2`);
+        const c2 = ws.getCell(`${companyStartCol}2`);
+        c2.value = "RUT 76.834.968-1 | Chopin 2848, San Joaquín, Santiago";
+        c2.font = { name: fontBase, size: 9.5, color: { argb: "FF4B5563" } };
+        c2.alignment = { vertical: "middle", horizontal: "left" };
+
+        ws.mergeCells(`${companyStartCol}3:${companyEndCol}3`);
+        const c3 = ws.getCell(`${companyStartCol}3`);
+        c3.value = "+56 9 7397 7696 | ventas@vgmhs.cl";
+        c3.font = { name: fontBase, size: 9.5, color: { argb: "FF4B5563" } };
+        c3.alignment = { vertical: "top", horizontal: "left" };
+
+        // Folio y fechas a la derecha
+        ws.mergeCells(`${folioStartCol}1:${lastColLetter}1`);
+        const f1 = ws.getCell(`${folioStartCol}1`);
+        f1.value = `COTIZACIÓN ${info.folio}`;
+        f1.font = { name: fontBase, size: 16, bold: true, color: { argb: "FF111827" } };
+        f1.alignment = { vertical: "bottom", horizontal: "right" };
+
+        ws.mergeCells(`${folioStartCol}2:${lastColLetter}2`);
+        const f2 = ws.getCell(`${folioStartCol}2`);
+        f2.value = `Emisión: ${info.emision} (Santiago)`;
+        f2.font = { name: fontBase, size: 9.5, color: { argb: "FF4B5563" } };
+        f2.alignment = { vertical: "middle", horizontal: "right" };
+
+        ws.mergeCells(`${folioStartCol}3:${lastColLetter}3`);
+        const f3 = ws.getCell(`${folioStartCol}3`);
+        f3.value = `Vigente hasta: ${info.vencimiento}`;
+        f3.font = { name: fontBase, size: 9.5, bold: true, color: { argb: "FFB45309" } };
+        f3.alignment = { vertical: "top", horizontal: "right" };
+
+        // --- FILA 4: FRANJA AMARILLA VGM ---
+        ws.getRow(4).height = 5;
+        for (let c = 1; c <= lastColIdx; c++) {
+          ws.getCell(4, c).fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF59E0B" } };
+        }
+
+        ws.getRow(5).height = 8;
+
+        // --- FILAS 6 a 9: TARJETA CLIENTE Y DESPACHO ---
+        const clientRows = [
+          ["Cliente / Razón social:", `${info.cliente}${info.rut ? " · RUT " + info.rut : ""}`],
+          ["Contacto / Atención:", info.contacto || "—"],
+          ["Correo electrónico:", info.correo || "—"],
+          ["Despacho:", info.despacho]
+        ];
+
+        clientRows.forEach((pair, idx) => {
+          const r = 6 + idx;
+          ws.getRow(r).height = 20;
+          ws.mergeCells(`A${r}:B${r}`);
+          ws.mergeCells(`C${r}:${lastColLetter}${r}`);
+
+          const lblCell = ws.getCell(`A${r}`);
+          lblCell.value = pair[0];
+          lblCell.font = { name: fontBase, size: 10, bold: true, color: { argb: "FF1F2937" } };
+          lblCell.alignment = { vertical: "middle", horizontal: "left", indent: 1 };
+
+          const valCell = ws.getCell(`C${r}`);
+          valCell.value = pair[1];
+          valCell.font = { name: fontBase, size: 10, bold: idx === 0, color: { argb: "FF111827" } };
+          valCell.alignment = { vertical: "middle", horizontal: "left", wrapText: true };
+
+          for (let c = 1; c <= lastColIdx; c++) {
+            const cell = ws.getCell(r, c);
+            cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF8FAFC" } };
+            cell.border = {
+              top: idx === 0 ? { style: "thin", color: { argb: "FFCBD5E1" } } : undefined,
+              bottom: idx === clientRows.length - 1 ? { style: "thin", color: { argb: "FFCBD5E1" } } : undefined,
+              left: c === 1 ? { style: "thin", color: { argb: "FFCBD5E1" } } : undefined,
+              right: c === lastColIdx ? { style: "thin", color: { argb: "FFCBD5E1" } } : undefined
+            };
+          }
+        });
+
+        ws.getRow(10).height = 8;
+
+        // --- FILA 11: TEXTO INTRODUCTORIO ---
+        ws.getRow(11).height = 20;
+        ws.mergeCells(`A11:${lastColLetter}11`);
+        const introCell = ws.getCell("A11");
+        introCell.value = "En atención a su solicitud, tenemos el agrado de presentar nuestra propuesta. Precios en CLP.";
+        introCell.font = { name: fontBase, size: 10, italic: true, color: { argb: "FF374151" } };
+        introCell.alignment = { vertical: "middle", horizontal: "left" };
+
+        // --- FILA 12: ENCABEZADO DE TABLA ---
+        const headerRowIdx = 12;
+        ws.getRow(headerRowIdx).height = 30;
+        const headers = promo
+          ? ["Código", "Marca", "Descripción", "Imagen", "Precio Lista", "% Desc.", "Precio unitario neto", "Cant.", "Total neto", "IVA", "Total con IVA"]
+          : ["Código", "Marca", "Descripción", "Imagen", "Precio unitario neto", "Cant.", "Total neto", "IVA", "Total con IVA"];
+
+        headers.forEach((txt, i) => {
+          const cell = ws.getCell(headerRowIdx, i + 1);
+          cell.value = txt;
+          cell.font = { name: fontBase, size: 10, bold: true, color: { argb: "FFFFFFFF" } };
+          cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF1F2937" } };
+          cell.alignment = { vertical: "middle", horizontal: "center", wrapText: true };
+          cell.border = {
+            top: { style: "thin", color: { argb: "FF1F2937" } },
+            left: { style: "thin", color: { argb: "FF374151" } },
+            right: { style: "thin", color: { argb: "FF374151" } },
+            bottom: { style: "medium", color: { argb: "FFF59E0B" } }
+          };
+        });
+
+        // --- FILAS DE PRODUCTOS ---
+        let sumNeto = 0;
+        let sumIva = 0;
+        let sumTotal = 0;
+        let sumLista = 0;
+
+        CARRITO.forEach((it, idx) => {
+          const r = headerRowIdx + 1 + idx;
+          const imgObj = itemImgs[idx];
+          const zebra = idx % 2 === 1 ? "FFF9FAFB" : "FFFFFFFF";
+
+          const subNeto = it.precio_unitario * it.cantidad;
+          const ivaFila = Math.round(subNeto * 0.19);
+          const totFila = subNeto + ivaFila;
+          sumNeto += subNeto;
+          sumIva += ivaFila;
+          sumTotal += totFila;
+          sumLista += it.precio_lista * it.cantidad;
+
+          // Calcular altura de fila holgada para texto + imagen
+          const lineasDesc = estimarLineasTexto(it.descripcion, promo ? 38 : 42);
+          const hTexto = lineasDesc * 15 + 10;
+          ws.getRow(r).height = imgObj ? Math.max(60, hTexto) : Math.max(28, hTexto);
+
+          const cCod = ws.getCell(r, 1);
+          cCod.value = it.codigo;
+          cCod.font = { name: fontBase, size: 10, bold: true, color: { argb: "FF111827" } };
+          cCod.alignment = { vertical: "middle", horizontal: "center" };
+
+          const cMarca = ws.getCell(r, 2);
+          cMarca.value = it.marca;
+          cMarca.font = { name: fontBase, size: 9.5, color: { argb: "FF374151" } };
+          cMarca.alignment = { vertical: "middle", horizontal: "center", wrapText: true };
+
+          const cDesc = ws.getCell(r, 3);
+          cDesc.value = it.descripcion;
+          cDesc.font = { name: fontBase, size: 9.5, color: { argb: "FF1F2937" } };
+          cDesc.alignment = { vertical: "middle", horizontal: "left", wrapText: true };
+
+          // Celda imagen (columna 4 / D)
+          ws.getCell(r, 4).alignment = { vertical: "middle", horizontal: "center" };
+
+          if (promo) {
+            const cLista = ws.getCell(r, 5);
+            cLista.value = it.precio_lista;
+            cLista.numFmt = clpFmt;
+            cLista.font = { name: fontBase, size: 9.5, strike: true, color: { argb: "FF6B7280" } };
+            cLista.alignment = { vertical: "middle", horizontal: "right" };
+
+            const cDescPct = ws.getCell(r, 6);
+            cDescPct.value = it.descuento / 100;
+            cDescPct.numFmt = "0.0%";
+            cDescPct.font = { name: fontBase, size: 9.5, bold: true, color: { argb: "FF059669" } };
+            cDescPct.alignment = { vertical: "middle", horizontal: "center" };
+
+            const cUnit = ws.getCell(r, 7);
+            cUnit.value = { formula: `ROUND(E${r}*(1-F${r}),0)`, result: it.precio_unitario };
+            cUnit.numFmt = clpFmt;
+            cUnit.font = { name: fontBase, size: 10, color: { argb: "FF111827" } };
+            cUnit.alignment = { vertical: "middle", horizontal: "right" };
+
+            const cQty = ws.getCell(r, 8);
+            cQty.value = it.cantidad;
+            cQty.numFmt = "#,##0";
+            cQty.font = { name: fontBase, size: 10, color: { argb: "FF111827" } };
+            cQty.alignment = { vertical: "middle", horizontal: "center" };
+
+            const cSub = ws.getCell(r, 9);
+            cSub.value = { formula: `G${r}*H${r}`, result: subNeto };
+            cSub.numFmt = clpFmt;
+            cSub.font = { name: fontBase, size: 10, color: { argb: "FF111827" } };
+            cSub.alignment = { vertical: "middle", horizontal: "right" };
+
+            const cIva = ws.getCell(r, 10);
+            cIva.value = { formula: `ROUND(I${r}*0.19,0)`, result: ivaFila };
+            cIva.numFmt = clpFmt;
+            cIva.font = { name: fontBase, size: 10, color: { argb: "FF374151" } };
+            cIva.alignment = { vertical: "middle", horizontal: "right" };
+
+            const cTot = ws.getCell(r, 11);
+            cTot.value = { formula: `I${r}+J${r}`, result: totFila };
+            cTot.numFmt = clpFmt;
+            cTot.font = { name: fontBase, size: 10, bold: true, color: { argb: "FF111827" } };
+            cTot.alignment = { vertical: "middle", horizontal: "right" };
+          } else {
+            const cUnit = ws.getCell(r, 5);
+            cUnit.value = it.precio_unitario;
+            cUnit.numFmt = clpFmt;
+            cUnit.font = { name: fontBase, size: 10, color: { argb: "FF111827" } };
+            cUnit.alignment = { vertical: "middle", horizontal: "right" };
+
+            const cQty = ws.getCell(r, 6);
+            cQty.value = it.cantidad;
+            cQty.numFmt = "#,##0";
+            cQty.font = { name: fontBase, size: 10, color: { argb: "FF111827" } };
+            cQty.alignment = { vertical: "middle", horizontal: "center" };
+
+            const cSub = ws.getCell(r, 7);
+            cSub.value = { formula: `E${r}*F${r}`, result: subNeto };
+            cSub.numFmt = clpFmt;
+            cSub.font = { name: fontBase, size: 10, color: { argb: "FF111827" } };
+            cSub.alignment = { vertical: "middle", horizontal: "right" };
+
+            const cIva = ws.getCell(r, 8);
+            cIva.value = { formula: `ROUND(G${r}*0.19,0)`, result: ivaFila };
+            cIva.numFmt = clpFmt;
+            cIva.font = { name: fontBase, size: 10, color: { argb: "FF374151" } };
+            cIva.alignment = { vertical: "middle", horizontal: "right" };
+
+            const cTot = ws.getCell(r, 9);
+            cTot.value = { formula: `G${r}+H${r}`, result: totFila };
+            cTot.numFmt = clpFmt;
+            cTot.font = { name: fontBase, size: 10, bold: true, color: { argb: "FF111827" } };
+            cTot.alignment = { vertical: "middle", horizontal: "right" };
+          }
+
+          for (let c = 1; c <= lastColIdx; c++) {
+            const cell = ws.getCell(r, c);
+            cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: zebra } };
+            cell.border = thinBorderGray;
+          }
+
+          // Incrustar imagen centrada en la celda D{r}
+          if (imgObj) {
+            const imgId = workbook.addImage({
+              base64: imgObj.dataUrl,
+              extension: "png"
+            });
+            const colPx = (promo ? 14 : 15) * 7.2; // ~100-108 px
+            const rowPx = ws.getRow(r).height * 1.333; // ~80 px
+            const dim = ajustarProporcion(imgObj.width, imgObj.height, colPx - 14, rowPx - 10);
+            const offsetCol = Math.max(0.05, ((colPx - dim.w) / 2) / colPx);
+            const offsetRow = Math.max(0.06, ((rowPx - dim.h) / 2) / rowPx);
+            ws.addImage(imgId, {
+              tl: { col: 3 + offsetCol, row: (r - 1) + offsetRow },
+              ext: { width: Math.round(dim.w), height: Math.round(dim.h) },
+              editAs: "oneCell"
+            });
+          }
+        });
+
+        // --- FILA DE TOTALES ---
+        const firstItemRow = headerRowIdx + 1;
+        const lastItemRow = headerRowIdx + CARRITO.length;
+        const totalRowIdx = lastItemRow + 1;
+        ws.getRow(totalRowIdx).height = 26;
+
+        const mergeEndLetter = promo ? "H" : "F";
+        ws.mergeCells(`A${totalRowIdx}:${mergeEndLetter}${totalRowIdx}`);
+        const lblTotal = ws.getCell(`A${totalRowIdx}`);
+        lblTotal.value = "TOTAL CLP";
+        lblTotal.font = { name: fontBase, size: 11, bold: true, color: { argb: "FF111827" } };
+        lblTotal.alignment = { vertical: "middle", horizontal: "right" };
+
+        const colNetIdx = promo ? 9 : 7;
+        const colIvaIdx = promo ? 10 : 8;
+        const colTotIdx = promo ? 11 : 9;
+        const lNet = promo ? "I" : "G";
+        const lIva = promo ? "J" : "H";
+        const lTot = promo ? "K" : "I";
+
+        const cSumNet = ws.getCell(totalRowIdx, colNetIdx);
+        cSumNet.value = { formula: `SUM(${lNet}${firstItemRow}:${lNet}${lastItemRow})`, result: sumNeto };
+        cSumNet.numFmt = clpFmt;
+        cSumNet.font = { name: fontBase, size: 11, bold: true, color: { argb: "FF111827" } };
+        cSumNet.alignment = { vertical: "middle", horizontal: "right" };
+
+        const cSumIva = ws.getCell(totalRowIdx, colIvaIdx);
+        cSumIva.value = { formula: `SUM(${lIva}${firstItemRow}:${lIva}${lastItemRow})`, result: sumIva };
+        cSumIva.numFmt = clpFmt;
+        cSumIva.font = { name: fontBase, size: 11, bold: true, color: { argb: "FF111827" } };
+        cSumIva.alignment = { vertical: "middle", horizontal: "right" };
+
+        const cSumTot = ws.getCell(totalRowIdx, colTotIdx);
+        cSumTot.value = { formula: `SUM(${lTot}${firstItemRow}:${lTot}${lastItemRow})`, result: sumTotal };
+        cSumTot.numFmt = clpFmt;
+        cSumTot.font = { name: fontBase, size: 11.5, bold: true, color: { argb: "FF111827" } };
+        cSumTot.alignment = { vertical: "middle", horizontal: "right" };
+
+        for (let c = 1; c <= lastColIdx; c++) {
+          const cell = ws.getCell(totalRowIdx, c);
+          cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFEF3C7" } };
+          cell.border = {
+            top: { style: "medium", color: { argb: "FFD97706" } },
+            bottom: { style: "medium", color: { argb: "FFD97706" } },
+            left: c === 1 ? { style: "thin", color: { argb: "FFD97706" } } : { style: "thin", color: { argb: "FFFCD34D" } },
+            right: c === lastColIdx ? { style: "thin", color: { argb: "FFD97706" } } : { style: "thin", color: { argb: "FFFCD34D" } }
+          };
+        }
+
+        let cur = totalRowIdx + 1;
+        const ahorro = Math.max(0, sumLista - sumNeto);
+        if (promo && ahorro > 0) {
+          ws.getRow(cur).height = 20;
+          ws.mergeCells(`A${cur}:${lastColLetter}${cur}`);
+          const sav = ws.getCell(`A${cur}`);
+          sav.value = `Ahorro promocional aplicado: ${formatCLP(ahorro)} + IVA`;
+          sav.font = { name: fontBase, size: 10, bold: true, color: { argb: "FF059669" } };
+          sav.alignment = { vertical: "middle", horizontal: "right" };
+          cur++;
+        }
+
+        // --- CONDICIONES DE VENTA Y FIRMA ---
+        ws.getRow(cur).height = 12;
+        cur++;
+
+        ws.getRow(cur).height = 20;
+        ws.mergeCells(`A${cur}:C${cur}`);
+        const condTitle = ws.getCell(`A${cur}`);
+        condTitle.value = "Condiciones de venta";
+        condTitle.font = { name: fontBase, size: 10.5, bold: true, color: { argb: "FF111827" } };
+        condTitle.border = { bottom: { style: "medium", color: { argb: "FFF59E0B" } } };
+        cur++;
+
+        const condTexts = [
+          `Vigencia: ${info.dias} días desde la emisión, hasta ${info.vencimiento} (Santiago).`,
+          info.condicion
+        ];
+        if (info.notas) condTexts.push(`Observaciones: ${info.notas}`);
+
+        condTexts.forEach(txt => {
+          ws.getRow(cur).height = 18;
+          ws.mergeCells(`A${cur}:${lastColLetter}${cur}`);
+          const cc = ws.getCell(`A${cur}`);
+          cc.value = txt;
+          cc.font = { name: fontBase, size: 9.5, color: { argb: "FF374151" } };
+          cc.alignment = { vertical: "middle", horizontal: "left", wrapText: true };
+          cur++;
+        });
+
+        ws.getRow(cur).height = 14;
+        cur++;
+
+        ws.getRow(cur).height = 18;
+        ws.mergeCells(`A${cur}:${lastColLetter}${cur}`);
+        const sig1 = ws.getCell(`A${cur}`);
+        sig1.value = "Enrique";
+        sig1.font = { name: fontBase, size: 10.5, bold: true, color: { argb: "FF111827" } };
+        cur++;
+
+        ws.getRow(cur).height = 17;
+        ws.mergeCells(`A${cur}:${lastColLetter}${cur}`);
+        const sig2 = ws.getCell(`A${cur}`);
+        sig2.value = "ehernandez@vgmhs.cl | VGM Herramientas y Soluciones SpA";
+        sig2.font = { name: fontBase, size: 9.5, color: { argb: "FF4B5563" } };
+        cur++;
+
+        ws.getRow(cur).height = 14;
+        cur++;
+        ws.getRow(cur).height = 16;
+        ws.mergeCells(`A${cur}:${lastColLetter}${cur}`);
+        const foot = ws.getCell(`A${cur}`);
+        foot.value = `VGMHS | Cotización ${info.folio}`;
+        foot.font = { name: fontBase, size: 8.5, color: { argb: "FF9CA3AF" } };
+        foot.alignment = { vertical: "middle", horizontal: "center" };
+        foot.border = { top: { style: "thin", color: { argb: "FFE5E7EB" } } };
+
+        const buffer = await workbook.xlsx.writeBuffer();
+        const blob = new Blob([buffer], {
+          type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        });
+        const filename = `Cotizacion_${info.folio}_${limpiarNombreArchivo(info.cliente)}_${info.fechaArchivo}.xlsx`;
+        descargarBlob(blob, filename);
+        showToast("Excel corporativo descargado");
+      } catch (err) {
+        console.error(err);
+        mostrarAviso("Error al generar Excel", `Ocurrió un problema inesperado: ${err.message || err}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = textoOriginal;
+      }
     }
   </script>
 </body>
