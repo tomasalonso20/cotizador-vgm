@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cotizador Comercial VGM Pro | VGM Herramientas y Soluciones SpA</title>
+  <title>Cotizador Comercial Pro | Catálogo con Imágenes</title>
   <!-- ExcelJS: genera archivos .xlsx corporativos con estilos, bordes, colores, imágenes y fórmulas -->
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <!-- jsPDF + AutoTable: genera archivos .pdf descargables reales (funciona dentro de Google Sites iframe) -->
@@ -13,10 +13,10 @@
   <script src="catalogo_data.js"></script>
   <style>
     :root {
-      --vgm-yellow: #f59e0b;
-      --vgm-yellow-dark: #d97706;
-      --vgm-dark: #1f2937;
-      --vgm-darker: #111827;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --surface-dark: #1f2937;
+      --surface-darker: #111827;
       --bg-page: #f3f4f6;
       --bg-card: #ffffff;
       --border: #e5e7eb;
@@ -42,7 +42,7 @@
 
     /* BARRA SUPERIOR */
     .topbar {
-      background: var(--vgm-darker);
+      background: var(--surface-darker);
       color: #fff;
       padding: 12px 24px;
       display: flex;
@@ -50,7 +50,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      border-bottom: 3px solid var(--vgm-yellow);
+      border-bottom: 3px solid var(--accent);
       position: sticky;
       top: 0;
       z-index: 100;
@@ -60,15 +60,6 @@
       display: flex;
       align-items: center;
       gap: 12px;
-    }
-
-    .brand-box img {
-      height: 40px;
-      width: auto;
-      background: #fff;
-      padding: 3px 6px;
-      border-radius: 6px;
-      object-fit: contain;
     }
 
     .brand-title {
@@ -131,16 +122,16 @@
     }
 
     .btn-primary {
-      background: var(--vgm-yellow);
+      background: var(--accent);
       color: #111827;
     }
     .btn-primary:hover:not(:disabled) {
-      background: var(--vgm-yellow-dark);
+      background: var(--accent-dark);
       color: #fff;
     }
 
     .btn-dark {
-      background: var(--vgm-dark);
+      background: var(--surface-dark);
       color: #fff;
     }
     .btn-dark:hover:not(:disabled) {
@@ -236,7 +227,7 @@
     .card-title {
       font-size: 1rem;
       font-weight: 700;
-      color: var(--vgm-darker);
+      color: var(--surface-darker);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -288,7 +279,7 @@
     select:focus,
     textarea:focus {
       outline: none;
-      border-color: var(--vgm-yellow);
+      border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
     }
 
@@ -328,7 +319,7 @@
     }
 
     .product-card:hover {
-      border-color: var(--vgm-yellow);
+      border-color: var(--accent);
       background: #fffbeb;
     }
 
@@ -373,7 +364,7 @@
     .sku-pill {
       font-weight: 700;
       font-size: 0.82rem;
-      color: var(--vgm-darker);
+      color: var(--surface-darker);
       background: #fef3c7;
       padding: 1px 6px;
       border-radius: 4px;
@@ -468,7 +459,7 @@
       user-select: none;
       font-size: 0.84rem;
       font-weight: 600;
-      color: var(--vgm-darker);
+      color: var(--surface-darker);
       background: #fff;
       padding: 6px 12px;
       border-radius: 6px;
@@ -478,7 +469,7 @@
     .toggle-promo input {
       width: 16px;
       height: 16px;
-      accent-color: var(--vgm-yellow-dark);
+      accent-color: var(--accent-dark);
       cursor: pointer;
     }
 
@@ -593,9 +584,9 @@
       font-size: 1.08rem;
       font-weight: 800;
       background: #fef3c7;
-      border-top: 2px solid var(--vgm-yellow);
-      border-bottom: 2px solid var(--vgm-yellow);
-      color: var(--vgm-darker);
+      border-top: 2px solid var(--accent);
+      border-bottom: 2px solid var(--accent);
+      color: var(--surface-darker);
     }
 
     .promo-saving-note {
@@ -657,11 +648,11 @@
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: var(--vgm-darker);
+      background: var(--surface-darker);
       color: #fff;
       padding: 10px 16px;
       border-radius: 8px;
-      border-left: 4px solid var(--vgm-yellow);
+      border-left: 4px solid var(--accent);
       font-size: 0.86rem;
       font-weight: 600;
       box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
@@ -688,10 +679,9 @@
   <!-- BARRA SUPERIOR -->
   <header class="topbar">
     <div class="brand-box">
-      <img src="logo.jpg" alt="VGM" onerror="this.style.display='none'" />
       <div>
-        <div class="brand-title">Cotizador Comercial VGM Pro</div>
-        <div class="brand-sub">VGM Herramientas y Soluciones SpA · Catálogo con Imágenes</div>
+        <div class="brand-title">Cotizador Comercial Pro</div>
+        <div class="brand-sub">Catálogo con Imágenes</div>
       </div>
     </div>
 
@@ -890,11 +880,11 @@
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
           <div class="input-group">
             <label>Código / SKU</label>
-            <input type="text" id="man-code" placeholder="Ej: ESP-001" />
+            <input type="text" id="man-code" placeholder="Ej: ESP-001 (vacío = SIN CÓDIGO)" />
           </div>
           <div class="input-group">
             <label>Marca</label>
-            <input type="text" id="man-brand" placeholder="Ej: YATO / ESPECIAL" />
+            <input type="text" id="man-brand" placeholder="Ej: YATO / IRIMO (opcional)" />
           </div>
         </div>
         <div class="input-group">
@@ -1055,7 +1045,71 @@
       }, 1500);
     }
 
-    // Convierte logo.jpg o imagenes/*.webp a PNG dataURL (con fondo blanco) + dimensiones reales
+    // Logo corporativo exclusivo para exportación PDF y Excel (NO se muestra en la web).
+    // Extraído del formato oficial (254x127 px, relación 2:1) para funcionar sin depender de logo.jpg.
+    const EXPORT_LOGO_OBJ = {
+      dataUrl: "data:image/png;base64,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",
+      width: 254,
+      height: 127
+    };
+
+    function limpiarFolioArchivo(folio) {
+      return (folio || "E-0000")
+        .toString()
+        .trim()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-zA-Z0-9_-]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "E-0000";
+    }
+
+    // Calcula IVA por fila reconciliado (método resto mayor) para que la suma
+    // exacta de filas coincida con ROUND(Total Neto * 0.19) sin descuadres de $1.
+    function calcularIvasReconciliados(items) {
+      const exactos = items.map(it => (it.precio_unitario * it.cantidad) * 0.19);
+      const redondeados = exactos.map(v => Math.round(v));
+      const totalNeto = items.reduce((acc, it) => acc + it.precio_unitario * it.cantidad, 0);
+      const targetIva = Math.round(totalNeto * 0.19);
+      let diff = targetIva - redondeados.reduce((acc, v) => acc + v, 0);
+
+      if (diff !== 0 && items.length > 0) {
+        const indices = items.map((_, i) => i);
+        if (diff > 0) {
+          indices.sort((a, b) => {
+            const ra = exactos[a] - redondeados[a];
+            const rb = exactos[b] - redondeados[b];
+            return rb - ra || b - a;
+          });
+        } else {
+          indices.sort((a, b) => {
+            const ra = exactos[a] - redondeados[a];
+            const rb = exactos[b] - redondeados[b];
+            return ra - rb || b - a;
+          });
+        }
+        let k = 0;
+        while (diff !== 0) {
+          const idx = indices[k % indices.length];
+          if (diff > 0) {
+            redondeados[idx] += 1;
+            diff -= 1;
+          } else if (redondeados[idx] > 0) {
+            redondeados[idx] -= 1;
+            diff += 1;
+          }
+          k++;
+        }
+      }
+
+      return {
+        ivas: redondeados,
+        totalNeto,
+        totalIva: targetIva,
+        totalFinal: totalNeto + targetIva
+      };
+    }
+
+    // Convierte imagenes/*.webp a PNG dataURL (con fondo blanco) + dimensiones reales
     function cargarImagenPNG(src, maxPx = 320) {
       if (!src) return Promise.resolve(null);
       const cacheKey = `${src}|${maxPx}`;
@@ -1524,8 +1578,8 @@
     }
 
     function guardarItemManual() {
-      const code = document.getElementById("man-code").value.trim() || "S/C";
-      const brand = document.getElementById("man-brand").value.trim() || "VGM";
+      const code = document.getElementById("man-code").value.trim() || "SIN CÓDIGO";
+      const brand = document.getElementById("man-brand").value.trim() || "";
       const desc = document.getElementById("man-desc").value.trim();
       const price = Math.max(0, Math.round(parseFloat(document.getElementById("man-price").value) || 0));
       const qty = Math.max(1, parseInt(document.getElementById("man-qty").value, 10) || 1);
@@ -1622,7 +1676,7 @@
     }
 
     // =========================================================================
-    // EXPORTACIÓN 1: COPIAR TABLA RÁPIDA PARA PORTAL COMERCIAL VGMHS
+    // EXPORTACIÓN 1: COPIAR TABLA RÁPIDA PARA PORTAL
     // =========================================================================
     function copiarParaPortal() {
       if (CARRITO.length === 0) {
@@ -1661,9 +1715,41 @@
     }
 
     // =========================================================================
-    // EXPORTACIÓN 2: GENERAR PDF CORPORATIVO REAL (jsPDF + AutoTable)
-    // Funciona 100% dentro de Google Sites (no usa window.print bloqueado)
+    // EXPORTACIÓN 2: GENERAR PDF (FORMATO OFICIAL RÉPLICA EXACTA E-0030 / E-0031)
+    // Funciona 100% dentro de Google Sites iframe (descarga directa)
     // =========================================================================
+    function dibujarEncabezadoPDF(doc, info, pageW, marginX) {
+      const rightX = pageW - marginX; // 203.0 mm (aprox)
+
+      // Logo corporativo (34 x 17 mm exactos, relación 2:1)
+      const dim = ajustarProporcion(EXPORT_LOGO_OBJ.width, EXPORT_LOGO_OBJ.height, 34, 17);
+      doc.addImage(EXPORT_LOGO_OBJ.dataUrl, "PNG", marginX, 10, dim.w, dim.h);
+
+      // Bloque folio derecha (Helvetica #232C2A)
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(13);
+      doc.setTextColor(35, 44, 42);
+      doc.text(`COTIZACIÓN ${info.folio}`, rightX, 16.9, { align: "right" });
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8);
+      doc.setTextColor(35, 44, 42);
+      doc.text(`Emisión: ${info.emision} (Santiago)`, rightX, 25.3, { align: "right" });
+      doc.text(`Vigente hasta: ${info.vencimiento}`, rightX, 30.3, { align: "right" });
+
+      // Datos emisor izquierda (sin franja amarilla ni caja)
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8);
+      doc.setTextColor(35, 44, 42);
+      doc.text("VGM HERRAMIENTAS Y SOLUCIONES SpA", marginX, 37.3);
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7.5);
+      doc.setTextColor(35, 44, 42);
+      doc.text("RUT 76.834.968-1 | Chopin 2848, San Joaquín, Santiago", marginX, 41.7);
+      doc.text("+56 9 7397 7696 | ventas@vgmhs.cl", marginX, 45.7);
+    }
+
     async function generarPDF() {
       if (CARRITO.length === 0) {
         mostrarAviso("Cotización vacía", "Agrega al menos un producto para generar el PDF.");
@@ -1683,118 +1769,77 @@
         const info = obtenerDatosEncabezado();
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "letter" });
-        const pageW = doc.internal.pageSize.getWidth(); // 215.9
-        const pageH = doc.internal.pageSize.getHeight(); // 279.4
-        const marginX = 12;
-        const usableW = pageW - marginX * 2; // 191.9
+        const pageW = doc.internal.pageSize.getWidth();  // 215.9 mm
+        const pageH = doc.internal.pageSize.getHeight(); // 279.4 mm
+        const marginX = 13.0;
+        const rightMargin = 12.9;
+        const usableW = pageW - marginX - rightMargin;   // 190.0 mm exactos
 
-        // Pre-cargar logo y fotos en paralelo
-        const logoPromise = cargarImagenPNG("logo.jpg", 420);
+        doc.setProperties({
+          title: `Cotización ${info.folio}`,
+          author: "VGMHS"
+        });
+
+        // Pre-cargar fotos de productos en paralelo
         const itemImgPromises = info.includeImages
-          ? CARRITO.map(it => cargarImagenPNG(it.imagen, 260))
+          ? CARRITO.map(it => cargarImagenPNG(it.imagen, 360))
           : CARRITO.map(() => Promise.resolve(null));
+        const itemImgs = await Promise.all(itemImgPromises);
 
-        const [logoObj, ...itemImgs] = await Promise.all([logoPromise, ...itemImgPromises]);
+        // --- BLOQUE CLIENTE (PÁGINA 1, SIN RECUADRO NI SOMBRA) ---
+        let cursorY = 53.0;
+        const lineStep = 6.0;
+        const textLineH = 3.8;
 
-        // --- ENCABEZADO CORPORATIVO ---
-        let yLeft = 12;
-        if (logoObj) {
-          const dim = ajustarProporcion(logoObj.width, logoObj.height, 48, 16);
-          doc.addImage(logoObj.dataUrl, "PNG", marginX, yLeft, dim.w, dim.h);
-          yLeft += dim.h + 3;
-        } else {
-          yLeft += 2;
-        }
-
+        const clienteTexto = `Cliente / Razón social: ${info.cliente}${info.rut ? " · RUT " + info.rut : ""}`;
         doc.setFont("helvetica", "bold");
-        doc.setFontSize(9.5);
-        doc.setTextColor(17, 24, 39);
-        doc.text("VGM HERRAMIENTAS Y SOLUCIONES SpA", marginX, yLeft + 3);
+        doc.setFontSize(8);
+        doc.setTextColor(0, 0, 0);
+        const clienteLines = doc.splitTextToSize(clienteTexto, usableW);
+        doc.text(clienteLines, marginX, cursorY);
+        cursorY += clienteLines.length > 1 ? (clienteLines.length - 1) * textLineH + lineStep : lineStep;
 
         doc.setFont("helvetica", "normal");
         doc.setFontSize(8);
-        doc.setTextColor(75, 85, 99);
-        doc.text("RUT 76.834.968-1 | Chopin 2848, San Joaquín, Santiago", marginX, yLeft + 7.2);
-        doc.text("+56 9 7397 7696 | ventas@vgmhs.cl", marginX, yLeft + 11.2);
+        doc.setTextColor(0, 0, 0);
 
-        // Bloque folio derecha
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(16);
-        doc.setTextColor(17, 24, 39);
-        doc.text(`COTIZACIÓN ${info.folio}`, pageW - marginX, 18, { align: "right" });
+        if (info.contacto) {
+          const contLines = doc.splitTextToSize(`Atención: ${info.contacto}`, usableW);
+          doc.text(contLines, marginX, cursorY);
+          cursorY += contLines.length > 1 ? (contLines.length - 1) * textLineH + lineStep : lineStep;
+        }
 
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(8.5);
-        doc.setTextColor(75, 85, 99);
-        doc.text(`Emisión: ${info.emision} (Santiago)`, pageW - marginX, 24, { align: "right" });
-        doc.text(`Vigente hasta: ${info.vencimiento}`, pageW - marginX, 28.5, { align: "right" });
+        if (info.correo) {
+          doc.text(info.correo, marginX, cursorY);
+          cursorY += lineStep;
+        }
 
-        // Franja acento amarillo VGM
-        let cursorY = Math.max(yLeft + 15, 36);
-        doc.setFillColor(245, 158, 11);
-        doc.rect(marginX, cursorY, usableW, 1.3, "F");
-        cursorY += 5;
+        const despLines = doc.splitTextToSize(`Despacho: ${info.despacho}`, usableW);
+        doc.text(despLines, marginX, cursorY);
+        cursorY += despLines.length > 1 ? (despLines.length - 1) * textLineH + lineStep : lineStep;
 
-        // --- BLOQUE CLIENTE Y DESPACHO ---
-        const clienteTexto = `${info.cliente}${info.rut ? " · RUT " + info.rut : ""}`;
-        const lineasCliente = [
-          { label: "Cliente / Razón social: ", value: clienteTexto }
-        ];
-        if (info.contacto) lineasCliente.push({ label: "Atención: ", value: info.contacto });
-        if (info.correo) lineasCliente.push({ label: "Correo: ", value: info.correo });
-        lineasCliente.push({ label: "Despacho: ", value: info.despacho });
-
-        doc.setFontSize(8.8);
-        let boxContentHeight = 5;
-        const measuredLines = lineasCliente.map(item => {
-          const fullText = doc.splitTextToSize(`${item.label}${item.value}`, usableW - 8);
-          boxContentHeight += fullText.length * 4.5;
-          return { ...item, rows: fullText.length };
-        });
-
-        doc.setFillColor(248, 250, 252);
-        doc.setDrawColor(203, 213, 225);
-        doc.setLineWidth(0.3);
-        doc.roundedRect(marginX, cursorY, usableW, boxContentHeight + 2, 1.5, 1.5, "FD");
-
-        let boxY = cursorY + 5.8;
-        measuredLines.forEach(item => {
-          doc.setFont("helvetica", "bold");
-          doc.setTextColor(17, 24, 39);
-          doc.text(item.label, marginX + 4, boxY);
-          const lblW = doc.getTextWidth(item.label);
-          doc.setFont("helvetica", "normal");
-          doc.setTextColor(31, 41, 55);
-          const wrappedVal = doc.splitTextToSize(item.value, usableW - 8 - lblW);
-          doc.text(wrappedVal, marginX + 4 + lblW, boxY);
-          boxY += Math.max(1, wrappedVal.length) * 4.5;
-        });
-
-        cursorY += boxContentHeight + 7;
-
-        // Intro
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(8.8);
-        doc.setTextColor(31, 41, 55);
         doc.text("En atención a su solicitud, tenemos el agrado de presentar nuestra propuesta. Precios en CLP.", marginX, cursorY);
-        cursorY += 3.5;
+        cursorY = Math.max(74.0, cursorY + 3.0); // Posición exacta 74.0 mm (209.76 pt)
 
-        // --- TABLA DE PRODUCTOS ---
-        let totalNeto = 0;
+        // --- CÁLCULOS RECONCILIADOS ---
+        const { ivas, totalNeto, totalIva, totalFinal } = calcularIvasReconciliados(CARRITO);
         let totalLista = 0;
 
+        // --- TABLA DE PRODUCTOS ---
         const head = info.promoMode
-          ? [["Código", "Marca", "Descripción", "Imagen", "Precio\nLista", "Desc.", "Precio\nunit. neto", "Cant.", "Total\nneto", "IVA", "Total con\nIVA"]]
+          ? [["Código", "Marca", "Descripción", "Imagen", "Precio\nLista", "Desc.", "Precio\nunit.\nneto", "Cant.", "Total\nneto", "IVA", "Total con\nIVA"]]
           : [["Código", "Marca", "Descripción", "Imagen", "Precio\nunitario\nneto", "Cant.", "Total\nneto", "IVA", "Total con\nIVA"]];
 
         const body = CARRITO.map((it, idx) => {
           const subNeto = it.precio_unitario * it.cantidad;
-          const ivaFila = Math.round(subNeto * 0.19);
+          const ivaFila = ivas[idx];
           const totFila = subNeto + ivaFila;
-          totalNeto += subNeto;
           totalLista += it.precio_lista * it.cantidad;
 
-          const base = [it.codigo, it.marca, it.descripcion, ""];
+          const codDisplay = (it.codigo || "").toUpperCase() === "SIN CÓDIGO" ? "SIN\nCÓDIGO" : (it.codigo || "");
+          const imgPlaceholder = itemImgs[idx] ? "" : (info.includeImages ? "Imagen no disponible" : "");
+          const base = [codDisplay, it.marca || "", it.descripcion || "", imgPlaceholder];
+
           if (info.promoMode) {
             base.push(
               formatCLP(it.precio_lista),
@@ -1817,8 +1862,6 @@
           return base;
         });
 
-        const totalIva = Math.round(totalNeto * 0.19);
-        const totalFinal = totalNeto + totalIva;
         const ahorroTotal = Math.max(0, totalLista - totalNeto);
 
         const foot = info.promoMode
@@ -1835,83 +1878,100 @@
               { content: formatCLP(totalFinal), styles: { halign: "right", fontStyle: "bold" } }
             ]];
 
+        // Anchos exactos en mm del formato oficial (suma = 190.0 mm)
         const columnStyles = info.promoMode
           ? {
-              0: { cellWidth: 18, halign: "center", fontStyle: "bold" },
-              1: { cellWidth: 14, halign: "center" },
-              2: { cellWidth: 40.9, halign: "left" },
-              3: { cellWidth: 18, halign: "center" },
-              4: { cellWidth: 16, halign: "right", textColor: [107, 114, 128] },
-              5: { cellWidth: 11, halign: "center", textColor: [5, 150, 105], fontStyle: "bold" },
-              6: { cellWidth: 17, halign: "right" },
-              7: { cellWidth: 9, halign: "center" },
-              8: { cellWidth: 16, halign: "right" },
-              9: { cellWidth: 15, halign: "right" },
-              10: { cellWidth: 17, halign: "right", fontStyle: "bold" }
+              0: { cellWidth: 15.0, halign: "center" },
+              1: { cellWidth: 13.0, halign: "center" },
+              2: { cellWidth: 38.0, halign: "left" },
+              3: { cellWidth: 24.0, halign: "center" },
+              4: { cellWidth: 16.0, halign: "right" },
+              5: { cellWidth: 10.0, halign: "center" },
+              6: { cellWidth: 17.0, halign: "right" },
+              7: { cellWidth: 9.0,  halign: "right" },
+              8: { cellWidth: 17.0, halign: "right" },
+              9: { cellWidth: 14.0, halign: "right" },
+              10: { cellWidth: 17.0, halign: "right" }
             }
           : {
-              0: { cellWidth: 20, halign: "center", fontStyle: "bold" },
-              1: { cellWidth: 16, halign: "center" },
-              2: { cellWidth: 53.9, halign: "left" },
-              3: { cellWidth: 21, halign: "center" },
-              4: { cellWidth: 18, halign: "right" },
-              5: { cellWidth: 10, halign: "center" },
-              6: { cellWidth: 18, halign: "right" },
-              7: { cellWidth: 17, halign: "right" },
-              8: { cellWidth: 18, halign: "right", fontStyle: "bold" }
+              0: { cellWidth: 17.0, halign: "center" },
+              1: { cellWidth: 16.0, halign: "center" },
+              2: { cellWidth: 48.0, halign: "left" },
+              3: { cellWidth: 31.0, halign: "center" },
+              4: { cellWidth: 19.0, halign: "right" },
+              5: { cellWidth: 10.0, halign: "right" },
+              6: { cellWidth: 18.0, halign: "right" },
+              7: { cellWidth: 14.0, halign: "right" },
+              8: { cellWidth: 17.0, halign: "right" }
             };
+
+        const fillBeige = [244, 244, 237];   // #F4F4ED
+        const borderGray = [125, 130, 125];  // #7D827D
 
         doc.autoTable({
           startY: cursorY,
           head,
           body,
           foot,
+          showHead: "everyPage",
           showFoot: "lastPage",
-          margin: { left: marginX, right: marginX, bottom: 18 },
+          rowPageBreak: "avoid",
+          margin: { top: 50.0, left: marginX, right: rightMargin, bottom: 18.0 },
           theme: "grid",
           styles: {
             font: "helvetica",
-            fontSize: 8,
-            cellPadding: { top: 2.5, right: 2, bottom: 2.5, left: 2 },
+            fontStyle: "normal",
+            fontSize: 7.5,
+            fillColor: [255, 255, 255],
+            textColor: [0, 0, 0],
+            cellPadding: { top: 2.0, right: 1.5, bottom: 2.0, left: 1.5 },
             valign: "middle",
-            textColor: [17, 24, 39],
-            lineColor: [203, 213, 225],
-            lineWidth: 0.25
+            lineColor: borderGray,
+            lineWidth: 0.2,
+            overflow: "linebreak"
           },
           headStyles: {
-            fillColor: [31, 41, 55],
-            textColor: [255, 255, 255],
+            fillColor: fillBeige,
+            textColor: [0, 0, 0],
             fontStyle: "bold",
+            fontSize: 7.0,
             halign: "center",
-            lineColor: [31, 41, 55],
-            lineWidth: 0.25
+            valign: "top",
+            cellPadding: { top: 2.5, right: 1.0, bottom: 2.0, left: 1.0 },
+            lineColor: borderGray,
+            lineWidth: 0.2
           },
           alternateRowStyles: {
-            fillColor: [249, 250, 251]
+            fillColor: [255, 255, 255]
           },
           footStyles: {
-            fillColor: [254, 243, 199],
-            textColor: [17, 24, 39],
+            fillColor: fillBeige,
+            textColor: [0, 0, 0],
             fontStyle: "bold",
-            fontSize: 8.5,
-            lineColor: [217, 119, 6],
-            lineWidth: 0.35
+            fontSize: 8.0,
+            valign: "middle",
+            cellPadding: { top: 2.0, right: 1.5, bottom: 2.0, left: 1.5 },
+            lineColor: borderGray,
+            lineWidth: 0.2
           },
           columnStyles,
           didParseCell: data => {
-            if (data.section === "body") {
-              if (itemImgs[data.row.index]) {
-                data.cell.styles.minCellHeight = 20;
-              }
+            if (data.section === "head") {
+              data.cell.styles.minCellHeight = 14.0;
+            } else if (data.section === "body") {
+              data.cell.styles.minCellHeight = info.includeImages ? 30.0 : 12.0;
+            } else if (data.section === "foot") {
+              data.cell.styles.minCellHeight = 8.0;
             }
           },
           didDrawCell: data => {
             if (data.section === "body" && data.column.index === 3) {
               const imgObj = itemImgs[data.row.index];
               if (imgObj) {
-                const pad = 1.6;
-                const maxW = data.cell.width - pad * 2;
-                const maxH = data.cell.height - pad * 2;
+                const padX = 1.0;
+                const padY = 1.8;
+                const maxW = data.cell.width - padX * 2;
+                const maxH = data.cell.height - padY * 2;
                 const dim = ajustarProporcion(imgObj.width, imgObj.height, maxW, maxH);
                 const x = data.cell.x + (data.cell.width - dim.w) / 2;
                 const y = data.cell.y + (data.cell.height - dim.h) / 2;
@@ -1921,74 +1981,74 @@
           }
         });
 
-        let afterY = doc.lastAutoTable.finalY + 7;
-        if (afterY > pageH - 52) {
-          doc.addPage();
-          afterY = 18;
-        }
-
-        if (info.promoMode && ahorroTotal > 0) {
-          doc.setFont("helvetica", "bold");
-          doc.setFontSize(8.8);
-          doc.setTextColor(5, 150, 105);
-          doc.text(`Ahorro promocional aplicado: ${formatCLP(ahorroTotal)} + IVA`, marginX, afterY);
-          afterY += 6;
-        }
-
-        // --- CONDICIONES DE VENTA Y FIRMA ---
-        doc.setFont("helvetica", "bold");
-        doc.setFontSize(9.5);
-        doc.setTextColor(17, 24, 39);
-        doc.text("Condiciones de venta", marginX, afterY);
-        doc.setDrawColor(245, 158, 11);
-        doc.setLineWidth(0.5);
-        doc.line(marginX, afterY + 1.5, marginX + 42, afterY + 1.5);
-        afterY += 6;
-
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(8.6);
-        doc.setTextColor(55, 65, 81);
-        doc.text(`Vigencia: ${info.dias} días desde la emisión, hasta ${info.vencimiento} (Santiago).`, marginX, afterY);
-        afterY += 4.6;
-
+        // --- CONDICIONES DE VENTA Y FIRMA (mantener juntas sin título huérfano) ---
         const condLines = doc.splitTextToSize(info.condicion, usableW);
-        doc.text(condLines, marginX, afterY);
-        afterY += condLines.length * 4.6;
+        const noteLines = info.notas ? doc.splitTextToSize(`Observaciones: ${info.notas}`, usableW) : [];
+        const hasPromoSaving = info.promoMode && ahorroTotal > 0;
+        const blockLinesCount = 4 + condLines.length + noteLines.length + (hasPromoSaving ? 1 : 0);
+        const estimatedBlockH = blockLinesCount * 6.0 + 4.0;
 
-        if (info.notas) {
-          const noteLines = doc.splitTextToSize(`Observaciones: ${info.notas}`, usableW);
-          doc.text(noteLines, marginX, afterY);
-          afterY += noteLines.length * 4.6;
+        let afterY = doc.lastAutoTable.finalY + 7.2;
+        if (afterY + estimatedBlockH > pageH - 18.0) {
+          doc.addPage();
+          afterY = 53.0; // Debajo del encabezado repetido en páginas 2+
         }
 
-        afterY += 8;
+        if (hasPromoSaving) {
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(8);
+          doc.setTextColor(0, 0, 0);
+          doc.text(`Ahorro promocional aplicado: ${formatCLP(ahorroTotal)} + IVA`, marginX, afterY);
+          afterY += 6.0;
+        }
+
         doc.setFont("helvetica", "bold");
-        doc.setFontSize(9.5);
-        doc.setTextColor(17, 24, 39);
-        doc.text("Enrique", marginX, afterY);
-        afterY += 4.5;
+        doc.setFontSize(8);
+        doc.setTextColor(0, 0, 0);
+        doc.text("Condiciones de venta", marginX, afterY);
+        afterY += 6.0;
+
         doc.setFont("helvetica", "normal");
-        doc.setFontSize(8.5);
-        doc.setTextColor(75, 85, 99);
+        doc.setFontSize(8);
+        doc.setTextColor(0, 0, 0);
+        doc.text(`Vigencia: ${info.dias} días desde la emisión, hasta ${info.vencimiento} (Santiago).`, marginX, afterY);
+        afterY += 6.0;
+
+        doc.text(condLines, marginX, afterY);
+        afterY += condLines.length > 1 ? (condLines.length - 1) * 3.8 + 6.0 : 6.0;
+
+        if (noteLines.length > 0) {
+          doc.text(noteLines, marginX, afterY);
+          afterY += noteLines.length > 1 ? (noteLines.length - 1) * 3.8 + 6.0 : 6.0;
+        }
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(8);
+        doc.setTextColor(0, 0, 0);
+        doc.text("Enrique", marginX, afterY);
+        afterY += 6.0;
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8);
+        doc.setTextColor(0, 0, 0);
         doc.text("ehernandez@vgmhs.cl | VGM Herramientas y Soluciones SpA", marginX, afterY);
 
-        // --- PIE DE PÁGINA EN TODAS LAS HOJAS ---
+        // --- ENCABEZADO Y PIE DE PÁGINA EN TODAS LAS HOJAS ---
         const totalPages = doc.getNumberOfPages();
         for (let p = 1; p <= totalPages; p++) {
           doc.setPage(p);
-          doc.setDrawColor(229, 231, 235);
-          doc.setLineWidth(0.25);
-          doc.line(marginX, pageH - 13, pageW - marginX, pageH - 13);
+          dibujarEncabezadoPDF(doc, info, pageW, marginX);
+
           doc.setFont("helvetica", "normal");
-          doc.setFontSize(7.8);
-          doc.setTextColor(107, 114, 128);
-          doc.text(`VGMHS | Cotización ${info.folio} | Página ${p} / ${totalPages}`, pageW / 2, pageH - 8.5, { align: "center" });
+          doc.setFontSize(7);
+          doc.setTextColor(90, 90, 90); // #5A5A5A
+          doc.text(`VGMHS | Cotización ${info.folio} | Página ${p} / ${totalPages}`, pageW / 2, pageH - 8.2, { align: "center" });
         }
 
         const pdfBlob = doc.output("blob");
-        const filename = `Cotizacion_${info.folio}_${limpiarNombreArchivo(info.cliente)}_${info.fechaArchivo}.pdf`;
+        const filename = `Cotizacion-${limpiarFolioArchivo(info.folio)}.pdf`;
         descargarBlob(pdfBlob, filename);
-        showToast("PDF corporativo descargado");
+        showToast("PDF descargado");
       } catch (err) {
         console.error(err);
         mostrarAviso("Error al generar PDF", `Ocurrió un problema inesperado: ${err.message || err}`);
@@ -1999,8 +2059,8 @@
     }
 
     // =========================================================================
-    // EXPORTACIÓN 3: GENERAR EXCEL (.XLSX) CORPORATIVO CON EXCELJS
-    // Incluye logo, fotos, colores VGM, bordes, moneda CLP y fórmulas activas
+    // EXPORTACIÓN 3: GENERAR EXCEL (.XLSX) CON EL MISMO FORMATO OFICIAL
+    // Incluye logo VGM, fotos, colores #F4F4ED / #7D827D, Arial, moneda CLP y fórmulas
     // =========================================================================
     async function exportarExcel() {
       if (CARRITO.length === 0) {
@@ -2023,16 +2083,15 @@
         const lastColIdx = promo ? 11 : 9; // K = 11, I = 9
         const lastColLetter = promo ? "K" : "I";
 
-        // Pre-cargar logo e imágenes
-        const logoPromise = cargarImagenPNG("logo.jpg", 420);
+        // Pre-cargar fotos de productos
         const itemImgPromises = info.includeImages
-          ? CARRITO.map(it => cargarImagenPNG(it.imagen, 240))
+          ? CARRITO.map(it => cargarImagenPNG(it.imagen, 320))
           : CARRITO.map(() => Promise.resolve(null));
-
-        const [logoObj, ...itemImgs] = await Promise.all([logoPromise, ...itemImgPromises]);
+        const itemImgs = await Promise.all(itemImgPromises);
 
         const workbook = new ExcelJS.Workbook();
-        workbook.creator = "VGM Herramientas y Soluciones SpA";
+        workbook.creator = "VGMHS";
+        workbook.title = `Cotización ${info.folio}`;
         workbook.created = new Date();
 
         const ws = workbook.addWorksheet("Cotizacion", {
@@ -2043,315 +2102,288 @@
             fitToPage: true,
             fitToWidth: 1,
             fitToHeight: 0,
-            margins: { left: 0.35, right: 0.35, top: 0.4, bottom: 0.4, header: 0.2, footer: 0.2 }
+            margins: { left: 0.51, right: 0.51, top: 0.39, bottom: 0.55, header: 0.2, footer: 0.22 }
+          },
+          headerFooter: {
+            oddFooter: `&C&"Arial,Regular"&7&K5A5A5AVGMHS | Cotización ${info.folio} | Página &P / &N`
           }
         });
 
-        // Anchos de columna calibrados para evitar texto cortado
+        // Anchos exactos en proporción al formato oficial (17/16/48/31/19/10/18/14/17 mm ≈ 100 chars, escala ~96% en Carta)
         ws.columns = promo
           ? [
-              { width: 14 }, // A Código
-              { width: 14 }, // B Marca
-              { width: 42 }, // C Descripción
-              { width: 14 }, // D Imagen
-              { width: 14 }, // E Precio Lista
-              { width: 10 }, // F % Desc.
-              { width: 16 }, // G Precio unit. neto
-              { width: 9 },  // H Cant.
-              { width: 15 }, // I Total neto
-              { width: 14 }, // J IVA
-              { width: 16 }  // K Total con IVA
+              { width: 8.2 },  // A Código
+              { width: 7.3 },  // B Marca
+              { width: 19.5 }, // C Descripción
+              { width: 12.8 }, // D Imagen
+              { width: 8.8 },  // E Precio Lista
+              { width: 5.5 },  // F Desc.
+              { width: 9.2 },  // G Precio unit. neto
+              { width: 4.9 },  // H Cant.
+              { width: 9.0 },  // I Total neto
+              { width: 7.4 },  // J IVA
+              { width: 9.0 }   // K Total con IVA
             ]
           : [
-              { width: 15 }, // A Código
-              { width: 15 }, // B Marca
-              { width: 46 }, // C Descripción
-              { width: 15 }, // D Imagen
-              { width: 17 }, // E Precio unit. neto
-              { width: 9 },  // F Cant.
-              { width: 16 }, // G Total neto
-              { width: 14 }, // H IVA
-              { width: 17 }  // I Total con IVA
+              { width: 9.0 },  // A Código
+              { width: 8.0 },  // B Marca
+              { width: 25.0 }, // C Descripción
+              { width: 16.0 }, // D Imagen
+              { width: 10.0 }, // E Precio unit. neto
+              { width: 5.3 },  // F Cant.
+              { width: 9.5 },  // G Total neto
+              { width: 7.8 },  // H IVA
+              { width: 9.4 }   // I Total con IVA
             ];
 
-        const thinBorderGray = {
-          top: { style: "thin", color: { argb: "FFCBD5E1" } },
-          left: { style: "thin", color: { argb: "FFCBD5E1" } },
-          bottom: { style: "thin", color: { argb: "FFCBD5E1" } },
-          right: { style: "thin", color: { argb: "FFCBD5E1" } }
+        const borderCell = {
+          top:    { style: "thin", color: { argb: "FF7D827D" } },
+          left:   { style: "thin", color: { argb: "FF7D827D" } },
+          bottom: { style: "thin", color: { argb: "FF7D827D" } },
+          right:  { style: "thin", color: { argb: "FF7D827D" } }
         };
 
+        const fillBeige = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF4F4ED" } };
+        const fillWhite = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFFFFFF" } };
         const clpFmt = '"$"#,##0;-"$"#,##0;"$"0';
-        const fontBase = "Calibri";
+        const fontBase = "Arial";
 
-        // --- FILAS 1 a 3: MEMBRETE Y LOGO ---
+        // --- FILAS 1 a 3: LOGO VGM (IZQ) Y FOLIO/FECHAS (DER) ---
         ws.getRow(1).height = 24;
-        ws.getRow(2).height = 18;
-        ws.getRow(3).height = 18;
+        ws.getRow(2).height = 16;
+        ws.getRow(3).height = 16;
 
-        if (logoObj) {
-          ws.mergeCells("A1:B3");
-          const logoId = workbook.addImage({
-            base64: logoObj.dataUrl,
-            extension: "png"
-          });
-          const dim = ajustarProporcion(logoObj.width, logoObj.height, 185, 68);
-          ws.addImage(logoId, {
-            tl: { col: 0.08, row: 0.15 },
-            ext: { width: dim.w, height: dim.h },
-            editAs: "oneCell"
-          });
-        }
+        ws.mergeCells("A1:B3");
+        const logoId = workbook.addImage({
+          base64: EXPORT_LOGO_OBJ.dataUrl,
+          extension: "png"
+        });
+        const logoDim = ajustarProporcion(EXPORT_LOGO_OBJ.width, EXPORT_LOGO_OBJ.height, 124, 62);
+        ws.addImage(logoId, {
+          tl: { col: 0.02, row: 0.05 },
+          ext: { width: Math.round(logoDim.w), height: Math.round(logoDim.h) },
+          editAs: "oneCell"
+        });
 
-        const companyStartCol = logoObj ? "C" : "A";
-        const companyEndCol = promo ? "G" : "F";
-        const folioStartCol = promo ? "H" : "G";
+        const folioStartCol = promo ? "G" : "E";
 
-        ws.mergeCells(`${companyStartCol}1:${companyEndCol}1`);
-        const c1 = ws.getCell(`${companyStartCol}1`);
-        c1.value = "VGM HERRAMIENTAS Y SOLUCIONES SpA";
-        c1.font = { name: fontBase, size: 13, bold: true, color: { argb: "FF111827" } };
-        c1.alignment = { vertical: "bottom", horizontal: "left" };
-
-        ws.mergeCells(`${companyStartCol}2:${companyEndCol}2`);
-        const c2 = ws.getCell(`${companyStartCol}2`);
-        c2.value = "RUT 76.834.968-1 | Chopin 2848, San Joaquín, Santiago";
-        c2.font = { name: fontBase, size: 9.5, color: { argb: "FF4B5563" } };
-        c2.alignment = { vertical: "middle", horizontal: "left" };
-
-        ws.mergeCells(`${companyStartCol}3:${companyEndCol}3`);
-        const c3 = ws.getCell(`${companyStartCol}3`);
-        c3.value = "+56 9 7397 7696 | ventas@vgmhs.cl";
-        c3.font = { name: fontBase, size: 9.5, color: { argb: "FF4B5563" } };
-        c3.alignment = { vertical: "top", horizontal: "left" };
-
-        // Folio y fechas a la derecha
         ws.mergeCells(`${folioStartCol}1:${lastColLetter}1`);
         const f1 = ws.getCell(`${folioStartCol}1`);
         f1.value = `COTIZACIÓN ${info.folio}`;
-        f1.font = { name: fontBase, size: 16, bold: true, color: { argb: "FF111827" } };
-        f1.alignment = { vertical: "bottom", horizontal: "right" };
+        f1.font = { name: fontBase, size: 13, bold: true, color: { argb: "FF232C2A" } };
+        f1.alignment = { vertical: "middle", horizontal: "right" };
 
         ws.mergeCells(`${folioStartCol}2:${lastColLetter}2`);
         const f2 = ws.getCell(`${folioStartCol}2`);
         f2.value = `Emisión: ${info.emision} (Santiago)`;
-        f2.font = { name: fontBase, size: 9.5, color: { argb: "FF4B5563" } };
-        f2.alignment = { vertical: "middle", horizontal: "right" };
+        f2.font = { name: fontBase, size: 8.5, color: { argb: "FF232C2A" } };
+        f2.alignment = { vertical: "bottom", horizontal: "right" };
 
         ws.mergeCells(`${folioStartCol}3:${lastColLetter}3`);
         const f3 = ws.getCell(`${folioStartCol}3`);
         f3.value = `Vigente hasta: ${info.vencimiento}`;
-        f3.font = { name: fontBase, size: 9.5, bold: true, color: { argb: "FFB45309" } };
-        f3.alignment = { vertical: "top", horizontal: "right" };
+        f3.font = { name: fontBase, size: 8.5, color: { argb: "FF232C2A" } };
+        f3.alignment = { vertical: "middle", horizontal: "right" };
 
-        // --- FILA 4: FRANJA AMARILLA VGM ---
-        ws.getRow(4).height = 5;
-        for (let c = 1; c <= lastColIdx; c++) {
-          ws.getCell(4, c).fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF59E0B" } };
-        }
+        // --- FILAS 4 a 6: DATOS EMPRESA (SIN FRANJA AMARILLA) ---
+        ws.getRow(4).height = 14;
+        ws.mergeCells(`A4:${lastColLetter}4`);
+        const c1 = ws.getCell("A4");
+        c1.value = "VGM HERRAMIENTAS Y SOLUCIONES SpA";
+        c1.font = { name: fontBase, size: 8.5, bold: true, color: { argb: "FF232C2A" } };
+        c1.alignment = { vertical: "bottom", horizontal: "left" };
 
-        ws.getRow(5).height = 8;
+        ws.getRow(5).height = 13;
+        ws.mergeCells(`A5:${lastColLetter}5`);
+        const c2 = ws.getCell("A5");
+        c2.value = "RUT 76.834.968-1 | Chopin 2848, San Joaquín, Santiago";
+        c2.font = { name: fontBase, size: 8, color: { argb: "FF232C2A" } };
+        c2.alignment = { vertical: "middle", horizontal: "left" };
 
-        // --- FILAS 6 a 9: TARJETA CLIENTE Y DESPACHO ---
-        const clientRows = [
-          ["Cliente / Razón social:", `${info.cliente}${info.rut ? " · RUT " + info.rut : ""}`],
-          ["Contacto / Atención:", info.contacto || "—"],
-          ["Correo electrónico:", info.correo || "—"],
-          ["Despacho:", info.despacho]
+        ws.getRow(6).height = 13;
+        ws.mergeCells(`A6:${lastColLetter}6`);
+        const c3 = ws.getCell("A6");
+        c3.value = "+56 9 7397 7696 | ventas@vgmhs.cl";
+        c3.font = { name: fontBase, size: 8, color: { argb: "FF232C2A" } };
+        c3.alignment = { vertical: "top", horizontal: "left" };
+
+        ws.getRow(7).height = 6;
+
+        // --- BLOQUE CLIENTE Y DESPACHO (TEXTO LIMPIO, SIN CAJA NI FONDO) ---
+        let cur = 8;
+        const clientLines = [
+          { text: `Cliente / Razón social: ${info.cliente}${info.rut ? " · RUT " + info.rut : ""}`, bold: true }
         ];
+        if (info.contacto) clientLines.push({ text: `Atención: ${info.contacto}`, bold: false });
+        if (info.correo) clientLines.push({ text: info.correo, bold: false });
+        clientLines.push({ text: `Despacho: ${info.despacho}`, bold: false });
+        clientLines.push({ text: "En atención a su solicitud, tenemos el agrado de presentar nuestra propuesta. Precios en CLP.", bold: false });
 
-        clientRows.forEach((pair, idx) => {
-          const r = 6 + idx;
-          ws.getRow(r).height = 20;
-          ws.mergeCells(`A${r}:B${r}`);
-          ws.mergeCells(`C${r}:${lastColLetter}${r}`);
-
-          const lblCell = ws.getCell(`A${r}`);
-          lblCell.value = pair[0];
-          lblCell.font = { name: fontBase, size: 10, bold: true, color: { argb: "FF1F2937" } };
-          lblCell.alignment = { vertical: "middle", horizontal: "left", indent: 1 };
-
-          const valCell = ws.getCell(`C${r}`);
-          valCell.value = pair[1];
-          valCell.font = { name: fontBase, size: 10, bold: idx === 0, color: { argb: "FF111827" } };
-          valCell.alignment = { vertical: "middle", horizontal: "left", wrapText: true };
-
-          for (let c = 1; c <= lastColIdx; c++) {
-            const cell = ws.getCell(r, c);
-            cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF8FAFC" } };
-            cell.border = {
-              top: idx === 0 ? { style: "thin", color: { argb: "FFCBD5E1" } } : undefined,
-              bottom: idx === clientRows.length - 1 ? { style: "thin", color: { argb: "FFCBD5E1" } } : undefined,
-              left: c === 1 ? { style: "thin", color: { argb: "FFCBD5E1" } } : undefined,
-              right: c === lastColIdx ? { style: "thin", color: { argb: "FFCBD5E1" } } : undefined
-            };
-          }
+        clientLines.forEach(line => {
+          ws.getRow(cur).height = 16;
+          ws.mergeCells(`A${cur}:${lastColLetter}${cur}`);
+          const cell = ws.getCell(`A${cur}`);
+          cell.value = line.text;
+          cell.font = { name: fontBase, size: 8.5, bold: line.bold, color: { argb: "FF000000" } };
+          cell.alignment = { vertical: "middle", horizontal: "left", wrapText: true };
+          cur++;
         });
 
-        ws.getRow(10).height = 8;
+        ws.getRow(cur).height = 5;
+        cur++;
 
-        // --- FILA 11: TEXTO INTRODUCTORIO ---
-        ws.getRow(11).height = 20;
-        ws.mergeCells(`A11:${lastColLetter}11`);
-        const introCell = ws.getCell("A11");
-        introCell.value = "En atención a su solicitud, tenemos el agrado de presentar nuestra propuesta. Precios en CLP.";
-        introCell.font = { name: fontBase, size: 10, italic: true, color: { argb: "FF374151" } };
-        introCell.alignment = { vertical: "middle", horizontal: "left" };
-
-        // --- FILA 12: ENCABEZADO DE TABLA ---
-        const headerRowIdx = 12;
-        ws.getRow(headerRowIdx).height = 30;
+        // --- ENCABEZADO DE TABLA ---
+        const headerRowIdx = cur;
+        ws.getRow(headerRowIdx).height = 39;
         const headers = promo
-          ? ["Código", "Marca", "Descripción", "Imagen", "Precio Lista", "% Desc.", "Precio unitario neto", "Cant.", "Total neto", "IVA", "Total con IVA"]
-          : ["Código", "Marca", "Descripción", "Imagen", "Precio unitario neto", "Cant.", "Total neto", "IVA", "Total con IVA"];
+          ? ["Código", "Marca", "Descripción", "Imagen", "Precio\nLista", "Desc.", "Precio\nunit.\nneto", "Cant.", "Total\nneto", "IVA", "Total con\nIVA"]
+          : ["Código", "Marca", "Descripción", "Imagen", "Precio\nunitario\nneto", "Cant.", "Total\nneto", "IVA", "Total con\nIVA"];
 
         headers.forEach((txt, i) => {
           const cell = ws.getCell(headerRowIdx, i + 1);
           cell.value = txt;
-          cell.font = { name: fontBase, size: 10, bold: true, color: { argb: "FFFFFFFF" } };
-          cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF1F2937" } };
-          cell.alignment = { vertical: "middle", horizontal: "center", wrapText: true };
-          cell.border = {
-            top: { style: "thin", color: { argb: "FF1F2937" } },
-            left: { style: "thin", color: { argb: "FF374151" } },
-            right: { style: "thin", color: { argb: "FF374151" } },
-            bottom: { style: "medium", color: { argb: "FFF59E0B" } }
-          };
+          cell.font = { name: fontBase, size: 7.5, bold: true, color: { argb: "FF000000" } };
+          cell.fill = fillBeige;
+          cell.alignment = { vertical: "top", horizontal: "center", wrapText: true };
+          cell.border = borderCell;
         });
 
+        ws.pageSetup.printTitlesRow = `${headerRowIdx}:${headerRowIdx}`;
+
         // --- FILAS DE PRODUCTOS ---
-        let sumNeto = 0;
-        let sumIva = 0;
-        let sumTotal = 0;
+        const { ivas, totalNeto, totalIva, totalFinal } = calcularIvasReconciliados(CARRITO);
         let sumLista = 0;
+        cur++;
+        const firstItemRow = cur;
+
+        const imgColWidthChars = promo ? 12.8 : 16.0;
+        const imgColPx = imgColWidthChars * 7.5; // aprox 153 px en col D estándar
 
         CARRITO.forEach((it, idx) => {
-          const r = headerRowIdx + 1 + idx;
+          const r = cur + idx;
           const imgObj = itemImgs[idx];
-          const zebra = idx % 2 === 1 ? "FFF9FAFB" : "FFFFFFFF";
 
           const subNeto = it.precio_unitario * it.cantidad;
-          const ivaFila = Math.round(subNeto * 0.19);
+          const ivaFila = ivas[idx];
           const totFila = subNeto + ivaFila;
-          sumNeto += subNeto;
-          sumIva += ivaFila;
-          sumTotal += totFila;
           sumLista += it.precio_lista * it.cantidad;
 
-          // Calcular altura de fila holgada para texto + imagen
-          const lineasDesc = estimarLineasTexto(it.descripcion, promo ? 38 : 42);
-          const hTexto = lineasDesc * 15 + 10;
-          ws.getRow(r).height = imgObj ? Math.max(60, hTexto) : Math.max(28, hTexto);
+          const lineasDesc = estimarLineasTexto(it.descripcion, promo ? 25 : 32);
+          const hTexto = lineasDesc * 11.5 + 12;
+          ws.getRow(r).height = info.includeImages ? Math.max(85, hTexto) : Math.max(24, hTexto);
+
+          const codDisplay = (it.codigo || "").toUpperCase() === "SIN CÓDIGO" ? "SIN\nCÓDIGO" : (it.codigo || "");
 
           const cCod = ws.getCell(r, 1);
-          cCod.value = it.codigo;
-          cCod.font = { name: fontBase, size: 10, bold: true, color: { argb: "FF111827" } };
-          cCod.alignment = { vertical: "middle", horizontal: "center" };
+          cCod.value = codDisplay;
+          cCod.font = { name: fontBase, size: 8, color: { argb: "FF000000" } };
+          cCod.alignment = { vertical: "middle", horizontal: "center", wrapText: true };
 
           const cMarca = ws.getCell(r, 2);
-          cMarca.value = it.marca;
-          cMarca.font = { name: fontBase, size: 9.5, color: { argb: "FF374151" } };
+          cMarca.value = it.marca || "";
+          cMarca.font = { name: fontBase, size: 8, color: { argb: "FF000000" } };
           cMarca.alignment = { vertical: "middle", horizontal: "center", wrapText: true };
 
           const cDesc = ws.getCell(r, 3);
-          cDesc.value = it.descripcion;
-          cDesc.font = { name: fontBase, size: 9.5, color: { argb: "FF1F2937" } };
+          cDesc.value = it.descripcion || "";
+          cDesc.font = { name: fontBase, size: 8, color: { argb: "FF000000" } };
           cDesc.alignment = { vertical: "middle", horizontal: "left", wrapText: true };
 
-          // Celda imagen (columna 4 / D)
-          ws.getCell(r, 4).alignment = { vertical: "middle", horizontal: "center" };
+          const cImg = ws.getCell(r, 4);
+          cImg.value = imgObj ? "" : (info.includeImages ? "Imagen no disponible" : "");
+          cImg.font = { name: fontBase, size: 7.5, color: { argb: "FF000000" } };
+          cImg.alignment = { vertical: "middle", horizontal: "center", wrapText: true };
 
           if (promo) {
             const cLista = ws.getCell(r, 5);
             cLista.value = it.precio_lista;
             cLista.numFmt = clpFmt;
-            cLista.font = { name: fontBase, size: 9.5, strike: true, color: { argb: "FF6B7280" } };
+            cLista.font = { name: fontBase, size: 8, color: { argb: "FF000000" } };
             cLista.alignment = { vertical: "middle", horizontal: "right" };
 
             const cDescPct = ws.getCell(r, 6);
             cDescPct.value = it.descuento / 100;
             cDescPct.numFmt = "0.0%";
-            cDescPct.font = { name: fontBase, size: 9.5, bold: true, color: { argb: "FF059669" } };
+            cDescPct.font = { name: fontBase, size: 8, color: { argb: "FF000000" } };
             cDescPct.alignment = { vertical: "middle", horizontal: "center" };
 
             const cUnit = ws.getCell(r, 7);
             cUnit.value = { formula: `ROUND(E${r}*(1-F${r}),0)`, result: it.precio_unitario };
             cUnit.numFmt = clpFmt;
-            cUnit.font = { name: fontBase, size: 10, color: { argb: "FF111827" } };
+            cUnit.font = { name: fontBase, size: 8, color: { argb: "FF000000" } };
             cUnit.alignment = { vertical: "middle", horizontal: "right" };
 
             const cQty = ws.getCell(r, 8);
             cQty.value = it.cantidad;
             cQty.numFmt = "#,##0";
-            cQty.font = { name: fontBase, size: 10, color: { argb: "FF111827" } };
-            cQty.alignment = { vertical: "middle", horizontal: "center" };
+            cQty.font = { name: fontBase, size: 8, color: { argb: "FF000000" } };
+            cQty.alignment = { vertical: "middle", horizontal: "right" };
 
             const cSub = ws.getCell(r, 9);
             cSub.value = { formula: `G${r}*H${r}`, result: subNeto };
             cSub.numFmt = clpFmt;
-            cSub.font = { name: fontBase, size: 10, color: { argb: "FF111827" } };
+            cSub.font = { name: fontBase, size: 8, color: { argb: "FF000000" } };
             cSub.alignment = { vertical: "middle", horizontal: "right" };
 
             const cIva = ws.getCell(r, 10);
             cIva.value = { formula: `ROUND(I${r}*0.19,0)`, result: ivaFila };
             cIva.numFmt = clpFmt;
-            cIva.font = { name: fontBase, size: 10, color: { argb: "FF374151" } };
+            cIva.font = { name: fontBase, size: 8, color: { argb: "FF000000" } };
             cIva.alignment = { vertical: "middle", horizontal: "right" };
 
             const cTot = ws.getCell(r, 11);
             cTot.value = { formula: `I${r}+J${r}`, result: totFila };
             cTot.numFmt = clpFmt;
-            cTot.font = { name: fontBase, size: 10, bold: true, color: { argb: "FF111827" } };
+            cTot.font = { name: fontBase, size: 8, color: { argb: "FF000000" } };
             cTot.alignment = { vertical: "middle", horizontal: "right" };
           } else {
             const cUnit = ws.getCell(r, 5);
             cUnit.value = it.precio_unitario;
             cUnit.numFmt = clpFmt;
-            cUnit.font = { name: fontBase, size: 10, color: { argb: "FF111827" } };
+            cUnit.font = { name: fontBase, size: 8, color: { argb: "FF000000" } };
             cUnit.alignment = { vertical: "middle", horizontal: "right" };
 
             const cQty = ws.getCell(r, 6);
             cQty.value = it.cantidad;
             cQty.numFmt = "#,##0";
-            cQty.font = { name: fontBase, size: 10, color: { argb: "FF111827" } };
-            cQty.alignment = { vertical: "middle", horizontal: "center" };
+            cQty.font = { name: fontBase, size: 8, color: { argb: "FF000000" } };
+            cQty.alignment = { vertical: "middle", horizontal: "right" };
 
             const cSub = ws.getCell(r, 7);
             cSub.value = { formula: `E${r}*F${r}`, result: subNeto };
             cSub.numFmt = clpFmt;
-            cSub.font = { name: fontBase, size: 10, color: { argb: "FF111827" } };
+            cSub.font = { name: fontBase, size: 8, color: { argb: "FF000000" } };
             cSub.alignment = { vertical: "middle", horizontal: "right" };
 
             const cIva = ws.getCell(r, 8);
             cIva.value = { formula: `ROUND(G${r}*0.19,0)`, result: ivaFila };
             cIva.numFmt = clpFmt;
-            cIva.font = { name: fontBase, size: 10, color: { argb: "FF374151" } };
+            cIva.font = { name: fontBase, size: 8, color: { argb: "FF000000" } };
             cIva.alignment = { vertical: "middle", horizontal: "right" };
 
             const cTot = ws.getCell(r, 9);
             cTot.value = { formula: `G${r}+H${r}`, result: totFila };
             cTot.numFmt = clpFmt;
-            cTot.font = { name: fontBase, size: 10, bold: true, color: { argb: "FF111827" } };
+            cTot.font = { name: fontBase, size: 8, color: { argb: "FF000000" } };
             cTot.alignment = { vertical: "middle", horizontal: "right" };
           }
 
           for (let c = 1; c <= lastColIdx; c++) {
             const cell = ws.getCell(r, c);
-            cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: zebra } };
-            cell.border = thinBorderGray;
+            cell.fill = fillWhite;
+            cell.border = borderCell;
           }
 
-          // Incrustar imagen centrada en la celda D{r}
+          // Incrustar imagen centrada en celda D{r}
           if (imgObj) {
             const imgId = workbook.addImage({
               base64: imgObj.dataUrl,
               extension: "png"
             });
-            const colPx = (promo ? 14 : 15) * 7.2; // ~100-108 px
-            const rowPx = ws.getRow(r).height * 1.333; // ~80 px
-            const dim = ajustarProporcion(imgObj.width, imgObj.height, colPx - 14, rowPx - 10);
-            const offsetCol = Math.max(0.05, ((colPx - dim.w) / 2) / colPx);
-            const offsetRow = Math.max(0.06, ((rowPx - dim.h) / 2) / rowPx);
+            const rowPx = ws.getRow(r).height * 1.333;
+            const dim = ajustarProporcion(imgObj.width, imgObj.height, imgColPx - 12, rowPx - 12);
+            const offsetCol = Math.max(0.03, ((imgColPx - dim.w) / 2) / imgColPx);
+            const offsetRow = Math.max(0.04, ((rowPx - dim.h) / 2) / rowPx);
             ws.addImage(imgId, {
               tl: { col: 3 + offsetCol, row: (r - 1) + offsetRow },
               ext: { width: Math.round(dim.w), height: Math.round(dim.h) },
@@ -2360,17 +2392,16 @@
           }
         });
 
-        // --- FILA DE TOTALES ---
-        const firstItemRow = headerRowIdx + 1;
-        const lastItemRow = headerRowIdx + CARRITO.length;
+        // --- FILA TOTAL CLP (#F4F4ED, BORDES #7D827D) ---
+        const lastItemRow = firstItemRow + CARRITO.length - 1;
         const totalRowIdx = lastItemRow + 1;
-        ws.getRow(totalRowIdx).height = 26;
+        ws.getRow(totalRowIdx).height = 23;
 
         const mergeEndLetter = promo ? "H" : "F";
         ws.mergeCells(`A${totalRowIdx}:${mergeEndLetter}${totalRowIdx}`);
         const lblTotal = ws.getCell(`A${totalRowIdx}`);
         lblTotal.value = "TOTAL CLP";
-        lblTotal.font = { name: fontBase, size: 11, bold: true, color: { argb: "FF111827" } };
+        lblTotal.font = { name: fontBase, size: 8.5, bold: true, color: { argb: "FF000000" } };
         lblTotal.alignment = { vertical: "middle", horizontal: "right" };
 
         const colNetIdx = promo ? 9 : 7;
@@ -2381,56 +2412,53 @@
         const lTot = promo ? "K" : "I";
 
         const cSumNet = ws.getCell(totalRowIdx, colNetIdx);
-        cSumNet.value = { formula: `SUM(${lNet}${firstItemRow}:${lNet}${lastItemRow})`, result: sumNeto };
+        cSumNet.value = { formula: `SUM(${lNet}${firstItemRow}:${lNet}${lastItemRow})`, result: totalNeto };
         cSumNet.numFmt = clpFmt;
-        cSumNet.font = { name: fontBase, size: 11, bold: true, color: { argb: "FF111827" } };
+        cSumNet.font = { name: fontBase, size: 8.5, bold: true, color: { argb: "FF000000" } };
         cSumNet.alignment = { vertical: "middle", horizontal: "right" };
 
+        // IVA total calculado sobre Total Neto (criterio SII y exacto al PDF)
         const cSumIva = ws.getCell(totalRowIdx, colIvaIdx);
-        cSumIva.value = { formula: `SUM(${lIva}${firstItemRow}:${lIva}${lastItemRow})`, result: sumIva };
+        cSumIva.value = { formula: `ROUND(${lNet}${totalRowIdx}*0.19,0)`, result: totalIva };
         cSumIva.numFmt = clpFmt;
-        cSumIva.font = { name: fontBase, size: 11, bold: true, color: { argb: "FF111827" } };
+        cSumIva.font = { name: fontBase, size: 8.5, bold: true, color: { argb: "FF000000" } };
         cSumIva.alignment = { vertical: "middle", horizontal: "right" };
 
         const cSumTot = ws.getCell(totalRowIdx, colTotIdx);
-        cSumTot.value = { formula: `SUM(${lTot}${firstItemRow}:${lTot}${lastItemRow})`, result: sumTotal };
+        cSumTot.value = { formula: `${lNet}${totalRowIdx}+${lIva}${totalRowIdx}`, result: totalFinal };
         cSumTot.numFmt = clpFmt;
-        cSumTot.font = { name: fontBase, size: 11.5, bold: true, color: { argb: "FF111827" } };
+        cSumTot.font = { name: fontBase, size: 8.5, bold: true, color: { argb: "FF000000" } };
         cSumTot.alignment = { vertical: "middle", horizontal: "right" };
 
         for (let c = 1; c <= lastColIdx; c++) {
           const cell = ws.getCell(totalRowIdx, c);
-          cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFEF3C7" } };
-          cell.border = {
-            top: { style: "medium", color: { argb: "FFD97706" } },
-            bottom: { style: "medium", color: { argb: "FFD97706" } },
-            left: c === 1 ? { style: "thin", color: { argb: "FFD97706" } } : { style: "thin", color: { argb: "FFFCD34D" } },
-            right: c === lastColIdx ? { style: "thin", color: { argb: "FFD97706" } } : { style: "thin", color: { argb: "FFFCD34D" } }
-          };
+          cell.fill = fillBeige;
+          cell.border = borderCell;
         }
 
-        let cur = totalRowIdx + 1;
-        const ahorro = Math.max(0, sumLista - sumNeto);
+        cur = totalRowIdx + 1;
+
+        const ahorro = Math.max(0, sumLista - totalNeto);
         if (promo && ahorro > 0) {
-          ws.getRow(cur).height = 20;
+          ws.getRow(cur).height = 17;
           ws.mergeCells(`A${cur}:${lastColLetter}${cur}`);
           const sav = ws.getCell(`A${cur}`);
           sav.value = `Ahorro promocional aplicado: ${formatCLP(ahorro)} + IVA`;
-          sav.font = { name: fontBase, size: 10, bold: true, color: { argb: "FF059669" } };
-          sav.alignment = { vertical: "middle", horizontal: "right" };
+          sav.font = { name: fontBase, size: 8, color: { argb: "FF000000" } };
+          sav.alignment = { vertical: "middle", horizontal: "left" };
           cur++;
         }
 
-        // --- CONDICIONES DE VENTA Y FIRMA ---
-        ws.getRow(cur).height = 12;
+        // --- CONDICIONES DE VENTA Y FIRMA (LIMPIO, SIN LÍNEA AMARILLA) ---
+        ws.getRow(cur).height = 8;
         cur++;
 
-        ws.getRow(cur).height = 20;
-        ws.mergeCells(`A${cur}:C${cur}`);
+        ws.getRow(cur).height = 16;
+        ws.mergeCells(`A${cur}:${lastColLetter}${cur}`);
         const condTitle = ws.getCell(`A${cur}`);
         condTitle.value = "Condiciones de venta";
-        condTitle.font = { name: fontBase, size: 10.5, bold: true, color: { argb: "FF111827" } };
-        condTitle.border = { bottom: { style: "medium", color: { argb: "FFF59E0B" } } };
+        condTitle.font = { name: fontBase, size: 8.5, bold: true, color: { argb: "FF000000" } };
+        condTitle.alignment = { vertical: "middle", horizontal: "left" };
         cur++;
 
         const condTexts = [
@@ -2440,49 +2468,37 @@
         if (info.notas) condTexts.push(`Observaciones: ${info.notas}`);
 
         condTexts.forEach(txt => {
-          ws.getRow(cur).height = 18;
+          ws.getRow(cur).height = 16;
           ws.mergeCells(`A${cur}:${lastColLetter}${cur}`);
           const cc = ws.getCell(`A${cur}`);
           cc.value = txt;
-          cc.font = { name: fontBase, size: 9.5, color: { argb: "FF374151" } };
+          cc.font = { name: fontBase, size: 8.5, color: { argb: "FF000000" } };
           cc.alignment = { vertical: "middle", horizontal: "left", wrapText: true };
           cur++;
         });
 
-        ws.getRow(cur).height = 14;
-        cur++;
-
-        ws.getRow(cur).height = 18;
+        ws.getRow(cur).height = 16;
         ws.mergeCells(`A${cur}:${lastColLetter}${cur}`);
         const sig1 = ws.getCell(`A${cur}`);
         sig1.value = "Enrique";
-        sig1.font = { name: fontBase, size: 10.5, bold: true, color: { argb: "FF111827" } };
+        sig1.font = { name: fontBase, size: 8.5, bold: true, color: { argb: "FF000000" } };
+        sig1.alignment = { vertical: "middle", horizontal: "left" };
         cur++;
 
-        ws.getRow(cur).height = 17;
+        ws.getRow(cur).height = 16;
         ws.mergeCells(`A${cur}:${lastColLetter}${cur}`);
         const sig2 = ws.getCell(`A${cur}`);
         sig2.value = "ehernandez@vgmhs.cl | VGM Herramientas y Soluciones SpA";
-        sig2.font = { name: fontBase, size: 9.5, color: { argb: "FF4B5563" } };
-        cur++;
-
-        ws.getRow(cur).height = 14;
-        cur++;
-        ws.getRow(cur).height = 16;
-        ws.mergeCells(`A${cur}:${lastColLetter}${cur}`);
-        const foot = ws.getCell(`A${cur}`);
-        foot.value = `VGMHS | Cotización ${info.folio}`;
-        foot.font = { name: fontBase, size: 8.5, color: { argb: "FF9CA3AF" } };
-        foot.alignment = { vertical: "middle", horizontal: "center" };
-        foot.border = { top: { style: "thin", color: { argb: "FFE5E7EB" } } };
+        sig2.font = { name: fontBase, size: 8.5, color: { argb: "FF000000" } };
+        sig2.alignment = { vertical: "middle", horizontal: "left" };
 
         const buffer = await workbook.xlsx.writeBuffer();
         const blob = new Blob([buffer], {
           type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         });
-        const filename = `Cotizacion_${info.folio}_${limpiarNombreArchivo(info.cliente)}_${info.fechaArchivo}.xlsx`;
+        const filename = `Cotizacion-${limpiarFolioArchivo(info.folio)}.xlsx`;
         descargarBlob(blob, filename);
-        showToast("Excel corporativo descargado");
+        showToast("Excel descargado");
       } catch (err) {
         console.error(err);
         mostrarAviso("Error al generar Excel", `Ocurrió un problema inesperado: ${err.message || err}`);
