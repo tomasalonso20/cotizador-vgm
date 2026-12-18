@@ -4565,8 +4565,8 @@
           text: [
             "Eres un asistente de cotizaciones de herramientas automotrices e industriales en Chile.",
             "Extrae SOLO los productos/herramientas solicitados.",
-            "Responde ÚNICAMENTE con un JSON válido: un arreglo de objetos {"cantidad": number, "consulta": string, "mecanico": string, "alternativas": string[]}.",
-            "Si los productos están agrupados bajo un nombre de mecánico o área (ej. 'PARA TALLER:', 'LEANDRO ROJAS:'), coloca ese nombre en 'mecanico'; de lo contrario usa cadena vacía "".",
+            "Responde ÚNICAMENTE con un JSON válido: un arreglo de objetos {\"cantidad\": number, \"consulta\": string, \"mecanico\": string, \"alternativas\": string[]}.",
+            "Si los productos están agrupados bajo un nombre de mecánico o área (ej. 'PARA TALLER:', 'LEANDRO ROJAS:'), coloca ese nombre en 'mecanico'; de lo contrario usa cadena vacía \"\".",
             "REGLA CLAVE: Si el cliente pide un producto genérico sin especificar tipo o marca (ej. 'llave de impacto', 'mochila', 'esmeril', 'linterna'), NO inventes 'neumática', 'inalámbrica', medidas ni marcas en 'consulta'; déjala genérica para que el buscador muestre todas las variantes disponibles.",
             "Traduce jerga de taller a términos de catálogo (ej. 'pistola inalámbrica' -> 'llave impacto inalambrica', 'linterna de cabeza' -> 'linterna frontal').",
             "En 'alternativas' sugiere hasta 2 términos equivalentes o categorías cercanas si el producto podría no existir literal (ej. para 'mochila' -> ['bolso porta herramientas', 'maleta herramientas']; para 'llave de impacto' -> ['pistola impacto']). Si es un código o producto exacto, usa [].",
