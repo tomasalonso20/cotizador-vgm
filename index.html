@@ -901,6 +901,407 @@
       vertical-align: middle;
     }
 
+    /* === MULTI-OPCIONES Y ALTERNATIVAS EN COTIZADOR IA === */
+    .auto-options-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: -4px 0 10px 0;
+      padding: 6px 10px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      color: #78350f;
+    }
+
+    .auto-options-toggle-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .auto-summary-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.79rem;
+      color: #334155;
+    }
+
+    .auto-summary-stats {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .auto-summary-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .auto-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+
+    .auto-pill-amb {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .auto-pill-sim {
+      background: #ffedd5;
+      color: #9a3412;
+      border: 1px solid #fdba74;
+    }
+
+    .auto-pill-ok {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+    }
+
+    .auto-pill-none {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .auto-pill-var {
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #bae6fd;
+    }
+
+    .auto-pill-var-inal {
+      background: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #93c5fd;
+    }
+
+    .auto-pill-var-neum {
+      background: #e0e7ff;
+      color: #3730a3;
+      border: 1px solid #a5b4fc;
+    }
+
+    .auto-pill-var-elec {
+      background: #fef9c3;
+      color: #854d0e;
+      border: 1px solid #fde047;
+    }
+
+    .auto-row-warn > td {
+      background: #fffbeb;
+    }
+
+    .auto-row-miss > td {
+      background: #fef2f2;
+    }
+
+    .auto-query-meta {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+    }
+
+    .auto-select-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .auto-select-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .auto-select-top select {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .btn-auto-opc {
+      padding: 4px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.12s, border-color 0.12s;
+    }
+
+    .btn-auto-opc:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .btn-auto-opc.has-multi {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+
+    .btn-auto-opc.is-open {
+      background: #1f2937;
+      border-color: #1f2937;
+      color: #fff;
+    }
+
+    .auto-selected-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .auto-chip-sel {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 0.72rem;
+      max-width: 100%;
+    }
+
+    .auto-chip-sel strong {
+      white-space: nowrap;
+    }
+
+    .auto-chip-sel span.auto-chip-desc {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 170px;
+      color: #047857;
+    }
+
+    .auto-chip-sel button {
+      border: none;
+      background: transparent;
+      color: #047857;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    .auto-chip-sel button:hover {
+      color: #dc2626;
+    }
+
+    .auto-expand-row > td {
+      background: #f8fafc;
+      padding: 8px 10px 10px 10px !important;
+      border-bottom: 2px solid #cbd5e1;
+    }
+
+    .auto-expand-panel {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .auto-expand-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 7px 9px;
+      background: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .auto-filter-pills,
+    .auto-quick-btns {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .auto-fpill {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .auto-fpill.active {
+      background: #1f2937;
+      color: #fff;
+      border-color: #1f2937;
+    }
+
+    .auto-qbtn {
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: #1f2937;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .auto-qbtn:hover {
+      background: #fef3c7;
+      border-color: #f59e0b;
+    }
+
+    .auto-extra-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 9px;
+      border-bottom: 1px solid #e2e8f0;
+      background: #fcfcfd;
+    }
+
+    .auto-extra-search-bar input {
+      flex: 1;
+      min-width: 0;
+      padding: 5px 8px;
+      font-size: 0.78rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+    }
+
+    .auto-extra-results {
+      max-height: 150px;
+      overflow-y: auto;
+      border-bottom: 1px solid #e2e8f0;
+      background: #fffbeb;
+    }
+
+    .auto-extra-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 10px;
+      border-top: 1px solid #fde68a;
+      font-size: 0.76rem;
+    }
+
+    .auto-extra-item:first-child {
+      border-top: none;
+    }
+
+    .auto-opt-list {
+      max-height: 235px;
+      overflow-y: auto;
+    }
+
+    .auto-opt-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 6px 9px;
+      border-bottom: 1px solid #f1f5f9;
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+
+    .auto-opt-item:last-child {
+      border-bottom: none;
+    }
+
+    .auto-opt-item:hover {
+      background: #f8fafc;
+    }
+
+    .auto-opt-item.checked {
+      background: #ecfdf5;
+    }
+
+    .auto-opt-item input[type="checkbox"] {
+      margin-top: 3px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .auto-opt-body {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.77rem;
+      line-height: 1.3;
+    }
+
+    .auto-opt-line1 {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-bottom: 2px;
+    }
+
+    .auto-opt-desc {
+      color: #475569;
+      font-size: 0.74rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .auto-opt-price {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      align-self: center;
+      padding-left: 6px;
+    }
+
+    .auto-opt-empty {
+      padding: 12px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+
     /* TOAST NOTIFICACIÓN */
     .toast {
       position: fixed;
@@ -1326,6 +1727,42 @@
         grid-column: 1 / -1;
       }
 
+      .auto-table tr.auto-expand-row {
+        display: block;
+        margin-top: -10px;
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+        border-top: none;
+        padding: 8px;
+        background: #f8fafc;
+      }
+
+      .auto-table tr.auto-expand-row > td {
+        display: block;
+        padding: 0 !important;
+        border: none;
+      }
+
+      .auto-select-top {
+        flex-wrap: wrap;
+      }
+
+      .auto-select-top select {
+        width: 100%;
+        flex: 1 1 100%;
+      }
+
+      .btn-auto-opc {
+        width: 100%;
+        text-align: center;
+        padding: 6px 8px;
+        font-size: 0.8rem;
+      }
+
+      .auto-chip-sel span.auto-chip-desc {
+        max-width: 120px;
+      }
+
       .auto-table td[data-label]::before {
         content: attr(data-label);
         display: block;
@@ -1683,11 +2120,19 @@
         <span id="auto-status" style="font-size: 0.84rem; color: #4b5563;"></span>
       </div>
 
+      <div class="auto-options-toggle-row">
+        <label for="auto-multi-sugerir">
+          <input type="checkbox" id="auto-multi-sugerir" checked onchange="guardarPrefMultiAuto(this.checked)" />
+          Sugerir 2 opciones automáticamente si el pedido es genérico o sin match exacto
+        </label>
+        <span style="font-size: 0.72rem; color: #92400e;">Ej.: "llave de impacto" (inalám. + neum.) o "mochila" (alternativas similares)</span>
+      </div>
+
       <div id="auto-results"></div>
 
       <div class="modal-footer">
         <button type="button" class="btn btn-outline" onclick="cerrarModal('modal-auto')">Cancelar</button>
-        <button type="button" class="btn btn-success" onclick="agregarSeleccionadosAuto()">✅ Agregar Seleccionados a la Cotización</button>
+        <button type="button" id="btn-auto-agregar" class="btn btn-success" onclick="agregarSeleccionadosAuto()">✅ Agregar Seleccionados a la Cotización</button>
       </div>
     </div>
   </div>
@@ -3708,6 +4153,20 @@
     // COTIZADOR IA (TEXTO, EXCEL, PDF, DOCX, IMAGEN) — CON LIMPIEZA INDIVIDUAL Y TRY/CATCH
     // =========================================================================
     const VGM_GEMINI_KEY_LS = "vgm_gemini_api_key";
+    const VGM_AUTO_MULTI_LS = "vgm_auto_multi_sugerir";
+
+    function leerPrefMultiAuto() {
+      const val = localStorage.getItem(VGM_AUTO_MULTI_LS);
+      return val === null ? true : val === "1";
+    }
+
+    function guardarPrefMultiAuto(activo) {
+      try {
+        localStorage.setItem(VGM_AUTO_MULTI_LS, activo ? "1" : "0");
+      } catch (err) {
+        console.error(err);
+      }
+    }
     let AUTO_CANDIDATOS = [];
     let AUTO_IMG_PREVIEW_URL = null;
 
@@ -3715,6 +4174,9 @@
       try {
         const saved = localStorage.getItem(VGM_GEMINI_KEY_LS) || "";
         document.getElementById("auto-gemini-key").value = saved;
+        const chkMulti = document.getElementById("auto-multi-sugerir");
+        if (chkMulti) chkMulti.checked = leerPrefMultiAuto();
+        actualizarContadorBotonAuto();
         document.getElementById("auto-status").textContent = saved
           ? "API Key lista en este navegador."
           : "Sin API Key (texto/archivos funcionan igual; para imágenes ingresa tu key).";
@@ -3845,6 +4307,7 @@
         document.getElementById("auto-img-preview-wrap").classList.remove("show");
         document.getElementById("auto-results").innerHTML = "";
         AUTO_CANDIDATOS = [];
+        actualizarContadorBotonAuto();
         const savedKey = localStorage.getItem(VGM_GEMINI_KEY_LS) || "";
         document.getElementById("auto-status").textContent = savedKey
           ? "Todo limpio (API Key conservada)."
@@ -3979,15 +4442,134 @@
       });
     }
 
+    const STOPWORDS_AUTO = new Set([
+      "de", "del", "la", "el", "los", "las", "para", "con", "sin", "un", "una",
+      "unos", "unas", "por", "en", "tipo", "punta", "a", "al", "y", "o", "secas",
+      "marca", "modelo", "favor", "necesito", "cotizar", "quiero", "herramienta", "herramientas"
+    ]);
+
+    const SINONIMOS_CATALOGO = {
+      "mochila": ["bolso", "maleta", "porta herramientas", "portaherramientas", "organizador", "cinturon", "caja"],
+      "bolso": ["mochila", "maleta", "porta herramientas", "portaherramientas", "organizador"],
+      "maleta": ["bolso", "mochila", "caja", "estuche", "organizador"],
+      "caja": ["maleta", "bolso", "organizador", "carro"],
+      "llave impacto": ["pistola impacto", "atornillador impacto"],
+      "pistola impacto": ["llave impacto", "atornillador impacto"],
+      "pistola": ["llave impacto", "pistola impacto", "pistola aire", "soplador"],
+      "gata": ["gato"],
+      "gato": ["gata"],
+      "caiman": ["gata caiman", "alicate caiman", "presion"],
+      "dado": ["copa", "vaso", "tubo"],
+      "dados": ["copas", "vasos", "tubos"],
+      "chicharra": ["trinquete", "ratchet"],
+      "sacafiltro": ["saca filtro", "extractor filtro", "llave filtro", "llave cadena"],
+      "saca filtro": ["sacafiltro", "extractor filtro", "llave filtro", "llave cadena"],
+      "saca filtros": ["extractor filtro", "llave filtro", "llave cadena"],
+      "barretilla": ["palanca", "desmontadora"],
+      "linterna": ["foco", "lampara", "luz led"],
+      "filler": ["feeler", "galga", "calibrador"],
+      "feller": ["feeler", "galga", "calibrador"],
+      "esmeril": ["galletera", "amoladora", "pulidora"],
+      "galletera": ["esmeril", "amoladora"],
+      "atornillador": ["destornillador"],
+      "destornillador": ["atornillador"],
+      "combinada": ["punta corona"],
+      "punta corona": ["combinada"],
+      "alicate": ["tenaza", "cortante", "universal"],
+      "cargador bateria": ["mantenedor", "partidor", "arrancador"],
+      "partidor": ["arrancador", "cargador bateria"],
+      "compresor": ["inflador"],
+      "cautin": ["soldador"],
+      "gata botella": ["gato botella", "botella hidraulica"]
+    };
+
+    const ACCESORIOS_PENALIZAR = ["dado", "copa", "vaso", "extension", "adaptador", "reductora", "junta cardanica", "punta", "broca", "disco", "hoja", "repuesto", "funda", "protector", "bateria", "cargador"];
+
+    function normCodigoAuto(s) {
+      return normAuto(s).replace(/[^a-z0-9]/g, "");
+    }
+
+    function obtenerTokensCore(q) {
+      return normAuto(q)
+        .split(/\s+/)
+        .filter(t => t.length >= 2 && !STOPWORDS_AUTO.has(t));
+    }
+
+    function singularizarBasico(t) {
+      if (t.length > 4 && /(?:[rnldzy])es$/.test(t)) return t.slice(0, -2);
+      if (t.length > 3 && t.endsWith("s")) return t.slice(0, -1);
+      return t;
+    }
+
+    function tokenPresente(hay, hayCod, tok) {
+      if (!tok) return false;
+      if (hay.includes(tok)) return true;
+      const sing = singularizarBasico(tok);
+      if (sing !== tok && sing.length >= 3 && hay.includes(sing)) return true;
+      const tokCod = tok.replace(/[^a-z0-9]/g, "");
+      if (tokCod.length >= 3 && hayCod.includes(tokCod)) return true;
+      return false;
+    }
+
+    function detectarTipoYCuadrante(prod, qNorm) {
+      const texto = normAuto(`${prod.marca || ""} ${prod.descripcion || ""}`);
+      const hayImpacto = /\b(impacto|impact)\b/.test(texto);
+      const hayAlmac = /\b(mochila|bolso|maleta|caja|organizador|estuche|cinturon)\b/.test(texto);
+      const qPideAlmac = /\b(mochila|bolso|maleta|caja|organizador|estuche)\b/.test(qNorm);
+      const qPideCaiman = /\bcaiman\b/.test(qNorm);
+
+      let tipoVar = "";
+      if (qPideAlmac && hayAlmac) {
+        if (/\bmochila\b/.test(texto)) tipoVar = "Mochila";
+        else if (/\bbolso\b/.test(texto)) tipoVar = "Bolso";
+        else if (/\bmaleta\b/.test(texto)) tipoVar = "Maleta";
+        else if (/\bcaja\b/.test(texto)) tipoVar = "Caja";
+        else if (/\borganizador\b/.test(texto)) tipoVar = "Organizador";
+        else if (/\bestuche\b/.test(texto)) tipoVar = "Estuche";
+      } else if (qPideCaiman && /\bcaiman\b/.test(texto)) {
+        if (/\b(gata|gato|hidraulic\w*|ton|tonelada)\b/.test(texto)) tipoVar = "Gata / Hidráulica";
+        else if (/\b(alicate|pinza|tenaza|presion)\b/.test(texto)) tipoVar = "Alicate / Pinza";
+      } else if (/\b(inalambric\w*|bateria|li-?ion|brushless|sin escobillas)\b/.test(texto) || (/\b(12v|18v|20v|36v|40v)\b/.test(texto) && !/\b220v\b/.test(texto))) {
+        tipoVar = "Inalámbrica";
+      } else if (/\b(neumatic\w*|aire comprimido|psi|cfm|consumo aire|npt)\b/.test(texto)) {
+        tipoVar = "Neumática";
+      } else if (/\b(electric\w*|220v|110v)\b/.test(texto) || /\b\d{3,4}\s?w\b/.test(texto)) {
+        tipoVar = "Eléctrica";
+      } else if (/\b(manual|multiplicador)\b/.test(texto) && hayImpacto) {
+        tipoVar = "Manual";
+      } else if (hayAlmac && !qPideCaiman) {
+        if (/\bmochila\b/.test(texto)) tipoVar = "Mochila";
+        else if (/\bbolso\b/.test(texto)) tipoVar = "Bolso";
+        else if (/\bmaleta\b/.test(texto)) tipoVar = "Maleta";
+        else if (/\bcaja\b/.test(texto)) tipoVar = "Caja";
+      }
+
+      // Detectar cuadrante/toma (ej. 1/2", 3/4", 1", 3/8", 1/4")
+      let cuadrante = "";
+      const mCuad = String(prod.descripcion || "").match(/\b(1\/4|3\/8|1\/2|3\/4|1)\s*(?:"|”|''|pulg(?:adas?)?|dr\b)/i);
+      if (mCuad) cuadrante = `${mCuad[1]}"`;
+
+      return { tipoVar, cuadrante };
+    }
+
+    function clasePillVariante(tipoVar) {
+      if (tipoVar === "Inalámbrica") return "auto-pill-var-inal";
+      if (tipoVar === "Neumática") return "auto-pill-var-neum";
+      if (tipoVar === "Eléctrica") return "auto-pill-var-elec";
+      return "auto-pill-var";
+    }
+
     async function extraerItemsGemini(apiKey, texto, imgFile) {
       try {
         const parts = [{
           text: [
             "Eres un asistente de cotizaciones de herramientas automotrices e industriales en Chile.",
             "Extrae SOLO los productos/herramientas solicitados.",
-            "Responde ÚNICAMENTE con un JSON válido: un arreglo de objetos {\"cantidad\": number, \"consulta\": string, \"mecanico\": string}.",
-            "Si los productos están agrupados bajo un nombre de mecánico o área (ej. 'PARA TALLER:', 'LEANDRO ROJAS:'), coloca ese nombre en 'mecanico'; de lo contrario usa cadena vacía \"\".",
-            "En 'consulta' traduce jerga de taller a términos de catálogo (ej. 'caimán' -> 'gata caiman' o 'alicate caiman' según contexto, 'pistola inalámbrica' -> 'llave impacto inalambrica', 'linterna de cabeza' -> 'linterna frontal').",
+            "Responde ÚNICAMENTE con un JSON válido: un arreglo de objetos {"cantidad": number, "consulta": string, "mecanico": string, "alternativas": string[]}.",
+            "Si los productos están agrupados bajo un nombre de mecánico o área (ej. 'PARA TALLER:', 'LEANDRO ROJAS:'), coloca ese nombre en 'mecanico'; de lo contrario usa cadena vacía "".",
+            "REGLA CLAVE: Si el cliente pide un producto genérico sin especificar tipo o marca (ej. 'llave de impacto', 'mochila', 'esmeril', 'linterna'), NO inventes 'neumática', 'inalámbrica', medidas ni marcas en 'consulta'; déjala genérica para que el buscador muestre todas las variantes disponibles.",
+            "Traduce jerga de taller a términos de catálogo (ej. 'pistola inalámbrica' -> 'llave impacto inalambrica', 'linterna de cabeza' -> 'linterna frontal').",
+            "En 'alternativas' sugiere hasta 2 términos equivalentes o categorías cercanas si el producto podría no existir literal (ej. para 'mochila' -> ['bolso porta herramientas', 'maleta herramientas']; para 'llave de impacto' -> ['pistola impacto']). Si es un código o producto exacto, usa [].",
             texto ? `Texto del cliente:\n${texto}` : "Lee la imagen adjunta y extrae la lista de herramientas."
           ].join("\n\n")
         }];
@@ -4016,7 +4598,10 @@
         return parsed.map(x => ({
           cantidad: Math.max(1, parseInt(x?.cantidad, 10) || 1),
           consulta: String(x?.consulta || "").trim(),
-          mecanico: normalizarMecanico(x?.mecanico || "")
+          mecanico: normalizarMecanico(x?.mecanico || ""),
+          alternativas: Array.isArray(x?.alternativas)
+            ? x.alternativas.map(a => String(a || "").trim()).filter(a => a.length >= 2).slice(0, 3)
+            : []
         })).filter(x => x.consulta.length >= 2);
       } catch (err) {
         console.error(err);
@@ -4024,33 +4609,287 @@
       }
     }
 
-    function buscarOpcionesEnCatalogo(consulta, topN = 6) {
+    function construirTerminosAlternativos(q, tokens, alternativasExtra = []) {
+      const altSet = new Set();
+      const claves = [q];
+      for (let i = 0; i < tokens.length; i++) {
+        claves.push(tokens[i]);
+        claves.push(singularizarBasico(tokens[i]));
+        if (i + 1 < tokens.length) claves.push(`${tokens[i]} ${tokens[i + 1]}`);
+      }
+      for (const k of claves) {
+        if (SINONIMOS_CATALOGO[k]) {
+          for (const s of SINONIMOS_CATALOGO[k]) altSet.add(normAuto(s));
+        }
+      }
+      if (Array.isArray(alternativasExtra)) {
+        for (const a of alternativasExtra) {
+          const an = normAuto(a);
+          if (an && an !== q) altSet.add(an);
+        }
+      }
+      return Array.from(altSet);
+    }
+
+    function consultaEspecificaTipo(qNorm) {
+      return /\b(inalambric\w*|bateria|20v|18v|12v|neumatic\w*|aire|electric\w*|220v|manual|hidraulic\w*|gata|alicate)\b/.test(qNorm);
+    }
+
+    function buscarOpcionesEnCatalogo(consulta, topN = 20, alternativasExtra = []) {
       try {
         const q = normAuto(consulta);
-        const stop = new Set(["de", "del", "la", "el", "los", "las", "para", "con", "un", "una", "por", "en", "tipo", "punta"]);
-        const tokens = q.split(/\s+/).filter(t => t.length >= 2 && !stop.has(t));
+        const qCod = normCodigoAuto(consulta);
+        const tokens = obtenerTokensCore(q);
         const cat = Array.isArray(CATALOGO) ? CATALOGO : [];
+        const altTerms = construirTerminosAlternativos(q, tokens, alternativasExtra);
+        const qPideAccesorio = ACCESORIOS_PENALIZAR.some(a => tokens.some(t => t === a || singularizarBasico(t) === a));
+        const qPideImpacto = /\bimpacto\b/.test(q) && /\b(llave|pistola|atornillador)\b/.test(q);
+        const qPideTipo = consultaEspecificaTipo(q);
 
-        return cat.map(prod => {
-          const hay = normAuto(`${prod.codigo} ${prod.marca} ${prod.descripcion}`);
+        const scored = [];
+        for (const prod of cat) {
+          const codNorm = normAuto(prod.codigo);
+          const codCompact = normCodigoAuto(prod.codigo);
+          const marcaNorm = normAuto(prod.marca);
+          const descNorm = normAuto(prod.descripcion);
+          const hay = `${codNorm} ${marcaNorm} ${descNorm}`;
+
           let score = 0;
-          if (q && hay.includes(q)) score += 30;
-          for (const t of tokens) {
-            if (normAuto(prod.codigo) === t) score += 25;
-            else if (normAuto(prod.codigo).includes(t)) score += 8;
-            if (normAuto(prod.marca).includes(t)) score += 6;
-            if (normAuto(prod.descripcion).includes(t)) score += 6;
+          let matchedTokens = 0;
+          let matchedAlt = false;
+          let matchExactoCodigo = false;
+
+          // Match exacto de código (ignorando guiones y espacios)
+          if (qCod.length >= 3 && codCompact === qCod) {
+            score += 120;
+            matchExactoCodigo = true;
+            matchedTokens = tokens.length || 1;
+          } else if (q && hay.includes(q)) {
+            score += 36;
           }
-          return { prod, score };
-        })
-        .filter(x => x.score > 0)
-        .sort((a, b) => b.score - a.score)
-        .slice(0, topN)
-        .map(x => x.prod);
+
+          // Match por cada token core de la consulta
+          for (const t of tokens) {
+            let hit = false;
+            const tCod = t.replace(/[^a-z0-9]/g, "");
+            if (codCompact && tCod.length >= 3 && codCompact === tCod) { score += 50; hit = true; }
+            else if (codCompact && tCod.length >= 3 && codCompact.includes(tCod)) { score += 12; hit = true; }
+
+            if (tokenPresente(marcaNorm, "", t)) { score += 11; hit = true; }
+            if (tokenPresente(descNorm, "", t)) { score += 10; hit = true; }
+            if (hit) matchedTokens++;
+          }
+
+          // Match por frase o términos alternativos/sinónimos (puntaje menor que exacto)
+          let bestAltBonus = 0;
+          for (const alt of altTerms) {
+            if (!alt) continue;
+            if (hay.includes(alt)) {
+              bestAltBonus = Math.max(bestAltBonus, alt.includes(" ") ? 11 : 7);
+              matchedAlt = true;
+            } else if (alt.includes(" ")) {
+              const altToks = obtenerTokensCore(alt);
+              if (altToks.length >= 2 && altToks.every(at => tokenPresente(hay, codCompact, at))) {
+                bestAltBonus = Math.max(bestAltBonus, 9);
+                matchedAlt = true;
+              }
+            }
+          }
+          if (bestAltBonus > 0) {
+            // Si no coincidió ningún token original, los sinónimos siguen entrando como "Similares"
+            score += bestAltBonus;
+          }
+
+          if (score <= 0) continue;
+
+          // Penalizar accesorios cuando se busca herramienta principal (ej. "dado de impacto" cuando piden "llave de impacto")
+          if (!qPideAccesorio && (qPideImpacto || tokens.length >= 2)) {
+            const descInicio = descNorm.slice(0, 32);
+            if (/\b(dado|dados|copa|copas|extension|adaptador|reductora|junta|punta|puntas|broca|disco|bateria sola|protector|funda)\b/.test(descInicio)) {
+              score -= 22;
+            }
+          }
+          if (score <= 2) continue;
+
+          const esExacto = matchExactoCodigo || (tokens.length > 0 && matchedTokens === tokens.length);
+          const { tipoVar, cuadrante } = detectarTipoYCuadrante(prod, q);
+          const esSimilar = !esExacto && (matchedAlt || matchedTokens < tokens.length);
+
+          // Bonificación por estar en los primeros caracteres de la descripción (producto principal)
+          if (tokens.length > 0 && tokenPresente(descNorm.slice(0, 28), "", tokens[0])) {
+            score += 4;
+          }
+
+          scored.push({
+            prod,
+            codigo: prod.codigo,
+            score,
+            esExacto,
+            esSimilar,
+            tipoVar,
+            cuadrante,
+            extra: false
+          });
+        }
+
+        // Orden inicial por exactitud y puntaje
+        scored.sort((a, b) => {
+          if (a.esExacto !== b.esExacto) return a.esExacto ? -1 : 1;
+          if (b.score !== a.score) return b.score - a.score;
+          return (Number(a.prod.precio_neto) || 0) - (Number(b.prod.precio_neto) || 0);
+        });
+
+        const exactos = scored.filter(x => x.esExacto);
+        const tieneExacto = exactos.length > 0;
+        const esMatchCodigoUnico = scored.length > 0 && normCodigoAuto(scored[0].codigo) === qCod && qCod.length >= 3;
+
+        // Analizar variantes presentes en las coincidencias principales (sin accesorios lejanos)
+        const pool = (tieneExacto ? exactos : scored).slice(0, topN);
+        const conteoTiposTodos = {};
+        const poolConTipo = scored.slice(0, topN);
+        for (const x of poolConTipo) {
+          if (x.tipoVar) conteoTiposTodos[x.tipoVar] = (conteoTiposTodos[x.tipoVar] || 0) + 1;
+        }
+        const tiposEnExactos = Object.keys(pool.reduce((acc, x) => { if (x.tipoVar) acc[x.tipoVar] = 1; return acc; }, {}));
+        const tiposEnPool = Object.keys(conteoTiposTodos);
+
+        // Detectar ambigüedad real:
+        // 1) Consulta genérica sin especificar tipo (ej. "llave de impacto") y existen >=2 variantes (Inalámbrica + Neumática)
+        // 2) Categoría de transporte/almacenaje (ej. "mochila") cuando hay pocas exactas (<=2) y aparecen alternativas (bolso/maleta)
+        const qEsAlmacenaje = /\b(mochila|bolso|maleta)\b/.test(q);
+        const esAmbiguo = !esMatchCodigoUnico && !qPideTipo && (
+          tiposEnExactos.length >= 2 ||
+          (qEsAlmacenaje && exactos.length <= 2 && tiposEnPool.length >= 2)
+        );
+
+        // Diversificar orden (round-robin entre variantes) cuando es ambiguo para que las 10 neumáticas NO oculten las 4 inalámbricas
+        let ordenados = scored.slice(0, topN);
+        if (esAmbiguo) {
+          const grupos = new Map();
+          const sinTipo = [];
+          const baseOrden = [...scored];
+          // Para almacenaje, priorizar primero las exactas en su propio orden
+          if (qEsAlmacenaje) {
+            // Mantener exactas arriba y agrupar alternativas debajo
+            const gruposAlt = new Map();
+            const simList = baseOrden.filter(x => !x.esExacto);
+            for (const item of simList) {
+              const g = item.tipoVar || "Otros";
+              if (!gruposAlt.has(g)) gruposAlt.set(g, []);
+              gruposAlt.get(g).push(item);
+            }
+            const interSim = [];
+            let added = true;
+            let round = 0;
+            while (added && interSim.length < topN) {
+              added = false;
+              for (const arr of gruposAlt.values()) {
+                if (round < arr.length) {
+                  interSim.push(arr[round]);
+                  added = true;
+                }
+              }
+              round++;
+            }
+            ordenados = [...exactos, ...interSim].slice(0, topN);
+          } else {
+            // Intercalar round-robin dentro de los exactos (ej. Neumática #1, Inalámbrica #1, Neumática #2, Inalámbrica #2...)
+            const fuente = tieneExacto ? exactos : baseOrden;
+            for (const item of fuente) {
+              const g = item.tipoVar || "";
+              if (!g) { sinTipo.push(item); continue; }
+              if (!grupos.has(g)) grupos.set(g, []);
+              grupos.get(g).push(item);
+            }
+            const inter = [];
+            let added = true;
+            let round = 0;
+            while (added && inter.length < topN) {
+              added = false;
+              for (const arr of grupos.values()) {
+                if (round < arr.length) {
+                  inter.push(arr[round]);
+                  added = true;
+                }
+              }
+              round++;
+            }
+            const resto = tieneExacto ? baseOrden.filter(x => !x.esExacto) : [];
+            ordenados = [...inter, ...sinTipo, ...resto].slice(0, topN);
+          }
+        }
+
+        // Asegurar conteo actualizado sobre los realmente mostrados
+        const tiposConteo = {};
+        for (const x of ordenados) {
+          const k = x.tipoVar || "Otros";
+          tiposConteo[k] = (tiposConteo[k] || 0) + 1;
+        }
+        const exactCount = ordenados.filter(x => x.esExacto).length;
+        const simCount = ordenados.filter(x => !x.esExacto).length;
+
+        return {
+          opciones: ordenados,
+          tieneExacto,
+          esAmbiguo,
+          exactCount,
+          simCount,
+          tiposConteo,
+          esMatchCodigoUnico
+        };
       } catch (err) {
         console.error(err);
-        return [];
+        return {
+          opciones: [],
+          tieneExacto: false,
+          esAmbiguo: false,
+          exactCount: 0,
+          simCount: 0,
+          tiposConteo: {},
+          esMatchCodigoUnico: false
+        };
       }
+    }
+
+    function elegirPreseleccionAuto(busq, multiSugerir) {
+      const ops = busq.opciones || [];
+      if (!ops.length) return [];
+      if (!multiSugerir || busq.esMatchCodigoUnico) return [ops[0].codigo];
+
+      // Si es ambiguo (ej. "llave de impacto" con inalámbrica + neumática, o "mochila" con pocas exactas + bolsos):
+      // - Si hay 2+ exactas de la misma familia pedida (ej. 2 mochilas), priorizar esas 2 exactas.
+      // - Si hay variantes distintas exactas (ej. inalámbrica + neumática), elegir 1 de cada una (máx. 2).
+      if (busq.esAmbiguo) {
+        const exactas = ops.filter(o => o.esExacto);
+        const tiposExactas = new Set(exactas.map(o => o.tipoVar).filter(Boolean));
+        if (exactas.length >= 2 && tiposExactas.size <= 1) {
+          return exactas.slice(0, 2).map(o => o.codigo);
+        }
+        const picked = [];
+        const tiposUsados = new Set();
+        for (const o of ops) {
+          const k = o.tipoVar || "";
+          if (k && !tiposUsados.has(k)) {
+            picked.push(o.codigo);
+            tiposUsados.add(k);
+          }
+          if (picked.length >= 2) break;
+        }
+        if (picked.length < 2 && ops.length >= 2) {
+          for (const o of ops) {
+            if (!picked.includes(o.codigo)) picked.push(o.codigo);
+            if (picked.length >= 2) break;
+          }
+        }
+        return picked.length ? picked : [ops[0].codigo];
+      }
+
+      // Si NO hubo coincidencia exacta (ej. marca o producto ausente en la lista): pre-seleccionar las 2 mejores alternativas
+      if (!busq.tieneExacto && ops.length >= 2) {
+        return [ops[0].codigo, ops[1].codigo];
+      }
+
+      return [ops[0].codigo];
     }
 
     async function analizarSolicitudAuto() {
@@ -4063,11 +4902,15 @@
         if (btn) { btn.disabled = true; btn.textContent = "⏳ Analizando..."; }
         AUTO_CANDIDATOS = [];
         resultsEl.innerHTML = "";
+        actualizarContadorBotonAuto();
 
         const apiKey = (document.getElementById("auto-gemini-key").value || localStorage.getItem(VGM_GEMINI_KEY_LS) || "").trim();
         const fileEl = document.getElementById("auto-file").files[0];
         const imgEl = document.getElementById("auto-img").files[0];
         let texto = document.getElementById("auto-text").value || "";
+        const multiSugerir = document.getElementById("auto-multi-sugerir")
+          ? document.getElementById("auto-multi-sugerir").checked
+          : leerPrefMultiAuto();
 
         if (!texto.trim() && !fileEl && !imgEl) {
           status.textContent = "Pega un texto o carga un archivo/imagen antes de analizar.";
@@ -4097,21 +4940,33 @@
         }
 
         AUTO_CANDIDATOS = items.map((it, idx) => {
-          const opciones = buscarOpcionesEnCatalogo(it.consulta, 6);
+          const busq = buscarOpcionesEnCatalogo(it.consulta, 20, it.alternativas || []);
+          const seleccionados = elegirPreseleccionAuto(busq, multiSugerir);
+          const abrirPorDefecto = busq.opciones.length > 1 && (busq.esAmbiguo || !busq.tieneExacto);
           return {
             id: idx,
-            incluir: opciones.length > 0,
+            incluir: seleccionados.length > 0,
             cantidad: Math.max(1, parseInt(it.cantidad, 10) || 1),
             mecanico: normalizarMecanico(it.mecanico || ""),
             consulta: it.consulta,
-            opciones,
-            seleccionado: opciones[0] ? opciones[0].codigo : ""
+            opciones: busq.opciones,
+            tieneExacto: busq.tieneExacto,
+            esAmbiguo: busq.esAmbiguo,
+            exactCount: busq.exactCount,
+            simCount: busq.simCount,
+            tiposConteo: busq.tiposConteo,
+            seleccionados,
+            expandido: abrirPorDefecto,
+            filtroVar: "todas",
+            extraQuery: ""
           };
         });
 
         renderResultadosAuto();
         const mechUnicos = new Set(AUTO_CANDIDATOS.map(x => claveMecanico(x.mecanico)).filter(Boolean)).size;
-        status.textContent = `Listo: ${AUTO_CANDIDATOS.length} ítem(s) analizado(s)${mechUnicos ? ` en ${mechUnicos} mecánico(s)/área(s)` : ""}.`;
+        const totalMarcados = contarProductosSeleccionadosAuto();
+        const nAmbiguos = AUTO_CANDIDATOS.filter(x => x.esAmbiguo || (!x.tieneExacto && x.opciones.length > 0)).length;
+        status.textContent = `Listo: ${AUTO_CANDIDATOS.length} pedido(s) · ${totalMarcados} producto(s) marcados${mechUnicos ? ` en ${mechUnicos} mecánico(s)/área(s)` : ""}${nAmbiguos ? ` · ${nAmbiguos} con variantes/alternativas` : ""}.`;
       } catch (err) {
         console.error(err);
         status.textContent = `Error: ${err.message || err}`;
@@ -4121,35 +4976,407 @@
       }
     }
 
-    function renderResultadosAuto() {
+    function contarProductosSeleccionadosAuto() {
+      let total = 0;
+      for (const it of AUTO_CANDIDATOS) {
+        if (!it.incluir) continue;
+        total += (it.seleccionados || []).filter(Boolean).length;
+      }
+      return total;
+    }
+
+    function actualizarContadorBotonAuto() {
+      const btn = document.getElementById("btn-auto-agregar");
+      if (!btn) return;
+      const total = contarProductosSeleccionadosAuto();
+      if (total > 0) {
+        btn.textContent = `✅ Agregar ${total} producto(s) a la Cotización`;
+      } else {
+        btn.textContent = "✅ Agregar Seleccionados a la Cotización";
+      }
+    }
+
+    function findOpcionAuto(it, codigo) {
+      const found = (it.opciones || []).find(o => o.codigo === codigo);
+      if (found) return found;
+      const p = MAPA_CODIGO.get(String(codigo || "").trim().toUpperCase());
+      return p ? { prod: p, codigo: p.codigo, esExacto: false, esSimilar: true, tipoVar: "", cuadrante: "", extra: true } : null;
+    }
+
+    function toggleExpandirAuto(itId) {
+      const it = AUTO_CANDIDATOS[itId];
+      if (!it) return;
+      it.expandido = !it.expandido;
+      renderResultadosAuto();
+    }
+
+    function expandirTodosAmbiguosAuto(abrir) {
+      for (const it of AUTO_CANDIDATOS) {
+        if (abrir) {
+          if (it.opciones.length > 1 && (it.esAmbiguo || !it.tieneExacto || (it.seleccionados || []).length > 1)) {
+            it.expandido = true;
+          }
+        } else {
+          it.expandido = false;
+        }
+      }
+      renderResultadosAuto();
+    }
+
+    function cambiarSelectUnicoAuto(itId, codigo) {
+      const it = AUTO_CANDIDATOS[itId];
+      if (!it) return;
+      if (codigo === "__MULTI__") {
+        it.expandido = true;
+        renderResultadosAuto();
+        return;
+      }
+      it.seleccionados = codigo ? [codigo] : [];
+      it.incluir = it.seleccionados.length > 0;
+      renderResultadosAuto();
+    }
+
+    function toggleOpcionAutoPorIdx(itId, optIdx, checked) {
+      const it = AUTO_CANDIDATOS[itId];
+      if (!it || !it.opciones[optIdx]) return;
+      const cod = it.opciones[optIdx].codigo;
+      const list = Array.isArray(it.seleccionados) ? [...it.seleccionados] : [];
+      if (checked) {
+        if (!list.includes(cod)) list.push(cod);
+      } else {
+        const pos = list.indexOf(cod);
+        if (pos !== -1) list.splice(pos, 1);
+      }
+      it.seleccionados = list;
+      it.incluir = list.length > 0;
+      renderResultadosAuto(itId);
+    }
+
+    function quitarChipSeleccionadoAuto(itId, selIdx) {
+      const it = AUTO_CANDIDATOS[itId];
+      if (!it || !Array.isArray(it.seleccionados)) return;
+      it.seleccionados.splice(selIdx, 1);
+      it.incluir = it.seleccionados.length > 0;
+      renderResultadosAuto(itId);
+    }
+
+    function aplicarAtajoOpcionesAuto(itId, modo) {
+      const it = AUTO_CANDIDATOS[itId];
+      if (!it || !it.opciones.length) return;
+      if (modo === "top1") {
+        it.seleccionados = [it.opciones[0].codigo];
+      } else if (modo === "top2") {
+        it.seleccionados = it.opciones.slice(0, 2).map(o => o.codigo);
+      } else if (modo === "top3") {
+        it.seleccionados = it.opciones.slice(0, 3).map(o => o.codigo);
+      } else if (modo === "porTipo") {
+        const picked = [];
+        const vistos = new Set();
+        for (const o of it.opciones) {
+          const k = o.tipoVar || "Otros";
+          if (!vistos.has(k)) {
+            picked.push(o.codigo);
+            vistos.add(k);
+          }
+          if (picked.length >= 4) break;
+        }
+        it.seleccionados = picked.length ? picked : [it.opciones[0].codigo];
+      } else if (modo === "ninguna") {
+        it.seleccionados = [];
+      }
+      it.incluir = it.seleccionados.length > 0;
+      renderResultadosAuto(itId);
+    }
+
+    function setFiltroVarAuto(itId, filtro) {
+      const it = AUTO_CANDIDATOS[itId];
+      if (!it) return;
+      it.filtroVar = filtro;
+      renderResultadosAuto(itId);
+    }
+
+    function buscarExtraCatalogoAuto(itId, query) {
+      const it = AUTO_CANDIDATOS[itId];
+      if (!it) return;
+      it.extraQuery = query;
+      const box = document.getElementById(`auto-extra-res-${itId}`);
+      if (!box) return;
+      const q = normAuto(query);
+      if (q.length < 2) {
+        box.innerHTML = "";
+        return;
+      }
+      const qCod = normCodigoAuto(query);
+      const toks = obtenerTokensCore(q);
+      const cat = Array.isArray(CATALOGO) ? CATALOGO : [];
+      const yaEstan = new Set(it.opciones.map(o => o.codigo));
+      const matches = [];
+      for (const prod of cat) {
+        if (yaEstan.has(prod.codigo)) continue;
+        const hay = normAuto(`${prod.codigo} ${prod.marca} ${prod.descripcion}`);
+        const hayCod = normCodigoAuto(prod.codigo);
+        if ((qCod.length >= 2 && hayCod.includes(qCod)) || hay.includes(q) || (toks.length && toks.every(t => tokenPresente(hay, hayCod, t)))) {
+          matches.push(prod);
+          if (matches.length >= 8) break;
+        }
+      }
+      if (!matches.length) {
+        box.innerHTML = `<div class="auto-extra-item" style="color:#78350f;">Sin otros resultados en el catálogo para "${escapeHtml(query)}".</div>`;
+        return;
+      }
+      box.innerHTML = matches.map((p, mIdx) => `
+        <div class="auto-extra-item">
+          <div style="min-width:0; flex:1;">
+            <strong>[${escapeHtml(p.codigo)}]</strong> ${escapeHtml(p.marca)} — ${escapeHtml(String(p.descripcion || "").slice(0, 62))}
+            <span style="color:#78350f; font-weight:700;"> (${formatCLP(p.precio_neto)})</span>
+          </div>
+          <button type="button" class="auto-qbtn" data-add-cod="${escapeHtml(p.codigo)}" onclick="agregarExtraACandidatoAuto(${itId}, this.dataset.addCod)">+ Sumar</button>
+        </div>
+      `).join("");
+    }
+
+    function agregarExtraACandidatoAuto(itId, codigo) {
+      const it = AUTO_CANDIDATOS[itId];
+      const prod = MAPA_CODIGO.get(String(codigo || "").trim().toUpperCase());
+      if (!it || !prod) return;
+      const existente = it.opciones.find(o => o.codigo === prod.codigo);
+      if (!existente) {
+        const { tipoVar, cuadrante } = detectarTipoYCuadrante(prod, normAuto(it.consulta));
+        it.opciones.push({
+          prod,
+          codigo: prod.codigo,
+          score: 0,
+          esExacto: false,
+          esSimilar: true,
+          tipoVar,
+          cuadrante,
+          extra: true
+        });
+      }
+      if (!it.seleccionados.includes(prod.codigo)) {
+        it.seleccionados.push(prod.codigo);
+      }
+      it.incluir = true;
+      it.extraQuery = "";
+      it.filtroVar = "todas";
+      renderResultadosAuto(itId);
+      showToast(`Alternativa agregada: ${prod.codigo}`);
+    }
+
+    function renderResultadosAuto(preserveScrollItId = null) {
       try {
         const cont = document.getElementById("auto-results");
-        if (!AUTO_CANDIDATOS.length) { cont.innerHTML = ""; return; }
+        if (!AUTO_CANDIDATOS.length) {
+          cont.innerHTML = "";
+          actualizarContadorBotonAuto();
+          return;
+        }
+
+        // Conservar scroll vertical de las listas expandidas antes de re-renderizar
+        const prevScrolls = {};
+        cont.querySelectorAll(".auto-opt-list[data-it-id]").forEach(el => {
+          prevScrolls[el.dataset.itId] = el.scrollTop;
+        });
+
+        const totalProd = contarProductosSeleccionadosAuto();
+        const nAmbig = AUTO_CANDIDATOS.filter(x => x.esAmbiguo).length;
+        const nSinExacto = AUTO_CANDIDATOS.filter(x => !x.tieneExacto && x.opciones.length > 0).length;
+        const nSinNada = AUTO_CANDIDATOS.filter(x => x.opciones.length === 0).length;
+
+        const bannerHtml = `
+          <div class="auto-summary-banner">
+            <div class="auto-summary-stats">
+              <strong>${AUTO_CANDIDATOS.length} pedido(s)</strong>
+              <span>·</span>
+              <span class="auto-pill auto-pill-ok">${totalProd} producto(s) marcados</span>
+              ${nAmbig ? `<span class="auto-pill auto-pill-amb">⚠ ${nAmbig} con varias variantes</span>` : ""}
+              ${nSinExacto ? `<span class="auto-pill auto-pill-sim">🔍 ${nSinExacto} con alternativas similares</span>` : ""}
+              ${nSinNada ? `<span class="auto-pill auto-pill-none">✕ ${nSinNada} sin coincidencia</span>` : ""}
+            </div>
+            <div class="auto-summary-actions">
+              ${(nAmbig || nSinExacto) ? `<button type="button" class="auto-qbtn" onclick="expandirTodosAmbiguosAuto(true)">▾ Ver ambiguos/similares</button>` : ""}
+              <button type="button" class="auto-qbtn" onclick="expandirTodosAmbiguosAuto(false)">▴ Colapsar todo</button>
+            </div>
+          </div>
+        `;
 
         const rows = AUTO_CANDIDATOS.map(it => {
-          const opts = it.opciones.length
-            ? it.opciones.map(p => `<option value="${escapeHtml(p.codigo)}" ${p.codigo === it.seleccionado ? "selected" : ""}>[${escapeHtml(p.codigo)}] ${escapeHtml(p.marca)} — ${escapeHtml(String(p.descripcion || "").slice(0, 62))} (${formatCLP(p.precio_neto)})</option>`).join("")
-            : `<option value="">Sin coincidencia directa</option>`;
+          const selArr = Array.isArray(it.seleccionados) ? it.seleccionados : [];
+          const hasMulti = selArr.length >= 2;
+          const rowCls = it.opciones.length === 0
+            ? "auto-row-miss"
+            : ((it.esAmbiguo || !it.tieneExacto) ? "auto-row-warn" : "");
+
+          // Badges informativos bajo el pedido detectado
+          const badges = [];
+          if (it.opciones.length === 0) {
+            badges.push(`<span class="auto-pill auto-pill-none">Sin coincidencia</span>`);
+          } else if (it.esAmbiguo) {
+            const tiposTxt = Object.entries(it.tiposConteo || {})
+              .filter(([k]) => k !== "Otros")
+              .slice(0, 3)
+              .map(([k, v]) => `${v} ${k.toLowerCase()}`)
+              .join(" · ");
+            badges.push(`<span class="auto-pill auto-pill-amb">⚠ Varias opciones${tiposTxt ? `: ${escapeHtml(tiposTxt)}` : ""}</span>`);
+          } else if (!it.tieneExacto) {
+            badges.push(`<span class="auto-pill auto-pill-sim">Similares (sin match exacto)</span>`);
+          } else if (it.opciones.length > 1) {
+            badges.push(`<span class="auto-pill auto-pill-ok">${it.opciones.length} opc.</span>`);
+          }
+
+          // Select compacto
+          let optsHtml = "";
+          if (!it.opciones.length) {
+            optsHtml = `<option value="">Sin coincidencia directa</option>`;
+          } else if (hasMulti) {
+            optsHtml = `<option value="__MULTI__" selected>✓ ${selArr.length} opciones elegidas (edita abajo o en chips)</option>` +
+              it.opciones.map(o => {
+                const p = o.prod;
+                const tag = o.tipoVar ? ` [${o.tipoVar}]` : (o.esSimilar ? " [Similar]" : "");
+                return `<option value="${escapeHtml(p.codigo)}">[${escapeHtml(p.codigo)}] ${escapeHtml(p.marca)}${escapeHtml(tag)} — ${escapeHtml(String(p.descripcion || "").slice(0, 52))} (${formatCLP(p.precio_neto)})</option>`;
+              }).join("");
+          } else {
+            const unico = selArr[0] || "";
+            optsHtml = it.opciones.map(o => {
+              const p = o.prod;
+              const tag = o.tipoVar ? ` [${o.tipoVar}${o.cuadrante ? " " + o.cuadrante : ""}]` : (o.esSimilar ? " [Similar]" : "");
+              return `<option value="${escapeHtml(p.codigo)}" ${p.codigo === unico ? "selected" : ""}>[${escapeHtml(p.codigo)}] ${escapeHtml(p.marca)}${escapeHtml(tag)} — ${escapeHtml(String(p.descripcion || "").slice(0, 54))} (${formatCLP(p.precio_neto)})</option>`;
+            }).join("");
+          }
+
+          // Chips de productos seleccionados cuando hay 2+ (visibles incluso colapsado)
+          const chipsHtml = hasMulti ? `
+            <div class="auto-selected-chips">
+              ${selArr.map((cod, sIdx) => {
+                const o = findOpcionAuto(it, cod);
+                if (!o) return "";
+                const tag = o.tipoVar ? ` · ${o.tipoVar}` : "";
+                return `
+                  <span class="auto-chip-sel" title="${escapeHtml(o.prod.descripcion || "")}">
+                    <strong>${escapeHtml(cod)}</strong>
+                    <span class="auto-chip-desc">${escapeHtml(o.prod.marca)}${escapeHtml(tag)} · ${formatCLP(o.prod.precio_neto)}</span>
+                    <button type="button" title="Quitar ${escapeHtml(cod)}" onclick="quitarChipSeleccionadoAuto(${it.id}, ${sIdx})">×</button>
+                  </span>
+                `;
+              }).join("")}
+            </div>
+          ` : "";
+
+          // Botón para expandir/colapsar multi-selección (siempre visible para poder buscar extras incluso si dio 0)
+          const opcBtnLabel = it.expandido
+            ? `▾ Ocultar (${selArr.length})`
+            : (hasMulti ? `✓ ${selArr.length} elegidas · Editar` : `+ Opciones (${it.opciones.length})`);
+          const opcBtnCls = `btn-auto-opc${it.expandido ? " is-open" : (hasMulti ? " has-multi" : "")}`;
+
+          let expandRowHtml = "";
+          if (it.expandido) {
+            const tiposEntries = Object.entries(it.tiposConteo || {}).filter(([k, v]) => v > 0);
+            const mostrarFiltros = tiposEntries.length >= 2;
+            const filterPills = mostrarFiltros ? `
+              <div class="auto-filter-pills">
+                <button type="button" class="auto-fpill ${it.filtroVar === "todas" ? "active" : ""}" onclick="setFiltroVarAuto(${it.id}, 'todas')">Todas (${it.opciones.length})</button>
+                ${tiposEntries.map(([k, v]) => {
+                  const safeK = k.replace(/'/g, "\\'");
+                  return `<button type="button" class="auto-fpill ${it.filtroVar === k ? "active" : ""}" onclick="setFiltroVarAuto(${it.id}, '${safeK}')">${escapeHtml(k)} (${v})</button>`;
+                }).join("")}
+              </div>
+            ` : `<span style="font-size:0.72rem; color:#475569; font-weight:600;">Marca 1, 2 o más opciones para incluirlas en la cotización:</span>`;
+
+            const hayVariosTipos = tiposEntries.filter(([k]) => k !== "Otros").length >= 2;
+            const quickBtns = `
+              <div class="auto-quick-btns">
+                ${it.opciones.length >= 2 ? `<button type="button" class="auto-qbtn" onclick="aplicarAtajoOpcionesAuto(${it.id}, 'top2')">Top 2</button>` : ""}
+                ${it.opciones.length >= 3 ? `<button type="button" class="auto-qbtn" onclick="aplicarAtajoOpcionesAuto(${it.id}, 'top3')">Top 3</button>` : ""}
+                ${hayVariosTipos ? `<button type="button" class="auto-qbtn" onclick="aplicarAtajoOpcionesAuto(${it.id}, 'porTipo')" title="Marca 1 opción de cada variante">1 por tipo</button>` : ""}
+                ${it.opciones.length >= 1 ? `<button type="button" class="auto-qbtn" onclick="aplicarAtajoOpcionesAuto(${it.id}, 'top1')">Solo 1ª</button>` : ""}
+                ${selArr.length > 0 ? `<button type="button" class="auto-qbtn" onclick="aplicarAtajoOpcionesAuto(${it.id}, 'ninguna')">Ninguna</button>` : ""}
+              </div>
+            `;
+
+            const opcionesVisibles = it.opciones
+              .map((o, oIdx) => ({ o, oIdx }))
+              .filter(({ o }) => it.filtroVar === "todas" || (o.tipoVar || "Otros") === it.filtroVar);
+
+            const listHtml = opcionesVisibles.length
+              ? opcionesVisibles.map(({ o, oIdx }) => {
+                  const p = o.prod;
+                  const isChk = selArr.includes(p.codigo);
+                  const varBadge = o.tipoVar
+                    ? `<span class="auto-pill ${clasePillVariante(o.tipoVar)}">${escapeHtml(o.tipoVar)}${o.cuadrante ? " · " + escapeHtml(o.cuadrante) : ""}</span>`
+                    : (o.cuadrante ? `<span class="auto-pill auto-pill-var">${escapeHtml(o.cuadrante)}</span>` : "");
+                  const simBadge = o.extra
+                    ? `<span class="auto-pill auto-pill-ok">Agregada manual</span>`
+                    : (o.esSimilar ? `<span class="auto-pill auto-pill-sim">Similar</span>` : "");
+                  return `
+                    <label class="auto-opt-item ${isChk ? "checked" : ""}">
+                      <input type="checkbox" ${isChk ? "checked" : ""} onchange="toggleOpcionAutoPorIdx(${it.id}, ${oIdx}, this.checked)" />
+                      <div class="auto-opt-body">
+                        <div class="auto-opt-line1">
+                          <strong>[${escapeHtml(p.codigo)}]</strong>
+                          <span style="color:#334155; font-weight:600;">${escapeHtml(p.marca)}</span>
+                          ${varBadge}
+                          ${simBadge}
+                        </div>
+                        <div class="auto-opt-desc">${escapeHtml(String(p.descripcion || "").replace(/\s+/g, " ").trim())}</div>
+                      </div>
+                      <div class="auto-opt-price">${formatCLP(p.precio_neto)}</div>
+                    </label>
+                  `;
+                }).join("")
+              : `<div class="auto-opt-empty">No hay coincidencias en este filtro. Prueba "Todas" o usa el buscador de arriba para sumar otro código.</div>`;
+
+            expandRowHtml = `
+              <tr class="auto-expand-row">
+                <td colspan="5">
+                  <div class="auto-expand-panel">
+                    <div class="auto-expand-toolbar">
+                      ${filterPills}
+                      ${quickBtns}
+                    </div>
+                    <div class="auto-extra-search-bar">
+                      <input type="search" value="${escapeHtml(it.extraQuery || "")}" placeholder="¿Falta otra opción? Busca por código, marca o palabra en todo el catálogo..." oninput="buscarExtraCatalogoAuto(${it.id}, this.value)" />
+                    </div>
+                    <div id="auto-extra-res-${it.id}" class="auto-extra-results"></div>
+                    <div class="auto-opt-list" data-it-id="${it.id}">
+                      ${listHtml}
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }
+
           return `
-            <tr>
+            <tr class="${rowCls}">
               <td class="auto-td-use" data-label="Usar" style="text-align: center;">
-                <input type="checkbox" ${it.incluir ? "checked" : ""} onchange="AUTO_CANDIDATOS[${it.id}].incluir = this.checked" />
+                <input type="checkbox" ${it.incluir ? "checked" : ""} onchange="AUTO_CANDIDATOS[${it.id}].incluir = this.checked; actualizarContadorBotonAuto();" />
               </td>
               <td class="auto-td-qty" data-label="Cant.">
-                <input type="number" min="1" value="${it.cantidad}" style="width: 64px; padding: 4px;" onchange="AUTO_CANDIDATOS[${it.id}].cantidad = Math.max(1, parseInt(this.value, 10) || 1)" />
+                <input type="number" min="1" value="${it.cantidad}" style="width: 64px; padding: 4px;" oninput="AUTO_CANDIDATOS[${it.id}].cantidad = Math.max(1, parseInt(this.value, 10) || 1)" onchange="AUTO_CANDIDATOS[${it.id}].cantidad = Math.max(1, parseInt(this.value, 10) || 1)" />
               </td>
               <td class="auto-td-mech" data-label="Mecánico / Área">
-                <input type="text" list="mecanicos-list" value="${escapeHtml(it.mecanico || "")}" placeholder="Opcional" style="min-width: 110px; padding: 4px 6px; font-size: 0.8rem;" onchange="AUTO_CANDIDATOS[${it.id}].mecanico = normalizarMecanico(this.value)" />
+                <input type="text" list="mecanicos-list" value="${escapeHtml(it.mecanico || "")}" placeholder="Opcional" style="min-width: 110px; padding: 4px 6px; font-size: 0.8rem;" oninput="AUTO_CANDIDATOS[${it.id}].mecanico = normalizarMecanico(this.value)" onchange="AUTO_CANDIDATOS[${it.id}].mecanico = normalizarMecanico(this.value)" />
               </td>
-              <td class="auto-td-query" data-label="Pedido detectado" style="font-size: 0.82rem;">${escapeHtml(it.consulta)}</td>
-              <td class="auto-td-select" data-label="Mejor coincidencia en catálogo">
-                <select style="width: 100%; padding: 4px; font-size: 0.82rem;" onchange="AUTO_CANDIDATOS[${it.id}].seleccionado = this.value">${opts}</select>
+              <td class="auto-td-query" data-label="Pedido detectado" style="font-size: 0.82rem;">
+                <div>${escapeHtml(it.consulta)}</div>
+                <div class="auto-query-meta">${badges.join("")}</div>
+              </td>
+              <td class="auto-td-select" data-label="Coincidencia(s) en catálogo">
+                <div class="auto-select-wrap">
+                  <div class="auto-select-top">
+                    <select style="width: 100%; padding: 4px; font-size: 0.82rem;" onchange="cambiarSelectUnicoAuto(${it.id}, this.value)">${optsHtml}</select>
+                    <button type="button" class="${opcBtnCls}" onclick="toggleExpandirAuto(${it.id})">${opcBtnLabel}</button>
+                  </div>
+                  ${chipsHtml}
+                </div>
               </td>
             </tr>
+            ${expandRowHtml}
           `;
         }).join("");
 
         cont.innerHTML = `
+          ${bannerHtml}
           <table class="auto-table">
             <thead>
               <tr>
@@ -4157,12 +5384,20 @@
                 <th>Cant.</th>
                 <th>Mecánico / Área</th>
                 <th>Pedido detectado</th>
-                <th>Mejor coincidencia en catálogo</th>
+                <th>Coincidencia(s) / Alternativas</th>
               </tr>
             </thead>
             <tbody>${rows}</tbody>
           </table>
         `;
+
+        // Restaurar scroll vertical en cada lista expandida
+        cont.querySelectorAll(".auto-opt-list[data-it-id]").forEach(el => {
+          const prev = prevScrolls[el.dataset.itId];
+          if (typeof prev === "number") el.scrollTop = prev;
+        });
+
+        actualizarContadorBotonAuto();
       } catch (err) {
         console.error(err);
         document.getElementById("auto-status").textContent = `Error al mostrar resultados: ${err.message || err}`;
@@ -4172,19 +5407,28 @@
     function agregarSeleccionadosAuto() {
       try {
         let agregados = 0;
+        let pedidosConItems = 0;
         for (const it of AUTO_CANDIDATOS) {
-          if (!it.incluir || !it.seleccionado) continue;
-          agregarAlCarrito(it.seleccionado, it.cantidad, it.mecanico || "");
-          agregados++;
+          if (!it.incluir) continue;
+          const codigos = Array.isArray(it.seleccionados) ? it.seleccionados.filter(Boolean) : [];
+          if (!codigos.length) continue;
+          pedidosConItems++;
+          for (const cod of codigos) {
+            agregarAlCarrito(cod, it.cantidad, it.mecanico || "");
+            agregados++;
+          }
         }
         if (agregados === 0) {
           mostrarAviso("Sin ítems seleccionados", "Marca al menos un producto con coincidencia en el catálogo antes de agregar.");
           return;
         }
-        // Limpiar texto/archivo/imagen/resultados para no mezclarlos en la próxima cotización
         limpiarAutoTodo(true);
         cerrarModal("modal-auto");
-        showToast(`${agregados} ítem(s) agregados desde Cotizador IA`);
+        showToast(
+          agregados > pedidosConItems
+            ? `${agregados} producto(s) agregados (${pedidosConItems} pedido(s), incl. alternativas)`
+            : `${agregados} ítem(s) agregados desde Cotizador IA`
+        );
       } catch (err) {
         console.error(err);
         mostrarAviso("Error al agregar ítems", `Ocurrió un problema: ${err.message || err}`);
