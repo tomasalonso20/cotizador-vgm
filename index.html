@@ -2692,8 +2692,7 @@
 
     function parsearLineasAuto(texto) {
       return String(texto || "")
-        .split(/?
-/)
+        .split(/\r?\n/)
         .map(l => l.trim())
         .filter(Boolean)
         .filter(l => !/^(hola|buenos dias|buenas tardes|favor de|enrique|gracias|saludos|best regards|quedo atento|@)/i.test(l))
