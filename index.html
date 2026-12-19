@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Cotizador Comercial Pro | Catálogo con Imágenes</title>
+  <title>Cotizador Online EHP | Catálogo con Imágenes</title>
   <!-- ExcelJS: genera archivos .xlsx corporativos con estilos, bordes, colores, imágenes y fórmulas -->
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <!-- jsPDF + AutoTable: genera archivos .pdf descargables reales (funciona dentro de Google Sites iframe) -->
@@ -2250,7 +2250,7 @@
   <header class="topbar">
     <div class="brand-box">
       <div>
-        <div class="brand-title">Cotizador Comercial Pro</div>
+        <div class="brand-title">Cotizador Online EHP</div>
         <div class="brand-sub">Catálogo con Imágenes · Cotización B2B</div>
       </div>
     </div>
@@ -2311,7 +2311,7 @@
         <div class="card-header">
           <div class="card-title">🧾 Datos del Cliente y Condiciones</div>
           <div class="card-header-actions">
-            <button type="button" class="btn btn-outline btn-sm" onclick="precargarDatosVGM()" title="Cargar datos de referencia VGM Herramientas y Soluciones SpA">↺ Ref. VGM</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="limpiezaGeneral()" title="Limpiar datos del cliente, vaciar ítems y limpiar buscador de la lista de precios">🧹 Limpieza general</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="limpiarDatosCliente()" title="Dejar campos del cliente en blanco">Limpiar cliente</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="nuevaCotizacion()">🆕 Nueva Cotización</button>
           </div>
@@ -3325,13 +3325,30 @@
       } catch (e) {}
     }
 
-    function precargarDatosVGM() {
-      document.getElementById("client-rut").value = VGM_REF_CLIENTE.rut;
-      document.getElementById("client-name").value = VGM_REF_CLIENTE.nombre;
-      document.getElementById("client-contact").value = VGM_REF_CLIENTE.contacto;
-      guardarEstadoLocal();
-      showToast("Datos de referencia VGM cargados");
-    }
+function limpiezaGeneral() {
+  const ejecutar = () => {
+    document.getElementById("client-rut").value = "";
+    document.getElementById("client-name").value = "";
+    document.getElementById("client-contact").value = "";
+    document.getElementById("client-email").value = "";
+    document.getElementById("client-dispatch").value = "";
+    CARRITO = [];
+    limpiarBusqueda();
+    renderCarrito();
+    showToast("Limpieza general completada");
+  };
+
+  if (CARRITO.length > 0) {
+    confirmarAccion(
+      "Limpieza general",
+      "Se limpiarán los datos del cliente, se vaciarán los ítems de la cotización y se limpiará el buscador. ¿Continuar?",
+      "Sí, limpiar todo",
+      ejecutar
+    );
+  } else {
+    ejecutar();
+  }
+}
 
     function limpiarDatosCliente() {
       document.getElementById("client-rut").value = "";
