@@ -2478,65 +2478,32 @@
     </div>
   </main>
 
-  <!-- MODAL: AGREGAR ÍTEM FUERA DE CATÁLOGO -->
+  <!-- MODAL: AGREGAR ÍTEMS FUERA DE CATÁLOGO (SIN LÍMITE) -->
   <div id="modal-manual" class="modal-backdrop">
-    <div class="modal">
+    <div class="modal modal-lg" style="max-width: 860px;">
       <div class="modal-header">
-        <strong>➕ Agregar Producto Fuera de Catálogo</strong>
-        <button type="button" class="btn btn-danger-ghost btn-sm" onclick="cerrarModal('modal-manual')">✕</button>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 10px;">
-        <div class="modal-grid-2">
-          <div class="input-group">
-            <label for="man-code">Código / SKU</label>
-            <input type="text" id="man-code" placeholder="Ej: ESP-001 (vacío = SIN CÓDIGO)" />
-          </div>
-          <div class="input-group">
-            <label for="man-brand">Marca</label>
-            <input type="text" id="man-brand" placeholder="Ej: YATO / IRIMO (opcional)" />
-          </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <strong>➕ Agregar Productos Fuera de Catálogo</strong>
+          <span id="man-batch-count" style="font-size:0.78rem;background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:999px;font-weight:600;">1 producto</span>
         </div>
-        <div class="input-group">
-          <label for="man-desc">Descripción técnica</label>
-          <textarea id="man-desc" rows="3" placeholder="Detalle completo del producto o servicio..."></textarea>
-        </div>
-        <div class="input-group">
-          <label for="man-mecanico">Mecánico / Área (Opcional — para separar hojas Excel)</label>
-          <input type="text" id="man-mecanico" list="mecanicos-list" placeholder="Ej: LEANDRO ROJAS / PARA TALLER" />
-        </div>
-        <div class="modal-grid-2">
-          <div class="input-group">
-            <label for="man-costo">Costo Neto (CLP, opcional)</label>
-            <input type="number" id="man-costo" min="0" value="0" oninput="recalcularManualDesdeMargen()" />
-          </div>
-          <div class="input-group">
-            <label for="man-margen">% de margen</label>
-            <input type="number" id="man-margen" min="0" max="99.9" step="0.5" value="30" oninput="recalcularManualDesdeMargen()" />
-          </div>
-        </div>
-        <div class="modal-grid-2">
-          <div class="input-group">
-            <label for="man-price">Precio Unitario Neto (CLP)</label>
-            <input type="number" id="man-price" min="0" value="0" oninput="recalcularManualDesdePrecio()" />
-          </div>
-          <div class="input-group">
-            <label for="man-qty">Cantidad</label>
-            <input type="number" id="man-qty" min="1" value="1" oninput="actualizarPreviewManual()" />
-          </div>
-        </div>
-        <div id="man-cost-preview" class="cost-preview-box" style="display: none;"></div>
-        <div class="input-group">
-          <label for="man-img">Imagen del producto (Opcional)</label>
-          <div class="auto-field-row center">
-            <input type="file" id="man-img" accept="image/*" style="flex: 1;" onchange="previsualizarImgManual(event)" />
-            <img id="man-img-preview" src="" alt="" style="display: none; width: 48px; height: 48px; object-fit: contain; border: 1px solid #d1d5db; border-radius: 6px; background: #fff;" />
-            <button type="button" id="man-img-clear" class="btn-icon-clear" style="display: none;" onclick="limpiarImgManual()" title="Quitar imagen">×</button>
-          </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="agregarTarjetaManual()" title="Agregar otro producto fuera de catálogo">➕ Nuevo producto</button>
+          <button type="button" class="btn btn-danger-ghost btn-sm" onclick="cerrarModal('modal-manual')">✕</button>
         </div>
       </div>
-      <div class="modal-footer">
+      <div style="display:flex;flex-direction:column;gap:12px;max-height:68vh;overflow-y:auto;padding-right:4px;">
+        <div id="man-items-container" style="display:flex;flex-direction:column;gap:12px;"></div>
+        <button type="button" onclick="agregarTarjetaManual()" style="width:100%;padding:14px 18px;border:2px dashed #d97706;background:#fffbeb;color:#92400e;border-radius:10px;font-size:1.05rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;" onmouseover="this.style.background='#fef3c7'" onmouseout="this.style.background='#fffbeb'">
+          <span style="font-size:1.6rem;line-height:1;font-weight:900;">+</span>
+          <span>Agregar otro producto fuera de catálogo (3, 4, 5 o más sin límite)</span>
+        </button>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;flex-wrap:wrap;gap:10px;">
         <button type="button" class="btn btn-outline" onclick="cerrarModal('modal-manual')">Cancelar</button>
-        <button type="button" class="btn btn-primary" onclick="guardarItemManual()">Agregar a Cotización</button>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" onclick="agregarTarjetaManual()">+ Producto</button>
+          <button type="button" id="man-submit-btn" class="btn btn-primary" onclick="guardarItemManual()">Agregar a Cotización</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2615,7 +2582,7 @@
           <input type="checkbox" id="auto-multi-sugerir" checked onchange="guardarPrefMultiAuto(this.checked)" />
           Sugerir 2 opciones automáticamente si el pedido es genérico o sin match exacto
         </label>
-        <span style="font-size: 0.72rem; color: #92400e;">Ej.: "llave de impacto" (inalám. + neum.) o "mochila" (alternativas similares)</span>
+        
       </div>
 
       <div id="auto-results"></div>
@@ -3791,18 +3758,199 @@
       if (clr) clr.style.display = "none";
     }
 
+    let MAN_CARD_SEQ = 0;
+
+    function escaparAttrManual(v) {
+      return String(v || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function obtenerMargenDefaultManual() {
+      const el = document.getElementById("global-margin");
+      const val = el ? parseFloat(el.value) : 30;
+      return Number.isFinite(val) ? val : 30;
+    }
+
+    function actualizarContadorManual() {
+      const cards = document.querySelectorAll("#man-items-container .man-item-card");
+      const n = cards.length;
+      cards.forEach((card, idx) => {
+        const badge = card.querySelector(".man-card-num");
+        if (badge) badge.textContent = `Producto #${idx + 1}`;
+        const delBtn = card.querySelector(".man-card-remove");
+        if (delBtn) delBtn.style.display = n > 1 ? "inline-flex" : "none";
+      });
+      const badgeCount = document.getElementById("man-batch-count");
+      if (badgeCount) badgeCount.textContent = `${n} ${n === 1 ? "producto" : "productos"}`;
+      const submitBtn = document.getElementById("man-submit-btn");
+      if (submitBtn) {
+        submitBtn.textContent = n > 1 ? `Agregar ${n} Productos a Cotización` : "Agregar a Cotización";
+      }
+    }
+
+    function crearTarjetaManualHTML(id, margenDefault) {
+      return `
+        <div class="man-item-card" data-man-id="${id}" style="border:1px solid #cbd5e1;border-radius:10px;padding:12px;background:#f8fafc;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #e2e8f0;padding-bottom:6px;">
+            <strong class="man-card-num" style="font-size:0.92rem;color:#0f172a;">Producto #1</strong>
+            <button type="button" class="btn btn-danger-ghost btn-sm man-card-remove" onclick="eliminarTarjetaManual('${id}')" title="Quitar este producto">✕ Quitar</button>
+          </div>
+          <div class="modal-grid-2">
+            <div class="input-group">
+              <label for="man-code-${id}">Código / SKU</label>
+              <input type="text" id="man-code-${id}" class="man-code" placeholder="Ej: ESP-001 (vacío = SIN CÓDIGO)" />
+            </div>
+            <div class="input-group">
+              <label for="man-brand-${id}">Marca</label>
+              <input type="text" id="man-brand-${id}" class="man-brand" placeholder="Ej: YATO / IRIMO (opcional)" />
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="man-desc-${id}">Descripción técnica</label>
+            <textarea id="man-desc-${id}" class="man-desc" rows="2" placeholder="Detalle completo del producto o servicio..."></textarea>
+          </div>
+          <div class="input-group">
+            <label for="man-mecanico-${id}">Mecánico / Área (Opcional — para separar hojas Excel)</label>
+            <input type="text" id="man-mecanico-${id}" class="man-mecanico" list="mecanicos-list" placeholder="Ej: LEANDRO ROJAS / PARA TALLER" />
+          </div>
+          <div class="modal-grid-2">
+            <div class="input-group">
+              <label for="man-costo-${id}">Costo Neto (CLP, opcional)</label>
+              <input type="number" id="man-costo-${id}" class="man-costo" min="0" value="0" oninput="recalcularManualDesdeMargen('${id}')" />
+            </div>
+            <div class="input-group">
+              <label for="man-margen-${id}">% de margen</label>
+              <input type="number" id="man-margen-${id}" class="man-margen" min="0" max="99.9" step="0.5" value="${escaparAttrManual(margenDefault)}" oninput="recalcularManualDesdeMargen('${id}')" />
+            </div>
+          </div>
+          <div class="modal-grid-2">
+            <div class="input-group">
+              <label for="man-price-${id}">Precio Unitario Neto (CLP)</label>
+              <input type="number" id="man-price-${id}" class="man-price" min="0" value="0" oninput="recalcularManualDesdePrecio('${id}')" />
+            </div>
+            <div class="input-group">
+              <label for="man-qty-${id}">Cantidad</label>
+              <input type="number" id="man-qty-${id}" class="man-qty" min="1" value="1" oninput="actualizarPreviewManual('${id}')" />
+            </div>
+          </div>
+          <div id="man-cost-preview-${id}" class="cost-preview-box man-cost-preview" style="display:none;"></div>
+          <div class="input-group">
+            <label for="man-img-${id}">Imagen del producto (Opcional)</label>
+            <div class="auto-field-row center">
+              <input type="file" id="man-img-${id}" class="man-img" accept="image/*" style="flex:1;" onchange="previsualizarImgManual(event, '${id}')" />
+              <img id="man-img-preview-${id}" src="" alt="" style="display:none;width:48px;height:48px;object-fit:contain;border:1px solid #d1d5db;border-radius:6px;background:#fff;" />
+              <button type="button" id="man-img-clear-${id}" class="btn-icon-clear" style="display:none;" onclick="limpiarImgManual('${id}')" title="Quitar imagen">×</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function agregarTarjetaManual() {
+      const container = document.getElementById("man-items-container");
+      if (!container) return;
+      MAN_CARD_SEQ += 1;
+      const id = `m${MAN_CARD_SEQ}`;
+      const margenDefault = obtenerMargenDefaultManual();
+      container.insertAdjacentHTML("beforeend", crearTarjetaManualHTML(id, margenDefault));
+      actualizarContadorManual();
+      const descEl = document.getElementById(`man-desc-${id}`);
+      if (descEl && MAN_CARD_SEQ > 1) descEl.focus();
+    }
+
+    function eliminarTarjetaManual(id) {
+      const card = document.querySelector(`#man-items-container .man-item-card[data-man-id="${id}"]`);
+      if (!card) return;
+      const total = document.querySelectorAll("#man-items-container .man-item-card").length;
+      if (total <= 1) return;
+      card.remove();
+      actualizarContadorManual();
+    }
+
+    function recalcularManualDesdeMargen(id) {
+      const card = id ? document.querySelector(`.man-item-card[data-man-id="${id}"]`) : document.querySelector(".man-item-card");
+      if (!card) return;
+      const costo = Math.max(0, parseFloat(card.querySelector(".man-costo")?.value) || 0);
+      const margen = Math.max(0, Math.min(99.9, parseFloat(card.querySelector(".man-margen")?.value) || 0));
+      const priceEl = card.querySelector(".man-price");
+      if (costo > 0 && priceEl) {
+        const formula = typeof obtenerFormulaMargen === "function" ? obtenerFormulaMargen() : "venta";
+        const precio = formula === "costo" ? Math.round(costo * (1 + margen / 100)) : Math.round(costo / (1 - margen / 100));
+        priceEl.value = String(Math.max(0, precio));
+      }
+      actualizarPreviewManual(card.dataset.manId);
+    }
+
+    function recalcularManualDesdePrecio(id) {
+      const card = id ? document.querySelector(`.man-item-card[data-man-id="${id}"]`) : document.querySelector(".man-item-card");
+      if (!card) return;
+      const costo = Math.max(0, parseFloat(card.querySelector(".man-costo")?.value) || 0);
+      const precio = Math.max(0, parseFloat(card.querySelector(".man-price")?.value) || 0);
+      const margenEl = card.querySelector(".man-margen");
+      if (costo > 0 && precio > 0 && margenEl && typeof calcularMargenDesdePrecio === "function") {
+        const formula = typeof obtenerFormulaMargen === "function" ? obtenerFormulaMargen() : "venta";
+        const m = calcularMargenDesdePrecio(costo, precio, formula);
+        if (Number.isFinite(m)) margenEl.value = String(Math.round(m * 10) / 10);
+      }
+      actualizarPreviewManual(card.dataset.manId);
+    }
+
+    function actualizarPreviewManual(id) {
+      const card = id ? document.querySelector(`.man-item-card[data-man-id="${id}"]`) : document.querySelector(".man-item-card");
+      if (!card) return;
+      const prev = card.querySelector(".man-cost-preview");
+      if (!prev) return;
+      const costo = Math.max(0, Math.round(parseFloat(card.querySelector(".man-costo")?.value) || 0));
+      const precio = Math.max(0, Math.round(parseFloat(card.querySelector(".man-price")?.value) || 0));
+      const qty = Math.max(1, parseInt(card.querySelector(".man-qty")?.value, 10) || 1);
+      if (costo > 0 || precio > 0) {
+        const utilUnit = precio - costo;
+        const utilTot = utilUnit * qty;
+        const fmt = typeof fmtCLP === "function" ? fmtCLP : v => `$${Math.round(v).toLocaleString("es-CL")}`;
+        prev.style.display = "block";
+        prev.textContent = `Subtotal neto: ${fmt(precio * qty)} · Costo total: ${fmt(costo * qty)} · Utilidad estimada: ${fmt(utilTot)}`;
+      } else {
+        prev.style.display = "none";
+      }
+    }
+
+    function previsualizarImgManual(event, id) {
+      const file = event?.target?.files?.[0];
+      const card = id ? document.querySelector(`.man-item-card[data-man-id="${id}"]`) : event?.target?.closest(".man-item-card");
+      if (!file || !card) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        card.dataset.imgDataUrl = e.target.result || "";
+        const prev = card.querySelector("img");
+        const clr = card.querySelector(".btn-icon-clear");
+        if (prev) { prev.src = card.dataset.imgDataUrl; prev.style.display = "block"; }
+        if (clr) clr.style.display = "inline-flex";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function limpiarImgManual(id) {
+      const card = id ? document.querySelector(`.man-item-card[data-man-id="${id}"]`) : document.querySelector(".man-item-card");
+      if (!card) return;
+      card.dataset.imgDataUrl = "";
+      const input = card.querySelector(".man-img");
+      const prev = card.querySelector("img");
+      const clr = card.querySelector(".btn-icon-clear");
+      if (input) input.value = "";
+      if (prev) { prev.src = ""; prev.style.display = "none"; }
+      if (clr) clr.style.display = "none";
+    }
+
     function abrirModalManual() {
-      sincronizarLimitesMargen();
-      document.getElementById("man-code").value = "";
-      document.getElementById("man-brand").value = "";
-      document.getElementById("man-desc").value = "";
-      document.getElementById("man-mecanico").value = "";
-      document.getElementById("man-costo").value = "0";
-      document.getElementById("man-margen").value = document.getElementById("global-margin").value || "30";
-      document.getElementById("man-price").value = "0";
-      document.getElementById("man-qty").value = "1";
-      actualizarPreviewManual();
-      limpiarImgManual();
+      if (typeof sincronizarLimitesMargen === "function") sincronizarLimitesMargen();
+      const container = document.getElementById("man-items-container");
+      if (!container) return;
+      MAN_CARD_SEQ = 0;
+      container.innerHTML = "";
+      agregarTarjetaManual();
       document.getElementById("modal-manual").classList.add("open");
     }
 
@@ -3811,37 +3959,52 @@
     }
 
     function guardarItemManual() {
-      const code = document.getElementById("man-code").value.trim() || "SIN CÓDIGO";
-      const brand = document.getElementById("man-brand").value.trim() || "";
-      const desc = document.getElementById("man-desc").value.trim();
-      const mecanico = normalizarMecanico(document.getElementById("man-mecanico").value);
-      const costoNeto = Math.max(0, Math.round(parseFloat(document.getElementById("man-costo").value) || 0));
-      const price = Math.max(0, Math.round(parseFloat(document.getElementById("man-price").value) || 0));
-      const qty = Math.max(1, parseInt(document.getElementById("man-qty").value, 10) || 1);
-      const margenPct = costoNeto > 0 ? calcularMargenDesdePrecio(costoNeto, price, obtenerFormulaMargen()) : 0;
+      const cards = Array.from(document.querySelectorAll("#man-items-container .man-item-card"));
+      if (!cards.length) return;
 
-      if (!desc) {
-        mostrarAviso("Falta información", "Ingresa la descripción técnica del producto.");
-        return;
+      const formula = typeof obtenerFormulaMargen === "function" ? obtenerFormulaMargen() : "venta";
+      const itemsToAdd = [];
+
+      for (let i = 0; i < cards.length; i++) {
+        const card = cards[i];
+        const desc = (card.querySelector(".man-desc")?.value || "").trim();
+        if (!desc) {
+          mostrarAviso("Falta información", `Ingresa la descripción técnica en el Producto #${i + 1}.`);
+          card.querySelector(".man-desc")?.focus();
+          return;
+        }
+        const code = (card.querySelector(".man-code")?.value || "").trim() || "SIN CÓDIGO";
+        const brand = (card.querySelector(".man-brand")?.value || "").trim() || "";
+        const rawMec = card.querySelector(".man-mecanico")?.value || "";
+        const mecanico = typeof normalizarMecanico === "function" ? normalizarMecanico(rawMec) : rawMec.trim();
+        const costoNeto = Math.max(0, Math.round(parseFloat(card.querySelector(".man-costo")?.value) || 0));
+        const price = Math.max(0, Math.round(parseFloat(card.querySelector(".man-price")?.value) || 0));
+        const qty = Math.max(1, parseInt(card.querySelector(".man-qty")?.value, 10) || 1);
+        const margenPct = costoNeto > 0 && typeof calcularMargenDesdePrecio === "function"
+          ? calcularMargenDesdePrecio(costoNeto, price, formula)
+          : 0;
+
+        itemsToAdd.push({
+          codigo: code,
+          marca: brand,
+          descripcion: desc,
+          mecanico,
+          imagen: card.dataset.imgDataUrl || null,
+          precio_lista: price,
+          descuento: 0,
+          precio_unitario: price,
+          costo_neto: costoNeto,
+          margen_pct: margenPct,
+          cantidad: qty
+        });
       }
 
-      CARRITO.push({
-        codigo: code,
-        marca: brand,
-        descripcion: desc,
-        mecanico,
-        imagen: MAN_IMG_DATA_URL || null,
-        precio_lista: price,
-        descuento: 0,
-        precio_unitario: price,
-        costo_neto: costoNeto,
-        margen_pct: margenPct,
-        cantidad: qty
-      });
-
+      CARRITO.push(...itemsToAdd);
       cerrarModal("modal-manual");
       renderCarrito();
-      showToast("Ítem fuera de catálogo agregado");
+      showToast(itemsToAdd.length > 1
+        ? `${itemsToAdd.length} productos fuera de catálogo agregados`
+        : "Ítem fuera de catálogo agregado");
     }
 
     // =========================================================================
