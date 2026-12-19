@@ -1788,6 +1788,83 @@
       }
     }
 
+    /* CONTROL INTERNO DE COSTOS Y % DE MARGEN (NO SE EXPORTA) */
+    .cost-bar {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cost-bar select {
+      width: auto;
+      min-width: 170px;
+      font-size: 0.82rem;
+    }
+
+    .cost-preview-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .gain-pos {
+      color: #059669;
+      font-weight: 700;
+    }
+
+    .gain-neg {
+      color: #dc2626;
+      font-weight: 700;
+    }
+
+    .internal-summary-pill {
+      margin-top: 6px;
+      display: inline-block;
+      font-size: 0.78rem;
+      color: #065f46;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .cost-bar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px;
+      }
+
+      .cost-bar select {
+        width: 100%;
+        min-width: 0;
+      }
+
+      table.quote-table tr.quote-item-row td.cell-costo,
+      table.quote-table tr.quote-item-row td.cell-margen {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 4px 0;
+      }
+    }
+
     @media (max-width: 420px) {
       .filter-row-2 {
         grid-template-columns: minmax(0, 1fr);
@@ -1966,7 +2043,26 @@
               <input type="checkbox" id="split-mechanics" checked onchange="guardarEstadoLocal()" />
               <span>Separar hojas por Mecánico (Excel)</span>
             </label>
+
+            <label class="toggle-promo" title="Solo visible en pantalla. Nunca aparece en PDF, Excel ni Copiar p/ Portal.">
+              <input type="checkbox" id="show-costs" onchange="renderCarrito()" />
+              <span>Ver costos y % de margen</span>
+            </label>
           </div>
+        </div>
+
+        <!-- CONTROL INTERNO DE COSTOS Y % DE MARGEN (USO INTERNO, NO SE EXPORTA) -->
+        <div id="cost-bar" class="cost-bar" style="display: none;">
+          <div class="discount-input-wrap">
+            <label for="global-margin" style="font-size: 0.84rem; font-weight: 700;">% de margen:</label>
+            <input type="number" id="global-margin" value="30" min="0" max="99.9" step="0.5" />
+            <select id="margin-formula" onchange="cambiarFormulaMargen()">
+              <option value="margen">Margen s/ venta</option>
+              <option value="recargo">Recargo s/ costo</option>
+            </select>
+            <button type="button" class="btn btn-success btn-sm" onclick="aplicarMargenGlobal()">Aplicar a todos</button>
+          </div>
+          <span style="font-size: 0.76rem; color: #065f46; font-weight: 600;">🔒 Uso interno (no sale en PDF/Excel)</span>
         </div>
 
         <!-- Autocompletado de mecánicos ya presentes en la cotización -->
@@ -1985,6 +2081,7 @@
           <div>
             <div id="promo-saving-text" class="promo-saving-note"></div>
             <div id="mech-summary-text" class="mech-summary-pill" style="display: none;"></div>
+            <div id="internal-profit-text" class="internal-summary-pill" style="display: none;"></div>
             <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 6px;">
               * Puedes editar descripción, mecánico/área, cantidad, % descuento o precio unitario neto en cada fila.
             </div>
@@ -2037,14 +2134,25 @@
         </div>
         <div class="modal-grid-2">
           <div class="input-group">
+            <label for="man-costo">Costo Neto (CLP, opcional)</label>
+            <input type="number" id="man-costo" min="0" value="0" oninput="recalcularManualDesdeMargen()" />
+          </div>
+          <div class="input-group">
+            <label for="man-margen">% de margen</label>
+            <input type="number" id="man-margen" min="0" max="99.9" step="0.5" value="30" oninput="recalcularManualDesdeMargen()" />
+          </div>
+        </div>
+        <div class="modal-grid-2">
+          <div class="input-group">
             <label for="man-price">Precio Unitario Neto (CLP)</label>
-            <input type="number" id="man-price" min="0" value="0" />
+            <input type="number" id="man-price" min="0" value="0" oninput="recalcularManualDesdePrecio()" />
           </div>
           <div class="input-group">
             <label for="man-qty">Cantidad</label>
-            <input type="number" id="man-qty" min="1" value="1" />
+            <input type="number" id="man-qty" min="1" value="1" oninput="actualizarPreviewManual()" />
           </div>
         </div>
+        <div id="man-cost-preview" class="cost-preview-box" style="display: none;"></div>
         <div class="input-group">
           <label for="man-img">Imagen del producto (Opcional)</label>
           <div class="auto-field-row center">
@@ -2354,6 +2462,129 @@
       };
     }
 
+    // =========================================================================
+    // CÁLCULO INTERNO DE COSTOS Y % DE MARGEN (NO SE INCLUYE EN PDF/EXCEL)
+    // =========================================================================
+    function obtenerFormulaMargen() {
+      const el = document.getElementById("margin-formula");
+      return el && el.value === "recargo" ? "recargo" : "margen";
+    }
+
+    function obtenerMaxMargen(formula) {
+      return (formula || obtenerFormulaMargen()) === "recargo" ? 500 : 99.9;
+    }
+
+    function sincronizarLimitesMargen() {
+      const maxPct = obtenerMaxMargen(obtenerFormulaMargen());
+      const gEl = document.getElementById("global-margin");
+      const mEl = document.getElementById("man-margen");
+      if (gEl) gEl.max = String(maxPct);
+      if (mEl) mEl.max = String(maxPct);
+    }
+
+    function calcularPrecioConMargen(costo, pct, formula) {
+      const c = Math.max(0, Number(costo) || 0);
+      const m = Math.max(0, Number(pct) || 0);
+      if (c <= 0) return 0;
+      if (formula === "recargo") {
+        const clampedRec = Math.min(500, m);
+        return Math.round(c * (1 + clampedRec / 100));
+      }
+      const clamped = Math.min(99.9, m);
+      return Math.round(c / (1 - clamped / 100));
+    }
+
+    function calcularMargenDesdePrecio(costo, venta, formula) {
+      const c = Math.max(0, Number(costo) || 0);
+      const v = Math.max(0, Number(venta) || 0);
+      if (c <= 0 || v <= 0) return 0;
+      const raw = formula === "recargo" ? ((v - c) / c) * 100 : ((v - c) / v) * 100;
+      return Math.round(raw * 10) / 10;
+    }
+
+    function cambiarFormulaMargen() {
+      const formula = obtenerFormulaMargen();
+      sincronizarLimitesMargen();
+      CARRITO.forEach(item => {
+        const c = Math.max(0, Number(item.costo_neto) || 0);
+        const p = Math.max(0, Number(item.precio_unitario) || 0);
+        if (c > 0 && p > 0) {
+          item.margen_pct = calcularMargenDesdePrecio(c, p, formula);
+        }
+      });
+      const modal = document.getElementById("modal-manual");
+      if (modal && modal.classList.contains("open")) {
+        recalcularManualDesdePrecio();
+      }
+      renderCarrito();
+    }
+
+    function aplicarMargenGlobal() {
+      const formula = obtenerFormulaMargen();
+      const maxPct = obtenerMaxMargen(formula);
+      sincronizarLimitesMargen();
+      const m = Math.max(0, Math.min(maxPct, parseFloat(document.getElementById("global-margin").value) || 0));
+      let actualizados = 0;
+      CARRITO.forEach(item => {
+        const c = Math.max(0, Number(item.costo_neto) || 0);
+        if (c > 0) {
+          item.margen_pct = m;
+          const p = calcularPrecioConMargen(c, m, formula);
+          item.precio_unitario = p;
+          item.precio_lista = p;
+          item.descuento = 0;
+          actualizados++;
+        }
+      });
+      renderCarrito();
+      showToast(
+        actualizados > 0
+          ? `% de margen (${m}%) aplicado a ${actualizados} ítem(s) con costo`
+          : "No hay ítems con Costo Neto cargado"
+      );
+    }
+
+    function actualizarPreviewManual() {
+      const box = document.getElementById("man-cost-preview");
+      if (!box) return;
+      const costo = Math.max(0, Number(document.getElementById("man-costo").value) || 0);
+      const precio = Math.max(0, Math.round(Number(document.getElementById("man-price").value) || 0));
+      const qty = Math.max(1, parseInt(document.getElementById("man-qty").value, 10) || 1);
+      if (costo <= 0) {
+        box.style.display = "none";
+        return;
+      }
+      const ganUnit = precio - costo;
+      const ganTot = ganUnit * qty;
+      const cls = ganUnit >= 0 ? "gain-pos" : "gain-neg";
+      box.style.display = "flex";
+      box.innerHTML = `
+        <span>Ganancia unit.: <strong class="${cls}">${formatCLP(ganUnit)}</strong></span>
+        <span>Ganancia total: <strong class="${cls}">${formatCLP(ganTot)}</strong></span>
+        <span>Total c/IVA: <strong>${formatCLP(Math.round(precio * qty * 1.19))}</strong></span>
+      `;
+    }
+
+    function recalcularManualDesdeMargen() {
+      const costo = Math.max(0, Number(document.getElementById("man-costo").value) || 0);
+      const formula = obtenerFormulaMargen();
+      const maxPct = obtenerMaxMargen(formula);
+      const m = Math.max(0, Math.min(maxPct, parseFloat(document.getElementById("man-margen").value) || 0));
+      if (costo > 0) {
+        document.getElementById("man-price").value = calcularPrecioConMargen(costo, m, formula);
+      }
+      actualizarPreviewManual();
+    }
+
+    function recalcularManualDesdePrecio() {
+      const costo = Math.max(0, Number(document.getElementById("man-costo").value) || 0);
+      const precio = Math.max(0, Math.round(Number(document.getElementById("man-price").value) || 0));
+      if (costo > 0 && precio > 0) {
+        document.getElementById("man-margen").value = calcularMargenDesdePrecio(costo, precio, obtenerFormulaMargen());
+      }
+      actualizarPreviewManual();
+    }
+
     function obtenerGruposPorMecanico(items) {
       const grupos = new Map();
       const hayAlgunMecanico = items.some(it => normalizarMecanico(it.mecanico).length > 0);
@@ -2501,6 +2732,9 @@
         "global-discount",
         "promo-mode",
         "split-mechanics",
+        "show-costs",
+        "global-margin",
+        "margin-formula",
         "include-images"
       ].forEach(id => {
         const el = document.getElementById(id);
@@ -2538,6 +2772,9 @@
         globalDiscount: document.getElementById("global-discount").value,
         promoMode: document.getElementById("promo-mode").checked,
         splitMechanics: document.getElementById("split-mechanics").checked,
+        showCosts: document.getElementById("show-costs").checked,
+        globalMargin: document.getElementById("global-margin").value,
+        marginFormula: document.getElementById("margin-formula").value,
         includeImages: document.getElementById("include-images").value,
         carrito: CARRITO
       };
@@ -2563,11 +2800,17 @@
         if (s.globalDiscount !== undefined) document.getElementById("global-discount").value = s.globalDiscount;
         if (s.promoMode !== undefined) document.getElementById("promo-mode").checked = Boolean(s.promoMode);
         if (s.splitMechanics !== undefined) document.getElementById("split-mechanics").checked = Boolean(s.splitMechanics);
+        if (s.showCosts !== undefined) document.getElementById("show-costs").checked = Boolean(s.showCosts);
+        if (s.globalMargin !== undefined) document.getElementById("global-margin").value = s.globalMargin;
+        if (s.marginFormula === "recargo" || s.marginFormula === "margen") document.getElementById("margin-formula").value = s.marginFormula;
+        sincronizarLimitesMargen();
         if (s.includeImages) document.getElementById("include-images").value = s.includeImages;
         if (Array.isArray(s.carrito)) {
           CARRITO = s.carrito.map(it => ({
             ...it,
-            mecanico: normalizarMecanico(it.mecanico || "")
+            mecanico: normalizarMecanico(it.mecanico || ""),
+            costo_neto: Math.max(0, Math.round(Number(it.costo_neto) || 0)),
+            margen_pct: it.margen_pct !== undefined && it.margen_pct !== null && it.margen_pct !== "" ? Number(it.margen_pct) : 0
           }));
         }
       } catch (e) {}
@@ -2698,6 +2941,8 @@
           precio_lista: precioLista,
           descuento: globalDesc,
           precio_unitario: precioFinal,
+          costo_neto: 0,
+          margen_pct: 0,
           cantidad: qtyNum
         });
       }
@@ -2708,9 +2953,13 @@
 
     function aplicarDescuentoGlobal() {
       const desc = Math.max(0, Math.min(95, parseFloat(document.getElementById("global-discount").value) || 0));
+      const formula = obtenerFormulaMargen();
       CARRITO.forEach(item => {
         item.descuento = desc;
         item.precio_unitario = Math.round(item.precio_lista * (1 - desc / 100));
+        if ((Number(item.costo_neto) || 0) > 0 && item.precio_unitario > 0) {
+          item.margen_pct = calcularMargenDesdePrecio(item.costo_neto, item.precio_unitario, formula);
+        }
       });
       renderCarrito();
       showToast(`Descuento del ${desc}% aplicado a todos los ítems`);
@@ -2730,12 +2979,50 @@
         const d = Math.max(0, Math.min(95, parseFloat(valor) || 0));
         item.descuento = d;
         item.precio_unitario = Math.round(item.precio_lista * (1 - d / 100));
+        if ((Number(item.costo_neto) || 0) > 0 && item.precio_unitario > 0) {
+          item.margen_pct = calcularMargenDesdePrecio(item.costo_neto, item.precio_unitario, obtenerFormulaMargen());
+        }
+      } else if (campo === "costo_neto") {
+        const formula = obtenerFormulaMargen();
+        const c = Math.max(0, Math.round(parseFloat(valor) || 0));
+        item.costo_neto = c;
+        if (c > 0) {
+          if ((Number(item.margen_pct) || 0) > 0) {
+            const p = calcularPrecioConMargen(c, item.margen_pct, formula);
+            item.precio_unitario = p;
+            item.precio_lista = p;
+            item.descuento = 0;
+          } else if ((Number(item.precio_unitario) || 0) > 0) {
+            item.margen_pct = calcularMargenDesdePrecio(c, item.precio_unitario, formula);
+          } else {
+            const gm = Math.max(0, Math.min(obtenerMaxMargen(formula), parseFloat(document.getElementById("global-margin").value) || 0));
+            item.margen_pct = gm;
+            const p = calcularPrecioConMargen(c, gm, formula);
+            item.precio_unitario = p;
+            item.precio_lista = p;
+            item.descuento = 0;
+          }
+        }
+      } else if (campo === "margen_pct") {
+        const formula = obtenerFormulaMargen();
+        const maxPct = obtenerMaxMargen(formula);
+        const m = Math.max(0, Math.min(maxPct, parseFloat(valor) || 0));
+        item.margen_pct = m;
+        if ((Number(item.costo_neto) || 0) > 0) {
+          const p = calcularPrecioConMargen(item.costo_neto, m, formula);
+          item.precio_unitario = p;
+          item.precio_lista = p;
+          item.descuento = 0;
+        }
       } else if (campo === "precio_unitario") {
         const p = Math.max(0, Math.round(parseFloat(valor) || 0));
         item.precio_unitario = p;
         if (item.precio_lista > 0) {
           const calcDesc = ((item.precio_lista - p) / item.precio_lista) * 100;
           item.descuento = calcDesc > 0 ? Math.round(calcDesc * 10) / 10 : 0;
+        }
+        if ((Number(item.costo_neto) || 0) > 0 && p > 0) {
+          item.margen_pct = calcularMargenDesdePrecio(item.costo_neto, p, obtenerFormulaMargen());
         }
       }
 
@@ -2794,6 +3081,12 @@
 
     function renderCarrito() {
       const promoMode = document.getElementById("promo-mode").checked;
+      const showCostsEl = document.getElementById("show-costs");
+      const showCosts = Boolean(showCostsEl && showCostsEl.checked);
+      const costBar = document.getElementById("cost-bar");
+      if (costBar) costBar.style.display = showCosts ? "flex" : "none";
+      const maxPct = obtenerMaxMargen(obtenerFormulaMargen());
+
       const thead = document.getElementById("quote-thead");
       const tbody = document.getElementById("quote-tbody");
 
@@ -2807,6 +3100,7 @@
           <th>Descripción / Mecánico</th>
           ${promoMode ? '<th class="td-num">Precio Lista</th>' : ""}
           <th class="td-center" title="Porcentaje de descuento interno">% Desc.</th>
+          ${showCosts ? '<th class="td-num" title="Uso interno: no se exporta">Costo Neto</th><th class="td-center" title="Uso interno: no se exporta">% de margen</th>' : ""}
           <th class="td-num">Precio Unit. Neto</th>
           <th class="td-center">Cant.</th>
           <th class="td-num">Total Neto</th>
@@ -2815,7 +3109,7 @@
       `;
 
       if (CARRITO.length === 0) {
-        const cols = promoMode ? 10 : 9;
+        const cols = 9 + (promoMode ? 1 : 0) + (showCosts ? 2 : 0);
         tbody.innerHTML = `
           <tr class="quote-row-empty">
             <td colspan="${cols}" style="text-align: center; padding: 32px; color: #6b7280;">
@@ -2855,6 +3149,16 @@
               <input type="number" class="cell-input-sm" value="${item.descuento}" min="0" max="95" step="0.5"
                 onchange="actualizarFila(${idx}, 'descuento', this.value)" />
             </td>
+            ${showCosts ? `
+            <td class="td-num cell-costo" data-label="Costo Neto">
+              <input type="number" class="cell-input-price" value="${Math.max(0, Math.round(Number(item.costo_neto) || 0))}" min="0"
+                onchange="actualizarFila(${idx}, 'costo_neto', this.value)" />
+            </td>
+            <td class="td-center cell-margen" data-label="% de margen">
+              <input type="number" class="cell-input-sm" value="${item.margen_pct !== undefined && item.margen_pct !== null ? item.margen_pct : 0}" max="${maxPct}" step="0.5"
+                style="${(Number(item.costo_neto) || 0) > 0 && (Number(item.margen_pct) || 0) < 0 ? 'color:#dc2626;font-weight:700;' : ''}"
+                onchange="actualizarFila(${idx}, 'margen_pct', this.value)" />
+            </td>` : ""}
             <td class="td-num cell-price" data-label="Precio Unit. Neto">
               <input type="number" class="cell-input-price" value="${item.precio_unitario}" min="0"
                 onchange="actualizarFila(${idx}, 'precio_unitario', this.value)" />
@@ -2891,6 +3195,27 @@
       } else {
         savingEl.textContent = "";
       }
+
+      const profitEl = document.getElementById("internal-profit-text");
+      if (profitEl) {
+        const showCostsEl = document.getElementById("show-costs");
+        const showCosts = Boolean(showCostsEl && showCostsEl.checked);
+        const conCosto = CARRITO.filter(it => (Number(it.costo_neto) || 0) > 0);
+        if (showCosts && conCosto.length > 0) {
+          const formula = obtenerFormulaMargen();
+          const costoTotal = conCosto.reduce((acc, it) => acc + Math.round(Number(it.costo_neto) || 0) * (Number(it.cantidad) || 0), 0);
+          const ventaConCosto = conCosto.reduce((acc, it) => acc + Math.round(Number(it.precio_unitario) || 0) * (Number(it.cantidad) || 0), 0);
+          const ganTotal = ventaConCosto - costoTotal;
+          const mGlobal = calcularMargenDesdePrecio(costoTotal, ventaConCosto, formula);
+          const cls = ganTotal >= 0 ? "gain-pos" : "gain-neg";
+          const alcance = conCosto.length < CARRITO.length ? ` · ${conCosto.length}/${CARRITO.length} ítems con costo` : "";
+          profitEl.style.display = "inline-block";
+          profitEl.innerHTML = `🔒 Costo neto: ${formatCLP(costoTotal)} · Ganancia: <span class="${cls}">${formatCLP(ganTotal)}</span> · % de margen: <span class="${cls}">${mGlobal}%</span>${alcance}`;
+        } else {
+          profitEl.style.display = "none";
+          profitEl.innerHTML = "";
+        }
+      }
     }
 
     // =========================================================================
@@ -2924,12 +3249,16 @@
     }
 
     function abrirModalManual() {
+      sincronizarLimitesMargen();
       document.getElementById("man-code").value = "";
       document.getElementById("man-brand").value = "";
       document.getElementById("man-desc").value = "";
       document.getElementById("man-mecanico").value = "";
+      document.getElementById("man-costo").value = "0";
+      document.getElementById("man-margen").value = document.getElementById("global-margin").value || "30";
       document.getElementById("man-price").value = "0";
       document.getElementById("man-qty").value = "1";
+      actualizarPreviewManual();
       limpiarImgManual();
       document.getElementById("modal-manual").classList.add("open");
     }
@@ -2943,8 +3272,10 @@
       const brand = document.getElementById("man-brand").value.trim() || "";
       const desc = document.getElementById("man-desc").value.trim();
       const mecanico = normalizarMecanico(document.getElementById("man-mecanico").value);
+      const costoNeto = Math.max(0, Math.round(parseFloat(document.getElementById("man-costo").value) || 0));
       const price = Math.max(0, Math.round(parseFloat(document.getElementById("man-price").value) || 0));
       const qty = Math.max(1, parseInt(document.getElementById("man-qty").value, 10) || 1);
+      const margenPct = costoNeto > 0 ? calcularMargenDesdePrecio(costoNeto, price, obtenerFormulaMargen()) : 0;
 
       if (!desc) {
         mostrarAviso("Falta información", "Ingresa la descripción técnica del producto.");
@@ -2960,6 +3291,8 @@
         precio_lista: price,
         descuento: 0,
         precio_unitario: price,
+        costo_neto: costoNeto,
+        margen_pct: margenPct,
         cantidad: qty
       });
 
@@ -4565,8 +4898,8 @@
           text: [
             "Eres un asistente de cotizaciones de herramientas automotrices e industriales en Chile.",
             "Extrae SOLO los productos/herramientas solicitados.",
-            "Responde ÚNICAMENTE con un JSON válido: un arreglo de objetos {"cantidad": number, "consulta": string, "mecanico": string, "alternativas": string[]}.",
-            "Si los productos están agrupados bajo un nombre de mecánico o área (ej. 'PARA TALLER:', 'LEANDRO ROJAS:'), coloca ese nombre en 'mecanico'; de lo contrario usa cadena vacía "".",
+            "Responde ÚNICAMENTE con un JSON válido: un arreglo de objetos {\"cantidad\": number, \"consulta\": string, \"mecanico\": string, \"alternativas\": string[]}.",
+            "Si los productos están agrupados bajo un nombre de mecánico o área (ej. 'PARA TALLER:', 'LEANDRO ROJAS:'), coloca ese nombre en 'mecanico'; de lo contrario usa cadena vacía \"\".",
             "REGLA CLAVE: Si el cliente pide un producto genérico sin especificar tipo o marca (ej. 'llave de impacto', 'mochila', 'esmeril', 'linterna'), NO inventes 'neumática', 'inalámbrica', medidas ni marcas en 'consulta'; déjala genérica para que el buscador muestre todas las variantes disponibles.",
             "Traduce jerga de taller a términos de catálogo (ej. 'pistola inalámbrica' -> 'llave impacto inalambrica', 'linterna de cabeza' -> 'linterna frontal').",
             "En 'alternativas' sugiere hasta 2 términos equivalentes o categorías cercanas si el producto podría no existir literal (ej. para 'mochila' -> ['bolso porta herramientas', 'maleta herramientas']; para 'llave de impacto' -> ['pistola impacto']). Si es un código o producto exacto, usa [].",
