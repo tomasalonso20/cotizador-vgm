@@ -3332,9 +3332,22 @@ function limpiezaGeneral() {
     document.getElementById("client-contact").value = "";
     document.getElementById("client-email").value = "";
     document.getElementById("client-dispatch").value = "";
+    document.getElementById("quote-notes").value = "";
+    document.getElementById("quote-validity-days").value = "10";
+    document.getElementById("quote-payment").value = "Stock, despacho y condiciones de pago sujetos a confirmación.";
+    document.getElementById("include-images").value = "yes";
+    document.getElementById("global-discount").value = "0";
+    document.getElementById("promo-mode").checked = false;
+    document.getElementById("split-mechanics").checked = true;
+    document.getElementById("show-costs").checked = false;
+    document.getElementById("global-margin").value = "30";
+    document.getElementById("margin-formula").value = "margen";
+    if (typeof sincronizarLimitesMargen === "function") sincronizarLimitesMargen();
     CARRITO = [];
     limpiarBusqueda();
+    if (typeof limpiarAutoTodo === "function") limpiarAutoTodo(true);
     renderCarrito();
+    guardarEstadoLocal();
     showToast("Limpieza general completada");
   };
 
