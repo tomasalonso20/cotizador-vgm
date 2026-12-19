@@ -2356,21 +2356,32 @@
           </div>
 
           <div class="input-group span-2">
-            <label for="quote-payment">Condición de Pago</label>
-            <input
-              type="text"
-              id="quote-payment"
-              list="payment-options"
-              value="Stock, despacho y condiciones de pago sujetos a confirmación."
-            />
-            <datalist id="payment-options">
-              <option value="Stock, despacho y condiciones de pago sujetos a confirmación.">
-              <option value="Orden de compra a 30 días.">
-              <option value="Orden de compra a 60 días.">
-              <option value="Contado / Transferencia previa al despacho.">
-              <option value="50% anticipo, 50% contra entrega.">
-            </datalist>
-          </div>
+  <label for="quote-payment">Condición de Pago (editable)</label>
+  <div class="auto-field-row center">
+    <input
+      type="text"
+      id="quote-payment"
+      list="payment-options"
+      value="Contado / Transferencia previa al despacho."
+      placeholder="Escribe o elige condición de pago..."
+      style="flex:1;"
+    />
+    <button
+      type="button"
+      class="btn-icon-clear"
+      onclick="const el=document.getElementById('quote-payment'); el.value=''; el.focus(); guardarEstadoLocal();"
+      title="Limpiar para ver todas las opciones o escribir una nueva"
+      aria-label="Limpiar condición de pago"
+    >×</button>
+  </div>
+  <datalist id="payment-options">
+    <option value="Contado / Transferencia previa al despacho.">
+    <option value="Stock, despacho y condiciones de pago sujetos a confirmación.">
+    <option value="50% anticipo, 50% contra entrega.">
+    <option value="Orden de compra a 30 días.">
+    <option value="Orden de compra a 60 días.">
+  </datalist>
+</div>
 
           <div class="input-group">
             <label for="include-images">Incluir fotos en PDF y Excel</label>
