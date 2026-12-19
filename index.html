@@ -1912,6 +1912,144 @@
       gap: 6px;
     }
 
+    /* === AJUSTES DE LAYOUT MODAL COTIZADOR IA === */
+    #modal-auto .modal-header {
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+
+    .auto-modal-title {
+      margin-right: auto;
+    }
+
+    #auto-key-ready-row.key-ready-bar {
+      padding: 4px 8px 4px 10px;
+      margin: 0;
+      font-size: 0.74rem;
+      font-weight: 600;
+      gap: 8px;
+      border-radius: 999px;
+      flex-wrap: nowrap;
+    }
+
+    #auto-key-ready-row .key-ready-actions {
+      gap: 4px;
+    }
+
+    #auto-key-ready-row .key-ready-actions .btn {
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      min-height: auto;
+      border-radius: 999px;
+    }
+
+    #auto-key-input-row {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px;
+      align-items: center;
+    }
+
+    #auto-key-input-row input {
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+
+    #auto-text {
+      min-height: 195px;
+      resize: vertical;
+    }
+
+    .auto-modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px 32px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .auto-footer-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .auto-footer-left-btns {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .auto-status-small {
+      font-size: 0.74rem;
+      color: #6b7280;
+      line-height: 1.3;
+      padding-left: 2px;
+    }
+
+    .auto-footer-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    @media (max-width: 768px) {
+      #modal-auto .modal-header .auto-modal-title {
+        flex: 1 1 calc(100% - 48px);
+        order: 1;
+      }
+
+      #modal-auto .modal-header > button {
+        order: 2;
+      }
+
+      #auto-key-ready-row.key-ready-bar {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        border-radius: 8px;
+      }
+
+      #auto-text {
+        min-height: 140px;
+      }
+
+      .auto-modal-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .auto-footer-left-btns .btn {
+        flex: 1 1 auto;
+        min-height: 40px;
+      }
+
+      .auto-footer-right {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        margin-left: 0;
+        padding-top: 10px;
+        border-top: 1px dashed var(--border);
+      }
+
+      .auto-footer-right .btn {
+        width: 100%;
+        min-height: 42px;
+      }
+    }
+
     .shot-dropzone {
       border: 2px dashed #93c5fd;
       background: #eff6ff;
@@ -2523,22 +2661,22 @@
   <div id="modal-auto" class="modal-backdrop">
     <div class="modal modal-lg">
       <div class="modal-header">
-        <strong>🤖 Cotizador IA (Texto, Imagen, Excel, PDF, DOCX)</strong>
+        <strong class="auto-modal-title">🤖 Cotizador IA (Texto, Imagen, Excel, PDF, DOCX)</strong>
+        <div id="auto-key-ready-row" class="key-ready-bar" style="display:none;" title="API Key lista en este navegador (Gemini 3.5 Flash-Lite)">
+          <span>✅ Gemini 3.5 Flash-Lite</span>
+          <div class="key-ready-actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editarGeminiKey('auto')">Cambiar</button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" onclick="eliminarGeminiKey()">Quitar</button>
+          </div>
+        </div>
         <button type="button" class="btn btn-danger-ghost btn-sm" onclick="cerrarModal('modal-auto')">✕</button>
       </div>
 
       <div id="auto-key-input-row" class="modal-key-row">
-        <input type="password" id="auto-gemini-key" placeholder="API Key de Gemini (opcional para texto/archivos, requerida para imágenes) — solo en tu navegador" style="font-size: 0.82rem;" />
+        <input type="password" id="auto-gemini-key" placeholder="API Key de Gemini (opcional para texto/archivos, requerida para imágenes) — solo en tu navegador" />
         <div style="display:flex; gap:6px;">
           <button type="button" class="btn btn-outline btn-sm" onclick="guardarGeminiKey('auto')">💾 Guardar Key</button>
           <button type="button" id="auto-key-cancel-btn" class="btn btn-outline btn-sm" style="display:none;" onclick="syncGeminiKeyBars()">Cancelar</button>
-        </div>
-      </div>
-      <div id="auto-key-ready-row" class="key-ready-bar" style="display:none;">
-        <span>✅ API Key lista en este navegador (Gemini 3.5 Flash-Lite)</span>
-        <div class="key-ready-actions">
-          <button type="button" class="btn btn-outline btn-sm" onclick="editarGeminiKey('auto')">Cambiar</button>
-          <button type="button" class="btn btn-danger-ghost btn-sm" onclick="eliminarGeminiKey()">Quitar</button>
         </div>
       </div>
 
@@ -2547,7 +2685,7 @@
           <label for="auto-text">Pega el correo, WhatsApp o lista (detecta secciones por mecánico si terminan en ":")</label>
         </div>
         <div class="auto-field-row">
-          <textarea id="auto-text" rows="5" placeholder="Ej:&#10;LEANDRO ROJAS:&#10;1 Alicate cortante&#10;1 Chicharra 1/4&#10;&#10;JAIRO LARA:&#10;2 caimán&#10;6 saca filtros" oninput="actualizarIndicadoresAuto()"></textarea>
+          <textarea id="auto-text" rows="9" placeholder="Ej:&#10;LEANDRO ROJAS:&#10;1 Alicate cortante&#10;1 Chicharra 1/4&#10;&#10;JAIRO LARA:&#10;2 caimán&#10;6 saca filtros" oninput="actualizarIndicadoresAuto()"></textarea>
           <button type="button" class="btn-icon-clear" onclick="limpiarAutoCampo('texto')" title="Limpiar texto" aria-label="Limpiar texto">×</button>
         </div>
       </div>
@@ -2582,28 +2720,22 @@
 
       <div id="auto-attachments-summary" class="auto-attachments-summary"></div>
 
-      <div class="auto-actions-bar">
-        <button type="button" id="btn-auto-analizar" class="btn btn-primary" onclick="analizarSolicitudAuto()">🔍 Analizar y Buscar en Catálogo</button>
-        <button type="button" class="btn btn-outline" onclick="limpiarAutoTodo()">🧹 Limpiar todo</button>
-        <span id="auto-status" style="font-size: 0.84rem; color: #4b5563;"></span>
-      </div>
-
-      <div class="auto-options-toggle-row">
-        <label for="auto-multi-sugerir">
-          <input type="checkbox" id="auto-multi-sugerir" checked onchange="guardarPrefMultiAuto(this.checked)" />
-          Sugerir 2 opciones automáticamente si el pedido es genérico o sin match exacto
-        </label>
-        
-      </div>
-
       <div id="auto-results"></div>
 
-      <div class="modal-footer">
-        <button type="button" class="btn btn-outline" onclick="cerrarModal('modal-auto')">Cancelar</button>
-        <button type="button" id="btn-auto-agregar" class="btn btn-success" onclick="agregarSeleccionadosAuto()">✅ Agregar Seleccionados a la Cotización</button>
+      <div class="auto-modal-footer">
+        <div class="auto-footer-left">
+          <div class="auto-footer-left-btns">
+            <button type="button" id="btn-auto-analizar" class="btn btn-primary" onclick="analizarSolicitudAuto()">🔍 Analizar y Buscar en Catálogo</button>
+            <button type="button" class="btn btn-outline" onclick="limpiarAutoTodo()">🧹 Limpiar todo</button>
+          </div>
+          <span id="auto-status" class="auto-status-small"></span>
+        </div>
+
+        <div class="auto-footer-right">
+          <button type="button" class="btn btn-outline" onclick="cerrarModal('modal-auto')">Cancelar</button>
+          <button type="button" id="btn-auto-agregar" class="btn btn-success" onclick="agregarSeleccionadosAuto()">✅ Agregar Seleccionados a la Cotización</button>
+        </div>
       </div>
-    </div>
-  </div>
 
   <!-- MODAL: PANTALLAZO PROVEEDOR (MÚLTIPLES CAPTURAS + RECORTE IA + MARGEN MASIVO) -->
   <div id="modal-pantallazo" class="modal-backdrop">
@@ -5292,8 +5424,6 @@ function limpiezaGeneral() {
       try {
         syncGeminiKeyBars();
         const saved = (localStorage.getItem(VGM_GEMINI_KEY_LS) || "").trim();
-        const chkMulti = document.getElementById("auto-multi-sugerir");
-        if (chkMulti) chkMulti.checked = leerPrefMultiAuto();
         actualizarContadorBotonAuto();
         document.getElementById("auto-status").textContent = saved
           ? "API Key lista en este navegador."
@@ -5975,42 +6105,55 @@ function limpiezaGeneral() {
       }
     }
 
-    function elegirPreseleccionAuto(busq, multiSugerir) {
+    function elegirPreseleccionAuto(busq, consulta = "") {
       const ops = busq.opciones || [];
       if (!ops.length) return [];
-      if (!multiSugerir || busq.esMatchCodigoUnico) return [ops[0].codigo];
+      if (busq.esMatchCodigoUnico) return [ops[0].codigo];
 
-      // Si es ambiguo (ej. "llave de impacto" con inalámbrica + neumática, o "mochila" con pocas exactas + bolsos):
-      // - Si hay 2+ exactas de la misma familia pedida (ej. 2 mochilas), priorizar esas 2 exactas.
-      // - Si hay variantes distintas exactas (ej. inalámbrica + neumática), elegir 1 de cada una (máx. 2).
+      const tokensCore = obtenerTokensCore(normAuto(consulta || ""));
+      const exactas = ops.filter(o => o.esExacto);
+      const esGenerico = busq.esAmbiguo || tokensCore.length <= 1;
+      const maxOps = esGenerico ? 5 : 2;
+
+      // Si es ambiguo (varias variantes/tipos) o muy genérico (1 palabra con varios exactos): sugerir hasta 5 opciones
       if (busq.esAmbiguo) {
-        const exactas = ops.filter(o => o.esExacto);
         const tiposExactas = new Set(exactas.map(o => o.tipoVar).filter(Boolean));
         if (exactas.length >= 2 && tiposExactas.size <= 1) {
-          return exactas.slice(0, 2).map(o => o.codigo);
+          return exactas.slice(0, maxOps).map(o => o.codigo);
         }
         const picked = [];
         const tiposUsados = new Set();
-        for (const o of ops) {
+        const fuente = exactas.length ? exactas : ops;
+        for (const o of fuente) {
           const k = o.tipoVar || "";
           if (k && !tiposUsados.has(k)) {
             picked.push(o.codigo);
             tiposUsados.add(k);
           }
-          if (picked.length >= 2) break;
+          if (picked.length >= maxOps) break;
         }
-        if (picked.length < 2 && ops.length >= 2) {
+        if (picked.length < maxOps) {
+          for (const o of fuente) {
+            if (!picked.includes(o.codigo)) picked.push(o.codigo);
+            if (picked.length >= maxOps) break;
+          }
+        }
+        if (picked.length < maxOps && exactas.length && ops.length > exactas.length && !tiposExactas.size) {
           for (const o of ops) {
             if (!picked.includes(o.codigo)) picked.push(o.codigo);
-            if (picked.length >= 2) break;
+            if (picked.length >= maxOps) break;
           }
         }
         return picked.length ? picked : [ops[0].codigo];
       }
 
-      // Si NO hubo coincidencia exacta (ej. marca o producto ausente en la lista): pre-seleccionar las 2 mejores alternativas
+      if (esGenerico && exactas.length >= 2) {
+        return exactas.slice(0, maxOps).map(o => o.codigo);
+      }
+
+      // Si NO hubo coincidencia exacta: pre-seleccionar 2 alternativas (o hasta 5 si es genérico)
       if (!busq.tieneExacto && ops.length >= 2) {
-        return [ops[0].codigo, ops[1].codigo];
+        return ops.slice(0, maxOps).map(o => o.codigo);
       }
 
       return [ops[0].codigo];
@@ -6032,10 +6175,7 @@ function limpiezaGeneral() {
         const fileEl = document.getElementById("auto-file").files[0];
         const imgEl = document.getElementById("auto-img").files[0];
         let texto = document.getElementById("auto-text").value || "";
-        const multiSugerir = document.getElementById("auto-multi-sugerir")
-          ? document.getElementById("auto-multi-sugerir").checked
-          : leerPrefMultiAuto();
-
+        
         if (!texto.trim() && !fileEl && !imgEl) {
           status.textContent = "Pega un texto o carga un archivo/imagen antes de analizar.";
           return;
@@ -6065,8 +6205,8 @@ function limpiezaGeneral() {
 
         AUTO_CANDIDATOS = items.map((it, idx) => {
           const busq = buscarOpcionesEnCatalogo(it.consulta, 20, it.alternativas || []);
-          const seleccionados = elegirPreseleccionAuto(busq, multiSugerir);
-          const abrirPorDefecto = busq.opciones.length > 1 && (busq.esAmbiguo || !busq.tieneExacto);
+          const seleccionados = elegirPreseleccionAuto(busq, it.consulta);
+          const abrirPorDefecto = busq.opciones.length > 1 && (busq.esAmbiguo || !busq.tieneExacto || seleccionados.length > 1);
           return {
             id: idx,
             incluir: seleccionados.length > 0,
