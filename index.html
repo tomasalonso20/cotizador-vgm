@@ -1870,6 +1870,378 @@
         grid-template-columns: minmax(0, 1fr);
       }
     }
+
+    /* === BOTÓN PANTALLAZO, KEY LISTA Y MODAL PANTALLAZO PROVEEDOR === */
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+    }
+    .btn-blue:hover:not(:disabled) {
+      background: #1d4ed8;
+    }
+
+    .modal-xl {
+      max-width: 1120px;
+      width: 97%;
+    }
+
+    #modal-pantallazo { z-index: 520; }
+    #modal-crop-editor { z-index: 560; }
+    #modal-img { z-index: 600; }
+    #modal-dialog { z-index: 650; }
+
+    .key-ready-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      border-radius: 8px;
+      color: #065f46;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .key-ready-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .shot-dropzone {
+      border: 2px dashed #93c5fd;
+      background: #eff6ff;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      margin-bottom: 12px;
+    }
+    .shot-dropzone:hover,
+    .shot-dropzone:focus-visible,
+    .shot-dropzone.dragover {
+      border-color: var(--blue);
+      background: #dbeafe;
+      outline: none;
+    }
+    .shot-dropzone-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+    .shot-dropzone-sub {
+      font-size: 0.78rem;
+      color: #3b82f6;
+      margin-top: 3px;
+    }
+
+    .shot-sources-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .shot-source-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      max-width: 280px;
+      font-size: 0.76rem;
+    }
+    .shot-source-chip img {
+      width: 44px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 5px;
+      border: 1px solid #e5e7eb;
+      cursor: zoom-in;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .shot-source-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .shot-source-name {
+      font-weight: 700;
+      color: #1f2937;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .shot-source-state {
+      color: #4b5563;
+      font-size: 0.71rem;
+    }
+    .shot-source-state.ok { color: #059669; font-weight: 700; }
+    .shot-source-state.err { color: #dc2626; font-weight: 700; }
+
+    .shot-config-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .shot-bulk-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 12px;
+      margin: 10px 0 12px 0;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+    }
+    .shot-bulk-bar.show {
+      display: flex;
+    }
+    .shot-bulk-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .shot-bulk-controls input[type="number"] {
+      width: 78px;
+    }
+    .shot-bulk-controls select {
+      width: auto;
+      min-width: 150px;
+      font-size: 0.8rem;
+    }
+    .shot-bulk-summary {
+      font-size: 0.79rem;
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    .shot-cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 52vh;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .shot-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .shot-card.excluded {
+      opacity: 0.58;
+      background: #f9fafb;
+    }
+
+    .shot-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 7px 12px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.78rem;
+    }
+    .shot-card-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .shot-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .shot-badge.ia { background: #dcfce7; color: #166534; }
+    .shot-badge.manual { background: #dbeafe; color: #1e40af; }
+    .shot-badge.iva { background: #fef3c7; color: #92400e; }
+
+    .shot-card-body {
+      display: grid;
+      grid-template-columns: 158px minmax(0, 1fr);
+      gap: 12px;
+      padding: 12px;
+    }
+
+    .shot-img-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .shot-img-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: zoom-in;
+      font-size: 0.76rem;
+      color: #9ca3af;
+    }
+    .shot-img-box.no-img {
+      cursor: default;
+    }
+    .shot-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .shot-img-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .shot-img-actions .btn {
+      padding: 5px 8px;
+      font-size: 0.74rem;
+      width: 100%;
+    }
+
+    .shot-fields-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .shot-row-3 {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.2fr);
+      gap: 8px;
+    }
+    .shot-row-4 {
+      display: grid;
+      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, 1fr);
+      gap: 8px;
+    }
+    .shot-metrics-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+    }
+
+    /* === EDITOR MANUAL DE RECORTE === */
+    .crop-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(250px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    .crop-canvas-wrap {
+      background: #111827;
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+      overflow: hidden;
+    }
+    #crop-canvas {
+      display: block;
+      max-width: 100%;
+      touch-action: none;
+      cursor: crosshair;
+      border-radius: 4px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .crop-side {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .crop-preview-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 8px;
+      text-align: center;
+    }
+    #crop-preview-canvas {
+      max-width: 100%;
+      max-height: 170px;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 5px;
+      display: block;
+      margin: 6px auto 4px auto;
+    }
+    .crop-slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.78rem;
+    }
+    .crop-slider-row label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      color: #374151;
+    }
+    .crop-slider-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-dark);
+    }
+
+    @media (max-width: 768px) {
+      .shot-config-grid,
+      .shot-card-body,
+      .shot-row-3,
+      .shot-row-4,
+      .crop-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .shot-img-box {
+        max-width: 220px;
+        margin: 0 auto;
+      }
+      .shot-img-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .shot-img-actions .btn {
+        flex: 1 1 30%;
+      }
+      .shot-cards-grid {
+        max-height: 46dvh;
+      }
+      .modal-xl {
+        width: 98%;
+        padding: 14px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1887,7 +2259,7 @@
       <span id="db-status" class="badge-status">Cargando catálogo...</span>
       <button type="button" class="btn btn-primary btn-sm" onclick="abrirModalAuto()">🤖 Cotizador IA</button>
       <button type="button" class="btn btn-outline btn-sm" onclick="abrirModalManual()">➕ Ítem Fuera Catálogo</button>
-      <button type="button" class="btn btn-outline btn-sm" onclick="copiarParaPortal()">📑 Copiar p/ Portal</button>
+      <button type="button" class="btn btn-blue btn-sm" onclick="abrirModalPantallazo()">📸 Pantallazo Proveedor</button>
       <button type="button" id="btn-excel" class="btn btn-success btn-sm" onclick="exportarExcel()">📊 Descargar Excel</button>
       <button type="button" id="btn-pdf" class="btn btn-primary btn-sm" onclick="generarPDF()">📄 Descargar PDF</button>
       <a id="btn-standalone" class="btn btn-ghost-light btn-sm btn-standalone-mob" href="#" target="_blank" rel="noopener" title="Abrir en pestaña nueva">↗ Pantalla completa</a>
@@ -2044,7 +2416,7 @@
               <span>Separar hojas por Mecánico (Excel)</span>
             </label>
 
-            <label class="toggle-promo" title="Solo visible en pantalla. Nunca aparece en PDF, Excel ni Copiar p/ Portal.">
+            <label class="toggle-promo" title="Solo visible en pantalla. Nunca aparece en PDF ni Excel.">
               <input type="checkbox" id="show-costs" onchange="renderCarrito()" />
               <span>Ver costos y % de margen</span>
             </label>
@@ -2177,9 +2549,19 @@
         <button type="button" class="btn btn-danger-ghost btn-sm" onclick="cerrarModal('modal-auto')">✕</button>
       </div>
 
-      <div class="modal-key-row">
+      <div id="auto-key-input-row" class="modal-key-row">
         <input type="password" id="auto-gemini-key" placeholder="API Key de Gemini (opcional para texto/archivos, requerida para imágenes) — solo en tu navegador" style="font-size: 0.82rem;" />
-        <button type="button" class="btn btn-outline btn-sm" onclick="guardarGeminiKey()">💾 Guardar Key</button>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="guardarGeminiKey('auto')">💾 Guardar Key</button>
+          <button type="button" id="auto-key-cancel-btn" class="btn btn-outline btn-sm" style="display:none;" onclick="syncGeminiKeyBars()">Cancelar</button>
+        </div>
+      </div>
+      <div id="auto-key-ready-row" class="key-ready-bar" style="display:none;">
+        <span>✅ API Key lista en este navegador (Gemini 3.5 Flash-Lite)</span>
+        <div class="key-ready-actions">
+          <button type="button" class="btn btn-outline btn-sm" onclick="editarGeminiKey('auto')">Cambiar</button>
+          <button type="button" class="btn btn-danger-ghost btn-sm" onclick="eliminarGeminiKey()">Quitar</button>
+        </div>
       </div>
 
       <div class="input-group" style="margin-bottom: 10px;">
@@ -2241,6 +2623,166 @@
       <div class="modal-footer">
         <button type="button" class="btn btn-outline" onclick="cerrarModal('modal-auto')">Cancelar</button>
         <button type="button" id="btn-auto-agregar" class="btn btn-success" onclick="agregarSeleccionadosAuto()">✅ Agregar Seleccionados a la Cotización</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PANTALLAZO PROVEEDOR (MÚLTIPLES CAPTURAS + RECORTE IA + MARGEN MASIVO) -->
+  <div id="modal-pantallazo" class="modal-backdrop">
+    <div class="modal modal-xl">
+      <div class="modal-header">
+        <strong>📸 Pantallazo Proveedor — Extraer Productos y Fotos con IA</strong>
+        <button type="button" class="btn btn-danger-ghost btn-sm" onclick="cerrarModal('modal-pantallazo')">✕</button>
+      </div>
+
+      <div id="shot-key-input-row" class="modal-key-row">
+        <input type="password" id="shot-gemini-key" placeholder="API Key de Gemini (requerida para analizar pantallazos) — se guarda solo en tu navegador" style="font-size: 0.82rem;" />
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="guardarGeminiKey('shot')">💾 Guardar Key</button>
+          <button type="button" id="shot-key-cancel-btn" class="btn btn-outline btn-sm" style="display:none;" onclick="syncGeminiKeyBars()">Cancelar</button>
+        </div>
+      </div>
+      <div id="shot-key-ready-row" class="key-ready-bar" style="display:none;">
+        <span>✅ API Key lista en este navegador (Gemini 3.5 Flash-Lite)</span>
+        <div class="key-ready-actions">
+          <button type="button" class="btn btn-outline btn-sm" onclick="editarGeminiKey('shot')">Cambiar</button>
+          <button type="button" class="btn btn-danger-ghost btn-sm" onclick="eliminarGeminiKey()">Quitar</button>
+        </div>
+      </div>
+
+      <div id="shot-dropzone" class="shot-dropzone" role="button" tabindex="0" onclick="document.getElementById('shot-files').click()">
+        <input type="file" id="shot-files" accept="image/*" multiple hidden onchange="onShotFilesSelected(event)" />
+        <div class="shot-dropzone-title">📎 Haz clic para subir uno o varios pantallazos, arrástralos aquí o pega con Ctrl+V</div>
+        <div class="shot-dropzone-sub">Soporta múltiples capturas simultáneas (PNG, JPG, WebP). La IA extrae código, marca, descripción, costo y foto.</div>
+      </div>
+
+      <div id="shot-sources-strip" class="shot-sources-strip"></div>
+
+      <div class="shot-config-grid">
+        <div class="input-group">
+          <label for="shot-provider">Proveedor / Marca por defecto (opcional)</label>
+          <input type="text" id="shot-provider" list="shot-providers-list" placeholder="Automático (detectar por IA)" autocomplete="off" />
+          <datalist id="shot-providers-list">
+            <option value="YATO">
+            <option value="INGCO">
+            <option value="BOSCH">
+            <option value="FORCE">
+            <option value="KING TONY">
+            <option value="BAHCO">
+            <option value="STANLEY">
+            <option value="DEWALT">
+            <option value="MAKITA">
+            <option value="MILWAUKEE">
+            <option value="IRIMO">
+            <option value="TORIN">
+            <option value="FERTON">
+            <option value="SAMOA">
+            <option value="THORTOOLS">
+            <option value="TACTIX">
+            <option value="TOTAL">
+            <option value="TRAMONTINA">
+            <option value="WÜRTH">
+            <option value="IMP">
+          </datalist>
+        </div>
+        <div class="input-group">
+          <label for="shot-mecanico">Mecánico / Área (opcional para tarjetas nuevas)</label>
+          <input type="text" id="shot-mecanico" list="mecanicos-list" placeholder="Ej: TALLER / LEANDRO ROJAS" />
+        </div>
+        <div class="input-group">
+          <label for="shot-iva-mode">Precios en los pantallazos</label>
+          <select id="shot-iva-mode">
+            <option value="auto">Detectar automáticamente (recomendado)</option>
+            <option value="neto">Son precios NETOS (no dividir)</option>
+            <option value="iva">Traen IVA incluido (÷ 1,19 automático)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="auto-actions-bar">
+        <button type="button" id="btn-shot-analizar" class="btn btn-primary" onclick="analizarPantallazosIA()">🤖 Analizar Pantallazos con IA</button>
+        <button type="button" class="btn btn-outline" onclick="agregarTarjetaPantallazoVacia()">➕ Tarjeta manual</button>
+        <button type="button" class="btn btn-outline" onclick="limpiarPantallazosTodo()">🧹 Limpiar todo</button>
+        <span id="shot-status" style="font-size: 0.83rem; color: #4b5563;"></span>
+      </div>
+
+      <div id="shot-bulk-bar" class="shot-bulk-bar">
+        <div class="shot-bulk-controls">
+          <label for="shot-bulk-margin" style="font-size: 0.8rem; font-weight: 700; color: #065f46;">Margen masivo (%):</label>
+          <input type="number" id="shot-bulk-margin" value="30" min="0" max="99.9" step="0.5" />
+          <select id="shot-margin-formula" onchange="cambiarFormulaMargenPantallazo()">
+            <option value="margen">Margen s/ venta</option>
+            <option value="recargo">Recargo s/ costo</option>
+          </select>
+          <button type="button" class="btn btn-success btn-sm" onclick="aplicarMargenMasivoPantallazo()">Aplicar a todas</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="dividirIvaMasivoPantallazo()" title="Divide por 1,19 los costos que aún no hayan sido convertidos">÷ 1,19 a todas</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="marcarTodasPantallazo(true)">Marcar todas</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="marcarTodasPantallazo(false)">Desmarcar</button>
+        </div>
+        <div id="shot-bulk-summary" class="shot-bulk-summary"></div>
+      </div>
+
+      <div id="shot-cards-grid" class="shot-cards-grid"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="cerrarModal('modal-pantallazo')">Cancelar</button>
+        <button type="button" id="btn-shot-agregar" class="btn btn-success" onclick="agregarPantallazosACotizacion()">✅ Agregar Seleccionados a la Cotización (0)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDITOR MANUAL DE RECORTE (MOUSE/TOUCH + 4 SLIDERS) -->
+  <div id="modal-crop-editor" class="modal-backdrop">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <strong id="crop-editor-title">✂️ Ajustar recorte manual</strong>
+        <button type="button" class="btn btn-danger-ghost btn-sm" onclick="cerrarModal('modal-crop-editor')">✕</button>
+      </div>
+
+      <div class="crop-layout">
+        <div>
+          <div class="crop-canvas-wrap" id="crop-canvas-wrap">
+            <canvas id="crop-canvas"></canvas>
+          </div>
+          <div style="font-size: 0.74rem; color: #6b7280; margin-top: 6px;">
+            Arrastra fuera del recuadro para dibujar uno nuevo, dentro para moverlo, o desde una esquina para redimensionar (mouse o touch).
+          </div>
+        </div>
+
+        <div class="crop-side">
+          <div class="crop-preview-box">
+            <strong style="font-size: 0.78rem; color: #374151;">Vista previa del recorte</strong>
+            <canvas id="crop-preview-canvas" width="220" height="170"></canvas>
+            <div id="crop-dims-label" style="font-size: 0.72rem; color: #6b7280;">0 × 0 px</div>
+          </div>
+
+          <div class="crop-slider-row">
+            <label for="crop-sl-x1"><span>Izquierda (X1)</span><span id="crop-val-x1">0%</span></label>
+            <input type="range" id="crop-sl-x1" min="0" max="980" value="100" oninput="onCropSliderInput('x1', this.value)" />
+          </div>
+          <div class="crop-slider-row">
+            <label for="crop-sl-y1"><span>Arriba (Y1)</span><span id="crop-val-y1">0%</span></label>
+            <input type="range" id="crop-sl-y1" min="0" max="980" value="100" oninput="onCropSliderInput('y1', this.value)" />
+          </div>
+          <div class="crop-slider-row">
+            <label for="crop-sl-x2"><span>Derecha (X2)</span><span id="crop-val-x2">100%</span></label>
+            <input type="range" id="crop-sl-x2" min="20" max="1000" value="900" oninput="onCropSliderInput('x2', this.value)" />
+          </div>
+          <div class="crop-slider-row">
+            <label for="crop-sl-y2"><span>Abajo (Y2)</span><span id="crop-val-y2">100%</span></label>
+            <input type="range" id="crop-sl-y2" min="20" max="1000" value="900" oninput="onCropSliderInput('y2', this.value)" />
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:6px; margin-top:4px;">
+            <button type="button" id="btn-crop-reset-ia" class="btn btn-outline btn-sm" onclick="restaurarRecorteIA()">↺ Volver a recorte IA</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="usarImagenCompletaRecorte()">⤢ Imagen completa</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="cerrarModal('modal-crop-editor')">Cancelar</button>
+        <button type="button" class="btn btn-primary" onclick="aplicarRecorteManual()">✅ Aplicar recorte</button>
       </div>
     </div>
   </div>
@@ -2905,7 +3447,8 @@
     }
 
     function verImagen(src, titulo) {
-      document.getElementById("zoom-title").textContent = titulo;
+      if (!src) return;
+      document.getElementById("zoom-title").textContent = titulo || "Vista previa";
       document.getElementById("zoom-img").src = src;
       document.getElementById("modal-img").classList.add("open");
     }
@@ -4503,10 +5046,48 @@
     let AUTO_CANDIDATOS = [];
     let AUTO_IMG_PREVIEW_URL = null;
 
+    function syncGeminiKeyBars(editingModal = null) {
+      const saved = (localStorage.getItem(VGM_GEMINI_KEY_LS) || "").trim();
+      [
+        { key: "auto", inputId: "auto-gemini-key", inputRow: "auto-key-input-row", readyRow: "auto-key-ready-row", cancelBtn: "auto-key-cancel-btn" },
+        { key: "shot", inputId: "shot-gemini-key", inputRow: "shot-key-input-row", readyRow: "shot-key-ready-row", cancelBtn: "shot-key-cancel-btn" }
+      ].forEach(cfg => {
+        const inp = document.getElementById(cfg.inputId);
+        const iRow = document.getElementById(cfg.inputRow);
+        const rRow = document.getElementById(cfg.readyRow);
+        const cBtn = document.getElementById(cfg.cancelBtn);
+        if (inp) inp.value = saved;
+        const showReady = Boolean(saved) && editingModal !== cfg.key;
+        if (iRow) iRow.style.display = showReady ? "none" : "grid";
+        if (rRow) rRow.style.display = showReady ? "flex" : "none";
+        if (cBtn) cBtn.style.display = (Boolean(saved) && editingModal === cfg.key) ? "inline-flex" : "none";
+      });
+    }
+
+    function editarGeminiKey(modalKey) {
+      syncGeminiKeyBars(modalKey);
+      const inp = document.getElementById(modalKey === "shot" ? "shot-gemini-key" : "auto-gemini-key");
+      if (inp) { inp.focus(); inp.select(); }
+    }
+
+    function eliminarGeminiKey() {
+      try {
+        localStorage.removeItem(VGM_GEMINI_KEY_LS);
+        syncGeminiKeyBars();
+        const aSt = document.getElementById("auto-status");
+        const sSt = document.getElementById("shot-status");
+        if (aSt) aSt.textContent = "API Key eliminada.";
+        if (sSt) sSt.textContent = "API Key eliminada.";
+        showToast("API Key eliminada");
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
     function abrirModalAuto() {
       try {
-        const saved = localStorage.getItem(VGM_GEMINI_KEY_LS) || "";
-        document.getElementById("auto-gemini-key").value = saved;
+        syncGeminiKeyBars();
+        const saved = (localStorage.getItem(VGM_GEMINI_KEY_LS) || "").trim();
         const chkMulti = document.getElementById("auto-multi-sugerir");
         if (chkMulti) chkMulti.checked = leerPrefMultiAuto();
         actualizarContadorBotonAuto();
@@ -4521,20 +5102,25 @@
       }
     }
 
-    function guardarGeminiKey() {
+    function guardarGeminiKey(origen = "auto") {
       try {
-        const k = document.getElementById("auto-gemini-key").value.trim();
+        const inp = document.getElementById(origen === "shot" ? "shot-gemini-key" : "auto-gemini-key");
+        const k = inp ? inp.value.trim() : "";
         if (k) {
           localStorage.setItem(VGM_GEMINI_KEY_LS, k);
-          document.getElementById("auto-status").textContent = "API Key guardada en este navegador.";
+          syncGeminiKeyBars();
+          const aSt = document.getElementById("auto-status");
+          const sSt = document.getElementById("shot-status");
+          if (aSt) aSt.textContent = "API Key guardada en este navegador.";
+          if (sSt) sSt.textContent = "API Key guardada y lista para analizar pantallazos.";
           showToast("Gemini API Key guardada");
         } else {
-          localStorage.removeItem(VGM_GEMINI_KEY_LS);
-          document.getElementById("auto-status").textContent = "API Key eliminada.";
+          eliminarGeminiKey();
         }
       } catch (err) {
         console.error(err);
-        document.getElementById("auto-status").textContent = `Error guardando key: ${err.message || err}`;
+        const target = document.getElementById(origen === "shot" ? "shot-status" : "auto-status");
+        if (target) target.textContent = `Error guardando key: ${err.message || err}`;
       }
     }
 
@@ -4910,13 +5496,13 @@
           const b64 = await fileToBase64(imgFile);
           parts.push({ inline_data: { mime_type: imgFile.type || "image/png", data: b64 } });
         }
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
         const resp = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             contents: [{ parts }],
-            generationConfig: { responseMimeType: "application/json", temperature: 0.1 }
+            generationConfig: { responseMimeType: "application/json" }
           })
         });
         if (!resp.ok) {
@@ -4924,7 +5510,8 @@
           throw new Error(`Error Gemini HTTP ${resp.status}${errText ? ": " + errText.slice(0, 140) : ""}`);
         }
         const data = await resp.json();
-        let raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "[]";
+        const respParts = data?.candidates?.[0]?.content?.parts || [];
+        let raw = respParts.filter(p => !p.thought && typeof p.text === "string").map(p => p.text).join("") || respParts[0]?.text || "[]";
         raw = String(raw).trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed)) return [];
@@ -5767,6 +6354,993 @@
         mostrarAviso("Error al agregar ítems", `Ocurrió un problema: ${err.message || err}`);
       }
     }
+
+    // =========================================================================
+    // PANTALLAZO PROVEEDOR: MÚLTIPLES IMÁGENES, RECORTE IA, EDITOR MANUAL Y MARGEN MASIVO
+    // =========================================================================
+    const SHOT_GEMINI_MODEL = "gemini-3.5-flash-lite";
+    const MODAL_STACK_ORDER = [
+      "modal-dialog",
+      "modal-img",
+      "modal-crop-editor",
+      "modal-pantallazo",
+      "modal-auto",
+      "modal-manual"
+    ];
+
+    let SHOT_SEQ = 0;
+    let SHOT_SOURCES = [];
+    let SHOT_CARDS = [];
+    let SHOT_BUSY = false;
+
+    const CROP_STATE = {
+      cardId: null,
+      sourceId: null,
+      box: [100, 100, 900, 900],
+      dragMode: null,
+      startPt: { x: 0, y: 0 },
+      origBox: null
+    };
+
+    function abrirModalPantallazo() {
+      syncGeminiKeyBars();
+      const gm = document.getElementById("global-margin");
+      const bm = document.getElementById("shot-bulk-margin");
+      if (bm && gm) bm.value = gm.value || "30";
+      const mf = document.getElementById("margin-formula");
+      const smf = document.getElementById("shot-margin-formula");
+      if (smf && mf) {
+        smf.value = mf.value;
+        if (bm) bm.max = String(obtenerMaxMargen(smf.value));
+      }
+      renderShotSources();
+      renderShotCards();
+      document.getElementById("modal-pantallazo").classList.add("open");
+    }
+
+    function parsePrecioCLP(val) {
+      if (typeof val === "number" && Number.isFinite(val)) return Math.max(0, Math.round(val));
+      const s = String(val || "").replace(/[^\d.,-]/g, "").trim();
+      if (!s) return 0;
+      const decMatch = s.match(/^(.+)([.,])(\d{1,2})$/);
+      let intPart = s;
+      if (decMatch) {
+        const [, left, sep, right] = decMatch;
+        if (sep === "," || right.length === 2 || /[.,]/.test(left)) {
+          intPart = left;
+        }
+      }
+      const digits = intPart.replace(/[^\d]/g, "");
+      return digits ? Math.max(0, parseInt(digits, 10) || 0) : 0;
+    }
+
+    function normalizarBox2D(raw) {
+      if (!Array.isArray(raw) || raw.length !== 4) return null;
+      let nums = raw.map(v => Number(v));
+      if (nums.some(n => !Number.isFinite(n))) return null;
+      const maxVal = Math.max(...nums);
+      if (maxVal > 0 && maxVal <= 1.05) {
+        nums = nums.map(n => n * 1000);
+      }
+      const ymin = Math.max(0, Math.min(1000, Math.min(nums[0], nums[2])));
+      const ymax = Math.max(0, Math.min(1000, Math.max(nums[0], nums[2])));
+      const xmin = Math.max(0, Math.min(1000, Math.min(nums[1], nums[3])));
+      const xmax = Math.max(0, Math.min(1000, Math.max(nums[1], nums[3])));
+      if (ymax - ymin < 20 || xmax - xmin < 20) return null;
+      return [Math.round(ymin), Math.round(xmin), Math.round(ymax), Math.round(xmax)];
+    }
+
+    function loadFileAsScaledImage(file, maxPx = 1600, quality = 0.88) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("No se pudo leer la imagen."));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Formato de imagen inválido."));
+          img.onload = () => {
+            const natW = img.naturalWidth || 1;
+            const natH = img.naturalHeight || 1;
+            const scale = Math.min(1, maxPx / Math.max(natW, natH));
+            const w = Math.max(1, Math.round(natW * scale));
+            const h = Math.max(1, Math.round(natH * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#FFFFFF";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            const finalImg = new Image();
+            finalImg.onload = () => resolve({ dataUrl, width: w, height: h, imgEl: finalImg });
+            finalImg.onerror = () => reject(new Error("Error procesando imagen."));
+            finalImg.src = dataUrl;
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function cropFromSource(source, box, maxPx = 520, quality = 0.84) {
+      if (!source || !source.imgEl || !Array.isArray(box)) return null;
+      const [ymin, xmin, ymax, xmax] = box;
+      const sx = Math.max(0, Math.floor((xmin / 1000) * source.width));
+      const sy = Math.max(0, Math.floor((ymin / 1000) * source.height));
+      const sw = Math.max(1, Math.min(source.width - sx, Math.round(((xmax - xmin) / 1000) * source.width)));
+      const sh = Math.max(1, Math.min(source.height - sy, Math.round(((ymax - ymin) / 1000) * source.height)));
+      const scale = Math.min(1, maxPx / Math.max(sw, sh));
+      const dw = Math.max(1, Math.round(sw * scale));
+      const dh = Math.max(1, Math.round(sh * scale));
+      const canvas = document.createElement("canvas");
+      canvas.width = dw;
+      canvas.height = dh;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, dw, dh);
+      ctx.drawImage(source.imgEl, sx, sy, sw, sh, 0, 0, dw, dh);
+      return canvas.toDataURL("image/jpeg", quality);
+    }
+
+    function verImagenFuente(srcId) {
+      const idx = SHOT_SOURCES.findIndex(s => s.id === srcId);
+      if (idx < 0) return;
+      const s = SHOT_SOURCES[idx];
+      verImagen(s.dataUrl, `Captura #${idx + 1}: ${s.name}`);
+    }
+
+    function verImagenTarjeta(cardId) {
+      const c = findShotCard(cardId);
+      if (!c || !c.imagen) return;
+      verImagen(c.imagen, c.codigo || c.descripcion || "Vista previa");
+    }
+
+    async function agregarArchivosPantallazo(fileList) {
+      const imgs = Array.from(fileList || []).filter(f => f && f.type && f.type.startsWith("image/"));
+      if (!imgs.length) {
+        showToast("No se detectaron imágenes válidas", true);
+        return;
+      }
+      const statusEl = document.getElementById("shot-status");
+      statusEl.textContent = `Cargando ${imgs.length} imagen(es)...`;
+      let okCount = 0;
+      for (const file of imgs) {
+        try {
+          const scaled = await loadFileAsScaledImage(file, 1600, 0.88);
+          SHOT_SOURCES.push({
+            id: `src_${++SHOT_SEQ}`,
+            name: file.name || `Captura_${SHOT_SEQ}.jpg`,
+            dataUrl: scaled.dataUrl,
+            width: scaled.width,
+            height: scaled.height,
+            imgEl: scaled.imgEl,
+            status: "pending",
+            count: 0,
+            error: ""
+          });
+          okCount++;
+        } catch (err) {
+          console.error(err);
+          showToast(`No se pudo cargar ${file.name || "imagen"}`, true);
+        }
+      }
+      renderShotSources();
+      statusEl.textContent = `${okCount} captura(s) agregada(s). Presiona "Analizar Pantallazos con IA".`;
+    }
+
+    function onShotFilesSelected(ev) {
+      const files = ev.target && ev.target.files;
+      if (files && files.length) agregarArchivosPantallazo(files);
+      ev.target.value = "";
+    }
+
+    function quitarFuentePantallazo(srcId) {
+      SHOT_SOURCES = SHOT_SOURCES.filter(s => s.id !== srcId);
+      SHOT_CARDS.forEach(c => {
+        if (c.sourceId === srcId) {
+          c.sourceId = null;
+          c.box_ia = null;
+        }
+      });
+      renderShotSources();
+      renderShotCards();
+    }
+
+    function reanalizarFuentePantallazo(srcId) {
+      const src = findShotSource(srcId);
+      if (!src || SHOT_BUSY) return;
+      analizarPantallazosIA([src], true);
+    }
+
+    function renderShotSources() {
+      const strip = document.getElementById("shot-sources-strip");
+      if (!strip) return;
+      if (!SHOT_SOURCES.length) {
+        strip.innerHTML = "";
+        return;
+      }
+      strip.innerHTML = SHOT_SOURCES.map((s, idx) => {
+        let stateTxt = "Lista para analizar";
+        let stateCls = "";
+        if (s.status === "loading") stateTxt = "Analizando con IA...";
+        else if (s.status === "ok") { stateTxt = `✓ ${s.count} producto(s)`; stateCls = "ok"; }
+        else if (s.status === "error") { stateTxt = `Error: ${s.error || "falló"}`; stateCls = "err"; }
+        return `
+          <div class="shot-source-chip">
+            <img src="${s.dataUrl}" alt="" onclick="verImagenFuente('${s.id}')" />
+            <div class="shot-source-meta">
+              <div class="shot-source-name">#${idx + 1} · ${escapeHTML(s.name)}</div>
+              <div class="shot-source-state ${stateCls}">${escapeHTML(stateTxt)}</div>
+            </div>
+            <button type="button" class="btn-icon-clear" style="width:24px;height:24px;font-size:0.82rem;" title="Re-analizar captura" onclick="reanalizarFuentePantallazo('${s.id}')">↻</button>
+            <button type="button" class="btn-icon-clear" style="width:24px;height:24px;font-size:0.9rem;" title="Quitar captura" onclick="quitarFuentePantallazo('${s.id}')">×</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function llamarGeminiPantallazo(apiKey, source, proveedorDefault) {
+      const base64Data = source.dataUrl.split(",")[1];
+      const prompt = [
+        "Eres un extractor experto de productos de pantallazos de proveedores chilenos de herramientas, ferretería e insumos automotrices.",
+        "Identifica TODOS los productos visibles en la imagen (si es una página con varios productos en lista o grilla, extrae cada uno).",
+        "Responde ÚNICAMENTE con un JSON válido: un arreglo de objetos con esta estructura exacta:",
+        '[{"codigo": string, "marca": string, "descripcion": string, "costo": number, "precio_incluye_iva": boolean, "cantidad": number, "box_2d": [ymin, xmin, ymax, xmax]}]',
+        "Reglas estrictas:",
+        '- "codigo": SKU o código del proveedor si es visible; si no, "".',
+        `- "marca": marca del producto si es visible; si no, usa "${proveedorDefault || ""}".`,
+        '- "descripcion": nombre técnico conciso con medidas/características principales visibles.',
+        '- "costo": número entero CLP del precio unitario visible (sin puntos ni $).',
+        '- "precio_incluye_iva": true SOLO si el pantallazo dice "IVA incluido", "c/IVA", "bruto" o es precio retail final; si dice "neto" o "+ IVA", usa false.',
+        '- "cantidad": entero >= 1 (1 si no especifica).',
+        '- "box_2d": [ymin, xmin, ymax, xmax] normalizado de 0 a 1000 encerrando ÚNICAMENTE la fotografía/miniatura del producto (no el texto ni el botón de comprar). Si el producto no tiene foto visible, usa null.'
+      ].join("\n");
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${SHOT_GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              { text: prompt },
+              { inline_data: { mime_type: "image/jpeg", data: base64Data } }
+            ]
+          }],
+          generationConfig: { responseMimeType: "application/json" }
+        })
+      });
+
+      if (!resp.ok) {
+        const errText = await resp.text().catch(() => "");
+        throw new Error(`HTTP ${resp.status}${errText ? ": " + errText.slice(0, 140) : ""}`);
+      }
+      const data = await resp.json();
+      const respParts = data?.candidates?.[0]?.content?.parts || [];
+      let raw = respParts.filter(p => !p.thought && typeof p.text === "string").map(p => p.text).join("") || respParts[0]?.text || "[]";
+      raw = String(raw).trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+      if (parsed && Array.isArray(parsed.productos)) return parsed.productos;
+      if (parsed && Array.isArray(parsed.items)) return parsed.items;
+      return [];
+    }
+
+    async function analizarPantallazosIA(explicitTargets = null, replaceExisting = false) {
+      if (SHOT_BUSY) return;
+      const apiKey = (localStorage.getItem(VGM_GEMINI_KEY_LS) || "").trim();
+      if (!apiKey) {
+        editarGeminiKey("shot");
+        mostrarAviso("Falta API Key", "Ingresa y guarda tu API Key de Gemini antes de analizar pantallazos.");
+        return;
+      }
+      if (!SHOT_SOURCES.length) {
+        mostrarAviso("Sin capturas", "Sube, arrastra o pega (Ctrl+V) al menos un pantallazo.");
+        return;
+      }
+
+      const targets = Array.isArray(explicitTargets)
+        ? explicitTargets
+        : (SHOT_SOURCES.some(s => s.status !== "ok")
+            ? SHOT_SOURCES.filter(s => s.status !== "ok")
+            : SHOT_SOURCES);
+
+      const proveedor = (document.getElementById("shot-provider").value || "").trim();
+      const mechDef = normalizarMecanico(document.getElementById("shot-mecanico").value || "");
+      const ivaMode = document.getElementById("shot-iva-mode").value;
+      const formula = document.getElementById("shot-margin-formula").value || obtenerFormulaMargen();
+      const margenDef = Math.max(0, Math.min(obtenerMaxMargen(formula), parseFloat(document.getElementById("shot-bulk-margin").value) || 0));
+
+      SHOT_BUSY = true;
+      const btn = document.getElementById("btn-shot-analizar");
+      const statusEl = document.getElementById("shot-status");
+      btn.disabled = true;
+
+      const shouldReplace = replaceExisting || (!explicitTargets && SHOT_SOURCES.every(s => s.status === "ok"));
+      let totalNuevas = 0;
+
+      for (let i = 0; i < targets.length; i++) {
+        const src = targets[i];
+        const prevStatus = src.status;
+        src.status = "loading";
+        src.error = "";
+        renderShotSources();
+        statusEl.textContent = `Analizando captura ${i + 1} de ${targets.length} (${src.name})...`;
+        try {
+          const items = await llamarGeminiPantallazo(apiKey, src, proveedor);
+          const nuevas = items.map(raw => {
+            const box = normalizarBox2D(raw?.box_2d);
+            const imgCrop = box ? cropFromSource(src, box, 520, 0.84) : null;
+            const precioBruto = parsePrecioCLP(raw?.costo ?? raw?.costo_neto ?? raw?.precio);
+            const esIva = ivaMode === "iva" || (ivaMode === "auto" && Boolean(raw?.precio_incluye_iva));
+            const costoNeto = (esIva && precioBruto > 0) ? Math.round(precioBruto / 1.19) : precioBruto;
+            const precioVenta = costoNeto > 0 ? calcularPrecioConMargen(costoNeto, margenDef, formula) : 0;
+
+            return {
+              id: `card_${++SHOT_SEQ}`,
+              sourceId: src.id,
+              incluir: true,
+              codigo: String(raw?.codigo || "").trim(),
+              marca: String(raw?.marca || proveedor || "").trim(),
+              descripcion: String(raw?.descripcion || "").trim(),
+              mecanico: mechDef,
+              cantidad: Math.max(1, parseInt(raw?.cantidad, 10) || 1),
+              costo_neto: costoNeto,
+              costo_original_iva: esIva ? precioBruto : 0,
+              iva_aplicado: esIva,
+              margen_pct: margenDef,
+              precio_unitario: precioVenta,
+              box_ia: box ? [...box] : null,
+              box_actual: box ? [...box] : null,
+              img_ia_dataurl: imgCrop,
+              imagen: imgCrop,
+              img_origen: imgCrop ? "ia" : "none"
+            };
+          });
+          if (shouldReplace || prevStatus === "ok") {
+            SHOT_CARDS = SHOT_CARDS.filter(c => c.sourceId !== src.id);
+          }
+          SHOT_CARDS.push(...nuevas);
+          src.status = "ok";
+          src.count = nuevas.length;
+          totalNuevas += nuevas.length;
+        } catch (err) {
+          console.error(err);
+          src.status = "error";
+          src.error = err.message || "Error";
+        }
+        renderShotSources();
+        renderShotCards();
+      }
+
+      SHOT_BUSY = false;
+      btn.disabled = false;
+      statusEl.textContent = `Listo: ${totalNuevas} tarjeta(s) generada(s). Revisa recortes, costos y márgenes antes de agregar.`;
+      showToast(totalNuevas > 0 ? `${totalNuevas} producto(s) extraídos` : "No se detectaron productos nuevos", totalNuevas === 0);
+    }
+
+    function agregarTarjetaPantallazoVacia() {
+      const formula = document.getElementById("shot-margin-formula").value || obtenerFormulaMargen();
+      const margenDef = Math.max(0, Math.min(obtenerMaxMargen(formula), parseFloat(document.getElementById("shot-bulk-margin").value) || 0));
+      SHOT_CARDS.push({
+        id: `card_${++SHOT_SEQ}`,
+        sourceId: SHOT_SOURCES.length ? SHOT_SOURCES[SHOT_SOURCES.length - 1].id : null,
+        incluir: true,
+        codigo: "",
+        marca: (document.getElementById("shot-provider").value || "").trim(),
+        descripcion: "",
+        mecanico: normalizarMecanico(document.getElementById("shot-mecanico").value || ""),
+        cantidad: 1,
+        costo_neto: 0,
+        costo_original_iva: 0,
+        iva_aplicado: false,
+        margen_pct: margenDef,
+        precio_unitario: 0,
+        box_ia: null,
+        box_actual: null,
+        img_ia_dataurl: null,
+        imagen: null,
+        img_origen: "none"
+      });
+      renderShotCards();
+    }
+
+    function eliminarTarjetaPantallazo(cardId) {
+      SHOT_CARDS = SHOT_CARDS.filter(c => c.id !== cardId);
+      renderShotCards();
+    }
+
+    function limpiarPantallazosTodo() {
+      if (!SHOT_SOURCES.length && !SHOT_CARDS.length) return;
+      SHOT_SOURCES = [];
+      SHOT_CARDS = [];
+      document.getElementById("shot-status").textContent = "Todo limpio.";
+      renderShotSources();
+      renderShotCards();
+      showToast("Pantallazos y tarjetas limpiados");
+    }
+
+    function findShotCard(cardId) {
+      return SHOT_CARDS.find(c => c.id === cardId) || null;
+    }
+
+    function findShotSource(srcId) {
+      return SHOT_SOURCES.find(s => s.id === srcId) || null;
+    }
+
+    function actualizarCampoTarjeta(cardId, campo, valor, recalcular = false) {
+      const c = findShotCard(cardId);
+      if (!c) return;
+      const formula = document.getElementById("shot-margin-formula").value || obtenerFormulaMargen();
+      const maxPct = obtenerMaxMargen(formula);
+
+      if (campo === "incluir") {
+        c.incluir = Boolean(valor);
+        const cardEl = document.querySelector(`[data-shot-card="${cardId}"]`);
+        if (cardEl) cardEl.classList.toggle("excluded", !c.incluir);
+      } else if (campo === "codigo" || campo === "marca" || campo === "descripcion") {
+        c[campo] = String(valor || "");
+      } else if (campo === "mecanico") {
+        c.mecanico = normalizarMecanico(valor || "");
+      } else if (campo === "cantidad") {
+        c.cantidad = Math.max(1, parseInt(valor, 10) || 1);
+      } else if (campo === "costo_neto") {
+        c.costo_neto = Math.max(0, Math.round(Number(valor) || 0));
+        if (c.costo_neto > 0) {
+          c.precio_unitario = calcularPrecioConMargen(c.costo_neto, c.margen_pct, formula);
+          const pEl = document.getElementById(`shot-price-${cardId}`);
+          if (pEl) pEl.value = c.precio_unitario;
+        }
+      } else if (campo === "margen_pct") {
+        c.margen_pct = Math.max(0, Math.min(maxPct, parseFloat(valor) || 0));
+        if (c.costo_neto > 0) {
+          c.precio_unitario = calcularPrecioConMargen(c.costo_neto, c.margen_pct, formula);
+          const pEl = document.getElementById(`shot-price-${cardId}`);
+          if (pEl) pEl.value = c.precio_unitario;
+        }
+      } else if (campo === "precio_unitario") {
+        c.precio_unitario = Math.max(0, Math.round(Number(valor) || 0));
+        if (c.costo_neto > 0 && c.precio_unitario > 0) {
+          c.margen_pct = calcularMargenDesdePrecio(c.costo_neto, c.precio_unitario, formula);
+          const mEl = document.getElementById(`shot-margin-${cardId}`);
+          if (mEl) mEl.value = c.margen_pct;
+        }
+      }
+
+      if (recalcular) {
+        const subEl = document.getElementById(`shot-sub-${cardId}`);
+        const gainEl = document.getElementById(`shot-gain-${cardId}`);
+        const sub = Math.round(c.precio_unitario) * c.cantidad;
+        const gUnit = Math.round(c.precio_unitario) - Math.round(c.costo_neto);
+        const gTot = gUnit * c.cantidad;
+        if (subEl) subEl.textContent = formatCLP(sub);
+        if (gainEl) {
+          gainEl.textContent = `${formatCLP(gTot)} (${formatCLP(gUnit)}/u)`;
+          gainEl.className = gTot >= 0 ? "gain-pos" : "gain-neg";
+        }
+      }
+      actualizarResumenPantallazo();
+    }
+
+    function toggleIvaTarjeta(cardId) {
+      const c = findShotCard(cardId);
+      if (!c) return;
+      const formula = document.getElementById("shot-margin-formula").value || obtenerFormulaMargen();
+      if (c.iva_aplicado && c.costo_original_iva > 0) {
+        c.costo_neto = c.costo_original_iva;
+        c.iva_aplicado = false;
+        c.costo_original_iva = 0;
+      } else if (c.costo_neto > 0) {
+        c.costo_original_iva = c.costo_neto;
+        c.costo_neto = Math.round(c.costo_neto / 1.19);
+        c.iva_aplicado = true;
+      }
+      c.precio_unitario = c.costo_neto > 0 ? calcularPrecioConMargen(c.costo_neto, c.margen_pct, formula) : 0;
+      renderShotCards();
+    }
+
+    function cambiarFormulaMargenPantallazo() {
+      const smf = document.getElementById("shot-margin-formula");
+      const mf = document.getElementById("margin-formula");
+      const formula = smf ? smf.value : obtenerFormulaMargen();
+      if (mf) mf.value = formula;
+      const maxPct = obtenerMaxMargen(formula);
+      const bm = document.getElementById("shot-bulk-margin");
+      if (bm) bm.max = String(maxPct);
+      SHOT_CARDS.forEach(c => {
+        if (c.costo_neto > 0 && c.precio_unitario > 0) {
+          c.margen_pct = calcularMargenDesdePrecio(c.costo_neto, c.precio_unitario, formula);
+        }
+      });
+      cambiarFormulaMargen();
+      renderShotCards();
+    }
+
+    function aplicarMargenMasivoPantallazo() {
+      const formula = document.getElementById("shot-margin-formula").value || obtenerFormulaMargen();
+      const maxPct = obtenerMaxMargen(formula);
+      const m = Math.max(0, Math.min(maxPct, parseFloat(document.getElementById("shot-bulk-margin").value) || 0));
+      let count = 0;
+      SHOT_CARDS.forEach(c => {
+        c.margen_pct = m;
+        if (c.costo_neto > 0) {
+          c.precio_unitario = calcularPrecioConMargen(c.costo_neto, m, formula);
+          count++;
+        }
+      });
+      renderShotCards();
+      showToast(`Margen ${m}% aplicado a ${SHOT_CARDS.length} tarjeta(s) (${count} con costo)`);
+    }
+
+    function dividirIvaMasivoPantallazo() {
+      const formula = document.getElementById("shot-margin-formula").value || obtenerFormulaMargen();
+      let count = 0;
+      SHOT_CARDS.forEach(c => {
+        if (!c.iva_aplicado && c.costo_neto > 0) {
+          c.costo_original_iva = c.costo_neto;
+          c.costo_neto = Math.round(c.costo_neto / 1.19);
+          c.iva_aplicado = true;
+          c.precio_unitario = calcularPrecioConMargen(c.costo_neto, c.margen_pct, formula);
+          count++;
+        }
+      });
+      renderShotCards();
+      showToast(count > 0 ? `IVA descontado (÷ 1,19) en ${count} tarjeta(s)` : "No había tarjetas pendientes de descontar IVA");
+    }
+
+    function marcarTodasPantallazo(estado) {
+      SHOT_CARDS.forEach(c => { c.incluir = Boolean(estado); });
+      renderShotCards();
+    }
+
+    function cambiarFotoTarjetaPantallazo(cardId, ev) {
+      const file = ev.target && ev.target.files && ev.target.files[0];
+      ev.target.value = "";
+      if (!file) return;
+      loadFileAsScaledImage(file, 520, 0.84)
+        .then(res => {
+          const c = findShotCard(cardId);
+          if (!c) return;
+          c.imagen = res.dataUrl;
+          c.img_origen = "upload";
+          renderShotCards();
+          showToast("Foto de tarjeta actualizada");
+        })
+        .catch(() => showToast("No se pudo cargar la foto", true));
+    }
+
+    function quitarFotoTarjetaPantallazo(cardId) {
+      const c = findShotCard(cardId);
+      if (!c) return;
+      c.imagen = null;
+      c.img_origen = "none";
+      renderShotCards();
+    }
+
+    function actualizarResumenPantallazo() {
+      const sel = SHOT_CARDS.filter(c => c.incluir);
+      let costoTot = 0, ventaTot = 0;
+      sel.forEach(c => {
+        costoTot += Math.round(c.costo_neto) * c.cantidad;
+        ventaTot += Math.round(c.precio_unitario) * c.cantidad;
+      });
+      const ganTot = ventaTot - costoTot;
+      const sumEl = document.getElementById("shot-bulk-summary");
+      if (sumEl) {
+        sumEl.innerHTML = `${sel.length}/${SHOT_CARDS.length} sel. · Costo: ${formatCLP(costoTot)} · Venta Neta: ${formatCLP(ventaTot)} · Ganancia: <span class="${ganTot >= 0 ? "gain-pos" : "gain-neg"}">${formatCLP(ganTot)}</span>`;
+      }
+      const btn = document.getElementById("btn-shot-agregar");
+      if (btn) btn.textContent = `✅ Agregar Seleccionados a la Cotización (${sel.length})`;
+    }
+
+    function renderShotCards() {
+      const bulk = document.getElementById("shot-bulk-bar");
+      const grid = document.getElementById("shot-cards-grid");
+      if (!grid) return;
+      if (bulk) bulk.classList.toggle("show", SHOT_CARDS.length > 0);
+      if (!SHOT_CARDS.length) {
+        grid.innerHTML = `<div style="text-align:center; padding:26px; color:#6b7280; font-size:0.86rem;">Aún no hay productos extraídos. Carga una captura y presiona <strong>Analizar Pantallazos con IA</strong>, o crea una tarjeta manual.</div>`;
+        actualizarResumenPantallazo();
+        return;
+      }
+      const formula = document.getElementById("shot-margin-formula").value || obtenerFormulaMargen();
+      const maxPct = obtenerMaxMargen(formula);
+
+      grid.innerHTML = SHOT_CARDS.map((c, idx) => {
+        const srcIdx = c.sourceId ? SHOT_SOURCES.findIndex(s => s.id === c.sourceId) : -1;
+        const tieneSrc = srcIdx >= 0;
+        const sub = Math.round(c.precio_unitario) * c.cantidad;
+        const gUnit = Math.round(c.precio_unitario) - Math.round(c.costo_neto);
+        const gTot = gUnit * c.cantidad;
+        const badgeFoto = c.img_origen === "ia"
+          ? `<span class="shot-badge ia">Recorte IA</span>`
+          : c.img_origen === "manual_crop"
+            ? `<span class="shot-badge manual">Recorte manual</span>`
+            : c.img_origen === "upload"
+              ? `<span class="shot-badge manual">Foto subida</span>`
+              : `<span class="shot-badge">Sin foto</span>`;
+
+        return `
+          <div class="shot-card ${c.incluir ? "" : "excluded"}" data-shot-card="${c.id}">
+            <div class="shot-card-head">
+              <div class="shot-card-head-left">
+                <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:700;">
+                  <input type="checkbox" ${c.incluir ? "checked" : ""} onchange="actualizarCampoTarjeta('${c.id}','incluir',this.checked)" />
+                  #${idx + 1}
+                </label>
+                ${tieneSrc ? `<span class="shot-badge">Captura #${srcIdx + 1}</span>` : ""}
+                ${badgeFoto}
+                ${c.iva_aplicado ? `<span class="shot-badge iva">c/IVA ${formatCLP(c.costo_original_iva)} → Neto</span>` : ""}
+                <button type="button" class="btn btn-outline btn-sm" style="padding:2px 7px;font-size:0.7rem;" onclick="toggleIvaTarjeta('${c.id}')">
+                  ${c.iva_aplicado ? "Revertir IVA" : "÷ 1,19"}
+                </button>
+              </div>
+              <button type="button" class="btn btn-danger-ghost btn-sm" title="Eliminar tarjeta" onclick="eliminarTarjetaPantallazo('${c.id}')">🗑️</button>
+            </div>
+            <div class="shot-card-body">
+              <div class="shot-img-col">
+                <div class="shot-img-box ${c.imagen ? "" : "no-img"}" ${c.imagen ? `onclick="verImagenTarjeta('${c.id}')"` : ""}>
+                  ${c.imagen ? `<img src="${c.imagen}" alt="" onerror="this.style.display='none'" />` : "Sin foto"}
+                </div>
+                <div class="shot-img-actions">
+                  <button type="button" class="btn btn-outline btn-sm" ${tieneSrc ? "" : "disabled"} onclick="abrirEditorRecorte('${c.id}')">✂️ Recortar</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('shot-img-inp-${c.id}').click()">🖼️ Cambiar</button>
+                  <input type="file" id="shot-img-inp-${c.id}" accept="image/*" hidden onchange="cambiarFotoTarjetaPantallazo('${c.id}', event)" />
+                  <button type="button" class="btn btn-danger-ghost btn-sm" ${c.imagen ? "" : "disabled"} onclick="quitarFotoTarjetaPantallazo('${c.id}')">Quitar foto</button>
+                </div>
+              </div>
+              <div class="shot-fields-col">
+                <div class="shot-row-3">
+                  <div class="input-group">
+                    <label>Código / SKU</label>
+                    <input type="text" value="${escapeHTML(c.codigo)}" placeholder="SIN CÓDIGO" oninput="actualizarCampoTarjeta('${c.id}','codigo',this.value)" />
+                  </div>
+                  <div class="input-group">
+                    <label>Marca</label>
+                    <input type="text" value="${escapeHTML(c.marca)}" placeholder="Opcional" oninput="actualizarCampoTarjeta('${c.id}','marca',this.value)" />
+                  </div>
+                  <div class="input-group">
+                    <label>Mecánico / Área</label>
+                    <input type="text" list="mecanicos-list" value="${escapeHTML(c.mecanico)}" placeholder="Opcional" oninput="actualizarCampoTarjeta('${c.id}','mecanico',this.value)" />
+                  </div>
+                </div>
+                <div class="input-group">
+                  <label>Descripción técnica</label>
+                  <textarea rows="2" oninput="actualizarCampoTarjeta('${c.id}','descripcion',this.value)">${escapeHTML(c.descripcion)}</textarea>
+                </div>
+                <div class="shot-row-4">
+                  <div class="input-group">
+                    <label>Cant.</label>
+                    <input type="number" min="1" value="${c.cantidad}" oninput="actualizarCampoTarjeta('${c.id}','cantidad',this.value,true)" />
+                  </div>
+                  <div class="input-group">
+                    <label>Costo Neto CLP</label>
+                    <input type="number" min="0" value="${c.costo_neto}" oninput="actualizarCampoTarjeta('${c.id}','costo_neto',this.value,true)" />
+                  </div>
+                  <div class="input-group">
+                    <label>% Margen</label>
+                    <input type="number" id="shot-margin-${c.id}" min="0" max="${maxPct}" step="0.5" value="${c.margen_pct}" oninput="actualizarCampoTarjeta('${c.id}','margen_pct',this.value,true)" />
+                  </div>
+                  <div class="input-group">
+                    <label>Precio Unit. Neto</label>
+                    <input type="number" id="shot-price-${c.id}" min="0" value="${c.precio_unitario}" oninput="actualizarCampoTarjeta('${c.id}','precio_unitario',this.value,true)" />
+                  </div>
+                </div>
+                <div class="shot-metrics-line">
+                  <span>Subtotal Neto: <strong id="shot-sub-${c.id}">${formatCLP(sub)}</strong></span>
+                  <span>Ganancia: <strong id="shot-gain-${c.id}" class="${gTot >= 0 ? "gain-pos" : "gain-neg"}">${formatCLP(gTot)} (${formatCLP(gUnit)}/u)</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+      actualizarResumenPantallazo();
+    }
+
+    function agregarPantallazosACotizacion() {
+      const sel = SHOT_CARDS.filter(c => c.incluir);
+      if (!sel.length) {
+        mostrarAviso("Sin tarjetas seleccionadas", "Marca al menos una tarjeta antes de agregar.");
+        return;
+      }
+      const sinDesc = sel.find(c => !c.descripcion.trim());
+      if (sinDesc) {
+        mostrarAviso("Falta descripción", "Completa la descripción técnica de todas las tarjetas seleccionadas.");
+        return;
+      }
+      sel.forEach(c => {
+        CARRITO.push({
+          codigo: (c.codigo || "").trim() || "SIN CÓDIGO",
+          marca: (c.marca || "").trim(),
+          descripcion: c.descripcion.trim(),
+          mecanico: normalizarMecanico(c.mecanico || ""),
+          imagen: c.imagen || null,
+          precio_lista: Math.round(c.precio_unitario),
+          descuento: 0,
+          precio_unitario: Math.round(c.precio_unitario),
+          costo_neto: Math.round(c.costo_neto),
+          margen_pct: Number(c.margen_pct) || 0,
+          cantidad: Math.max(1, parseInt(c.cantidad, 10) || 1)
+        });
+      });
+      cerrarModal("modal-pantallazo");
+      renderCarrito();
+      showToast(`${sel.length} producto(s) agregados desde Pantallazo Proveedor`);
+    }
+
+    // --- EDITOR MANUAL DE RECORTE (POINTER EVENTS MOUSE/TOUCH + 4 SLIDERS) ---
+    function abrirEditorRecorte(cardId) {
+      const card = findShotCard(cardId);
+      if (!card) return;
+      const src = findShotSource(card.sourceId);
+      if (!src) {
+        mostrarAviso("Captura no disponible", "La imagen original de esta tarjeta ya no está cargada.");
+        return;
+      }
+      CROP_STATE.cardId = card.id;
+      CROP_STATE.sourceId = src.id;
+      CROP_STATE.box = card.box_actual
+        ? [...card.box_actual]
+        : card.box_ia
+          ? [...card.box_ia]
+          : [100, 100, 900, 900];
+      CROP_STATE.dragMode = null;
+
+      document.getElementById("crop-editor-title").textContent = `✂️ Recorte manual — ${card.codigo || card.descripcion.slice(0, 40) || "Producto"}`;
+      document.getElementById("btn-crop-reset-ia").disabled = !Array.isArray(card.box_ia);
+      document.getElementById("modal-crop-editor").classList.add("open");
+      requestAnimationFrame(() => {
+        syncCropSliders();
+        dibujarEditorRecorte();
+      });
+    }
+
+    function syncCropSliders() {
+      const [ymin, xmin, ymax, xmax] = CROP_STATE.box;
+      document.getElementById("crop-sl-x1").value = xmin;
+      document.getElementById("crop-sl-y1").value = ymin;
+      document.getElementById("crop-sl-x2").value = xmax;
+      document.getElementById("crop-sl-y2").value = ymax;
+      document.getElementById("crop-val-x1").textContent = `${(xmin / 10).toFixed(1)}%`;
+      document.getElementById("crop-val-y1").textContent = `${(ymin / 10).toFixed(1)}%`;
+      document.getElementById("crop-val-x2").textContent = `${(xmax / 10).toFixed(1)}%`;
+      document.getElementById("crop-val-y2").textContent = `${(ymax / 10).toFixed(1)}%`;
+    }
+
+    function onCropSliderInput(eje, val) {
+      const n = Math.max(0, Math.min(1000, Math.round(Number(val) || 0)));
+      let [ymin, xmin, ymax, xmax] = CROP_STATE.box;
+      if (eje === "x1") xmin = Math.min(n, xmax - 20);
+      else if (eje === "y1") ymin = Math.min(n, ymax - 20);
+      else if (eje === "x2") xmax = Math.max(n, xmin + 20);
+      else if (eje === "y2") ymax = Math.max(n, ymin + 20);
+      CROP_STATE.box = [Math.max(0, ymin), Math.max(0, xmin), Math.min(1000, ymax), Math.min(1000, xmax)];
+      syncCropSliders();
+      dibujarEditorRecorte();
+    }
+
+    function restaurarRecorteIA() {
+      const card = findShotCard(CROP_STATE.cardId);
+      if (!card || !Array.isArray(card.box_ia)) return;
+      CROP_STATE.box = [...card.box_ia];
+      syncCropSliders();
+      dibujarEditorRecorte();
+    }
+
+    function usarImagenCompletaRecorte() {
+      CROP_STATE.box = [0, 0, 1000, 1000];
+      syncCropSliders();
+      dibujarEditorRecorte();
+    }
+
+    function dibujarEditorRecorte() {
+      const src = findShotSource(CROP_STATE.sourceId);
+      const canvas = document.getElementById("crop-canvas");
+      const wrap = document.getElementById("crop-canvas-wrap");
+      if (!src || !canvas || !wrap) return;
+
+      const maxW = Math.max(240, wrap.clientWidth - 16);
+      const maxH = 440;
+      const scale = Math.min(maxW / src.width, maxH / src.height, 1.5);
+      const cw = Math.max(120, Math.round(src.width * scale));
+      const ch = Math.max(90, Math.round(src.height * scale));
+      if (canvas.width !== cw || canvas.height !== ch) {
+        canvas.width = cw;
+        canvas.height = ch;
+      }
+
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.drawImage(src.imgEl, 0, 0, cw, ch);
+
+      const [ymin, xmin, ymax, xmax] = CROP_STATE.box;
+      const rx = (xmin / 1000) * cw;
+      const ry = (ymin / 1000) * ch;
+      const rw = ((xmax - xmin) / 1000) * cw;
+      const rh = ((ymax - ymin) / 1000) * ch;
+
+      ctx.fillStyle = "rgba(17, 24, 39, 0.58)";
+      ctx.fillRect(0, 0, cw, ry);
+      ctx.fillRect(0, ry + rh, cw, ch - (ry + rh));
+      ctx.fillRect(0, ry, rx, rh);
+      ctx.fillRect(rx + rw, ry, cw - (rx + rw), rh);
+
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(rx, ry, rw, rh);
+      const hs = 10;
+      ctx.fillStyle = "#f59e0b";
+      [[rx, ry], [rx + rw, ry], [rx, ry + rh], [rx + rw, ry + rh]].forEach(([hx, hy]) => {
+        ctx.fillRect(hx - hs / 2, hy - hs / 2, hs, hs);
+        ctx.strokeStyle = "#111827";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(hx - hs / 2, hy - hs / 2, hs, hs);
+      });
+
+      const pCanvas = document.getElementById("crop-preview-canvas");
+      const sx = Math.max(0, Math.floor((xmin / 1000) * src.width));
+      const sy = Math.max(0, Math.floor((ymin / 1000) * src.height));
+      const sw = Math.max(1, Math.min(src.width - sx, Math.round(((xmax - xmin) / 1000) * src.width)));
+      const sh = Math.max(1, Math.min(src.height - sy, Math.round(((ymax - ymin) / 1000) * src.height)));
+      if (pCanvas) {
+        const pScale = Math.min(220 / sw, 170 / sh);
+        const pw = Math.max(1, Math.round(sw * pScale));
+        const ph = Math.max(1, Math.round(sh * pScale));
+        pCanvas.width = pw;
+        pCanvas.height = ph;
+        const pCtx = pCanvas.getContext("2d");
+        pCtx.fillStyle = "#FFFFFF";
+        pCtx.fillRect(0, 0, pw, ph);
+        pCtx.drawImage(src.imgEl, sx, sy, sw, sh, 0, 0, pw, ph);
+      }
+      const dims = document.getElementById("crop-dims-label");
+      if (dims) dims.textContent = `${sw} × ${sh} px`;
+    }
+
+    function aplicarRecorteManual() {
+      const card = findShotCard(CROP_STATE.cardId);
+      const src = findShotSource(CROP_STATE.sourceId);
+      if (!card || !src) return;
+      const imgUrl = cropFromSource(src, CROP_STATE.box, 520, 0.84);
+      card.box_actual = [...CROP_STATE.box];
+      card.imagen = imgUrl;
+      const igualIA = Array.isArray(card.box_ia) && card.box_ia.every((v, i) => Math.abs(v - card.box_actual[i]) <= 2);
+      card.img_origen = igualIA ? "ia" : "manual_crop";
+      cerrarModal("modal-crop-editor");
+      renderShotCards();
+      showToast("Recorte aplicado");
+    }
+
+    function getCropPointerNorm(ev, canvas) {
+      const rect = canvas.getBoundingClientRect();
+      const x = Math.max(0, Math.min(1000, ((ev.clientX - rect.left) / rect.width) * 1000));
+      const y = Math.max(0, Math.min(1000, ((ev.clientY - rect.top) / rect.height) * 1000));
+      return { x, y, rectW: rect.width || 1, rectH: rect.height || 1 };
+    }
+
+    // --- INICIALIZACIÓN DE EVENTOS: DROPZONE, CTRL+V, POINTER CROP Y ESCAPE ---
+    window.addEventListener("DOMContentLoaded", () => {
+      syncGeminiKeyBars();
+
+      const dz = document.getElementById("shot-dropzone");
+      if (dz) {
+        ["dragenter", "dragover"].forEach(t => {
+          dz.addEventListener(t, ev => { ev.preventDefault(); dz.classList.add("dragover"); });
+        });
+        ["dragleave", "drop"].forEach(t => {
+          dz.addEventListener(t, ev => { ev.preventDefault(); dz.classList.remove("dragover"); });
+        });
+        dz.addEventListener("drop", ev => {
+          if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files.length) {
+            agregarArchivosPantallazo(ev.dataTransfer.files);
+          }
+        });
+        dz.addEventListener("keydown", ev => {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            document.getElementById("shot-files").click();
+          }
+        });
+      }
+
+      document.addEventListener("paste", ev => {
+        const modalShot = document.getElementById("modal-pantallazo");
+        const modalCrop = document.getElementById("modal-crop-editor");
+        const modalImg = document.getElementById("modal-img");
+        const modalDlg = document.getElementById("modal-dialog");
+        if (!modalShot || !modalShot.classList.contains("open")) return;
+        if ((modalCrop && modalCrop.classList.contains("open")) ||
+            (modalImg && modalImg.classList.contains("open")) ||
+            (modalDlg && modalDlg.classList.contains("open"))) return;
+
+        const items = ev.clipboardData && ev.clipboardData.items ? Array.from(ev.clipboardData.items) : [];
+        const imgs = items.filter(it => it.type && it.type.startsWith("image/")).map(it => it.getAsFile()).filter(Boolean);
+        if (imgs.length > 0) {
+          ev.preventDefault();
+          agregarArchivosPantallazo(imgs);
+        }
+      });
+
+      const cropCanvas = document.getElementById("crop-canvas");
+      if (cropCanvas) {
+        cropCanvas.addEventListener("pointerdown", ev => {
+          const pt = getCropPointerNorm(ev, cropCanvas);
+          const [ymin, xmin, ymax, xmax] = CROP_STATE.box;
+          const tolX = (18 / pt.rectW) * 1000;
+          const tolY = (18 / pt.rectH) * 1000;
+          const corners = [
+            { mode: "nw", x: xmin, y: ymin },
+            { mode: "ne", x: xmax, y: ymin },
+            { mode: "sw", x: xmin, y: ymax },
+            { mode: "se", x: xmax, y: ymax }
+          ];
+          const hit = corners.find(c => Math.abs(pt.x - c.x) <= tolX && Math.abs(pt.y - c.y) <= tolY);
+          if (hit) CROP_STATE.dragMode = hit.mode;
+          else if (pt.x >= xmin && pt.x <= xmax && pt.y >= ymin && pt.y <= ymax) CROP_STATE.dragMode = "move";
+          else CROP_STATE.dragMode = "new";
+
+          CROP_STATE.startPt = { x: pt.x, y: pt.y };
+          CROP_STATE.origBox = [...CROP_STATE.box];
+          cropCanvas.setPointerCapture(ev.pointerId);
+        });
+
+        cropCanvas.addEventListener("pointermove", ev => {
+          if (!CROP_STATE.dragMode) return;
+          const pt = getCropPointerNorm(ev, cropCanvas);
+          const [oy1, ox1, oy2, ox2] = CROP_STATE.origBox;
+          const dx = pt.x - CROP_STATE.startPt.x;
+          const dy = pt.y - CROP_STATE.startPt.y;
+
+          if (CROP_STATE.dragMode === "move") {
+            const w = ox2 - ox1;
+            const h = oy2 - oy1;
+            const nx1 = Math.max(0, Math.min(1000 - w, ox1 + dx));
+            const ny1 = Math.max(0, Math.min(1000 - h, oy1 + dy));
+            CROP_STATE.box = [Math.round(ny1), Math.round(nx1), Math.round(ny1 + h), Math.round(nx1 + w)];
+          } else if (CROP_STATE.dragMode === "new") {
+            const nx1 = Math.min(CROP_STATE.startPt.x, pt.x);
+            const nx2 = Math.max(CROP_STATE.startPt.x, pt.x);
+            const ny1 = Math.min(CROP_STATE.startPt.y, pt.y);
+            const ny2 = Math.max(CROP_STATE.startPt.y, pt.y);
+            if (nx2 - nx1 >= 20 && ny2 - ny1 >= 20) {
+              CROP_STATE.box = [Math.round(ny1), Math.round(nx1), Math.round(ny2), Math.round(nx2)];
+            }
+          } else {
+            let x1 = ox1, y1 = oy1, x2 = ox2, y2 = oy2;
+            if (CROP_STATE.dragMode.includes("w")) x1 = Math.min(ox2 - 20, Math.max(0, pt.x));
+            if (CROP_STATE.dragMode.includes("e")) x2 = Math.max(ox1 + 20, Math.min(1000, pt.x));
+            if (CROP_STATE.dragMode.includes("n")) y1 = Math.min(oy2 - 20, Math.max(0, pt.y));
+            if (CROP_STATE.dragMode.includes("s")) y2 = Math.max(oy1 + 20, Math.min(1000, pt.y));
+            CROP_STATE.box = [Math.round(y1), Math.round(x1), Math.round(y2), Math.round(x2)];
+          }
+          syncCropSliders();
+          dibujarEditorRecorte();
+        });
+
+        ["pointerup", "pointercancel"].forEach(t => {
+          cropCanvas.addEventListener(t, () => { CROP_STATE.dragMode = null; });
+        });
+      }
+
+      window.addEventListener("resize", () => {
+        const mc = document.getElementById("modal-crop-editor");
+        if (mc && mc.classList.contains("open")) dibujarEditorRecorte();
+      });
+
+      document.addEventListener("keydown", ev => {
+        if (ev.key !== "Escape") return;
+        for (const id of MODAL_STACK_ORDER) {
+          const el = document.getElementById(id);
+          if (el && el.classList.contains("open")) {
+            ev.preventDefault();
+            if (id === "modal-crop-editor") CROP_STATE.dragMode = null;
+            cerrarModal(id);
+            break;
+          }
+        }
+      });
+    });
   </script>
 </body>
 </html>
