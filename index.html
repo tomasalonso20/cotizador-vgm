@@ -2652,25 +2652,12 @@
     </div>
   </main>
 
-  <!-- MODAL: AGREGAR ÍTEMS FUERA DE CATÁLOGO (SIN LÍMITE) -->
-  <div class="modal-header">
-        <strong class="auto-modal-title">📸 Pantallazo Proveedor — Extraer Productos y Fotos con IA</strong>
-        <div id="shot-key-ready-row" class="key-ready-bar" style="display:none;" title="API Key lista en este navegador (Gemini 3.5 Flash-Lite)">
-          <span>✅ Gemini 3.5 Flash-Lite</span>
-          <div class="key-ready-actions">
-            <button type="button" class="btn btn-outline btn-sm" onclick="editarGeminiKey('shot')">Cambiar</button>
-            <button type="button" class="btn btn-danger-ghost btn-sm" onclick="eliminarGeminiKey()">Quitar</button>
-          </div>
-        </div>
-        <button type="button" class="btn btn-danger-ghost btn-sm" onclick="cerrarModal('modal-pantallazo')">✕</button>
-      </div>
-
-      <div id="shot-key-input-row" class="modal-key-row">
-        <input type="password" id="shot-gemini-key" placeholder="API Key de Gemini (requerida para analizar pantallazos) — se guarda solo en tu navegador" style="font-size: 0.82rem;" />
-        <div style="display:flex; gap:6px;">
-          <button type="button" class="btn btn-outline btn-sm" onclick="guardarGeminiKey('shot')">💾 Guardar Key</button>
-          <button type="button" id="shot-key-cancel-btn" class="btn btn-outline btn-sm" style="display:none;" onclick="syncGeminiKeyBars()">Cancelar</button>
-        </div>
+<!-- MODAL: AGREGAR ÍTEMS FUERA DE CATÁLOGO (SIN LÍMITE) -->
+  <div id="modal-manual" class="modal-backdrop">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <strong>➕ Agregar Ítems Fuera de Catálogo</strong>
+        <button type="button" class="btn btn-danger-ghost btn-sm" onclick="cerrarModal('modal-manual')">✕</button>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px;max-height:68vh;overflow-y:auto;padding-right:4px;">
         <div id="man-items-container" style="display:flex;flex-direction:column;gap:12px;"></div>
@@ -2775,7 +2762,14 @@
   <div id="modal-pantallazo" class="modal-backdrop">
     <div class="modal modal-xl">
       <div class="modal-header">
-        <strong>📸 Pantallazo Proveedor — Extraer Productos y Fotos con IA</strong>
+        <strong class="auto-modal-title">📸 Pantallazo Proveedor — Extraer Productos y Fotos con IA</strong>
+        <div id="shot-key-ready-row" class="key-ready-bar" style="display:none;" title="API Key lista en este navegador (Gemini 3.5 Flash-Lite)">
+          <span>✅ Gemini 3.5 Flash-Lite</span>
+          <div class="key-ready-actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editarGeminiKey('shot')">Cambiar</button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" onclick="eliminarGeminiKey()">Quitar</button>
+          </div>
+        </div>
         <button type="button" class="btn btn-danger-ghost btn-sm" onclick="cerrarModal('modal-pantallazo')">✕</button>
       </div>
 
@@ -2784,13 +2778,6 @@
         <div style="display:flex; gap:6px;">
           <button type="button" class="btn btn-outline btn-sm" onclick="guardarGeminiKey('shot')">💾 Guardar Key</button>
           <button type="button" id="shot-key-cancel-btn" class="btn btn-outline btn-sm" style="display:none;" onclick="syncGeminiKeyBars()">Cancelar</button>
-        </div>
-      </div>
-      <div id="shot-key-ready-row" class="key-ready-bar" style="display:none;">
-        <span>✅ API Key lista en este navegador (Gemini 3.5 Flash-Lite)</span>
-        <div class="key-ready-actions">
-          <button type="button" class="btn btn-outline btn-sm" onclick="editarGeminiKey('shot')">Cambiar</button>
-          <button type="button" class="btn btn-danger-ghost btn-sm" onclick="eliminarGeminiKey()">Quitar</button>
         </div>
       </div>
 
