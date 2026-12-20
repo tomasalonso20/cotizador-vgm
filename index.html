@@ -1913,7 +1913,8 @@
     }
 
     /* === AJUSTES DE LAYOUT MODAL COTIZADOR IA === */
-    #modal-auto .modal-header {
+    #modal-auto .modal-header,
+    #modal-pantallazo .modal-header {
       flex-wrap: wrap;
       gap: 8px 12px;
     }
@@ -1922,7 +1923,8 @@
       margin-right: auto;
     }
 
-    #auto-key-ready-row.key-ready-bar {
+    #auto-key-ready-row.key-ready-bar,
+    #shot-key-ready-row.key-ready-bar {
       padding: 4px 8px 4px 10px;
       margin: 0;
       font-size: 0.74rem;
@@ -1930,6 +1932,19 @@
       gap: 8px;
       border-radius: 999px;
       flex-wrap: nowrap;
+    }
+
+    #auto-key-ready-row .key-ready-actions,
+    #shot-key-ready-row .key-ready-actions {
+      gap: 4px;
+    }
+
+    #auto-key-ready-row .key-ready-actions .btn,
+    #shot-key-ready-row .key-ready-actions .btn {
+      padding: 2px 8px;
+      font-size: 0.72rem;
+      min-height: auto;
+      border-radius: 999px;
     }
 
     #auto-key-ready-row .key-ready-actions {
@@ -2004,16 +2019,19 @@
     }
 
     @media (max-width: 768px) {
-      #modal-auto .modal-header .auto-modal-title {
+      #modal-auto .modal-header .auto-modal-title,
+      #modal-pantallazo .modal-header .auto-modal-title {
         flex: 1 1 calc(100% - 48px);
         order: 1;
       }
 
-      #modal-auto .modal-header > button {
+      #modal-auto .modal-header > button,
+      #modal-pantallazo .modal-header > button {
         order: 2;
       }
 
-      #auto-key-ready-row.key-ready-bar {
+      #auto-key-ready-row.key-ready-bar,
+      #shot-key-ready-row.key-ready-bar {
         order: 3;
         width: 100%;
         justify-content: space-between;
@@ -2054,11 +2072,17 @@
       border: 2px dashed #93c5fd;
       background: #eff6ff;
       border-radius: 10px;
-      padding: 16px;
+      min-height: 170px;
+      padding: 36px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       text-align: center;
       cursor: pointer;
       transition: all 0.15s ease;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
     .shot-dropzone:hover,
     .shot-dropzone:focus-visible,
@@ -2128,6 +2152,7 @@
       display: grid;
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr);
       gap: 10px;
+      margin-top: 12px;
       margin-bottom: 12px;
     }
 
@@ -2628,16 +2653,23 @@
   </main>
 
   <!-- MODAL: AGREGAR ÍTEMS FUERA DE CATÁLOGO (SIN LÍMITE) -->
-  <div id="modal-manual" class="modal-backdrop">
-    <div class="modal modal-lg" style="max-width: 860px;">
-      <div class="modal-header">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <strong>➕ Agregar Productos Fuera de Catálogo</strong>
-          <span id="man-batch-count" style="font-size:0.78rem;background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:999px;font-weight:600;">1 producto</span>
+  <div class="modal-header">
+        <strong class="auto-modal-title">📸 Pantallazo Proveedor — Extraer Productos y Fotos con IA</strong>
+        <div id="shot-key-ready-row" class="key-ready-bar" style="display:none;" title="API Key lista en este navegador (Gemini 3.5 Flash-Lite)">
+          <span>✅ Gemini 3.5 Flash-Lite</span>
+          <div class="key-ready-actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editarGeminiKey('shot')">Cambiar</button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" onclick="eliminarGeminiKey()">Quitar</button>
+          </div>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <button type="button" class="btn btn-outline btn-sm" onclick="agregarTarjetaManual()" title="Agregar otro producto fuera de catálogo">➕ Nuevo producto</button>
-          <button type="button" class="btn btn-danger-ghost btn-sm" onclick="cerrarModal('modal-manual')">✕</button>
+        <button type="button" class="btn btn-danger-ghost btn-sm" onclick="cerrarModal('modal-pantallazo')">✕</button>
+      </div>
+
+      <div id="shot-key-input-row" class="modal-key-row">
+        <input type="password" id="shot-gemini-key" placeholder="API Key de Gemini (requerida para analizar pantallazos) — se guarda solo en tu navegador" style="font-size: 0.82rem;" />
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="guardarGeminiKey('shot')">💾 Guardar Key</button>
+          <button type="button" id="shot-key-cancel-btn" class="btn btn-outline btn-sm" style="display:none;" onclick="syncGeminiKeyBars()">Cancelar</button>
         </div>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px;max-height:68vh;overflow-y:auto;padding-right:4px;">
@@ -2736,7 +2768,8 @@
           <button type="button" id="btn-auto-agregar" class="btn btn-success" onclick="agregarSeleccionadosAuto()">✅ Agregar Seleccionados a la Cotización</button>
         </div>
       </div>
-      </div>
+    </div>
+  </div>
 
   <!-- MODAL: PANTALLAZO PROVEEDOR (MÚLTIPLES CAPTURAS + RECORTE IA + MARGEN MASIVO) -->
   <div id="modal-pantallazo" class="modal-backdrop">
@@ -2810,13 +2843,6 @@
         </div>
       </div>
 
-      <div class="auto-actions-bar">
-        <button type="button" id="btn-shot-analizar" class="btn btn-primary" onclick="analizarPantallazosIA()">🤖 Analizar Pantallazos con IA</button>
-        <button type="button" class="btn btn-outline" onclick="agregarTarjetaPantallazoVacia()">➕ Tarjeta manual</button>
-        <button type="button" class="btn btn-outline" onclick="limpiarPantallazosTodo()">🧹 Limpiar todo</button>
-        <span id="shot-status" style="font-size: 0.83rem; color: #4b5563;"></span>
-      </div>
-
       <div id="shot-bulk-bar" class="shot-bulk-bar">
         <div class="shot-bulk-controls">
           <label for="shot-bulk-margin" style="font-size: 0.8rem; font-weight: 700; color: #065f46;">Margen masivo (%):</label>
@@ -2835,9 +2861,20 @@
 
       <div id="shot-cards-grid" class="shot-cards-grid"></div>
 
-      <div class="modal-footer">
-        <button type="button" class="btn btn-outline" onclick="cerrarModal('modal-pantallazo')">Cancelar</button>
-        <button type="button" id="btn-shot-agregar" class="btn btn-success" onclick="agregarPantallazosACotizacion()">✅ Agregar Seleccionados a la Cotización (0)</button>
+      <div class="auto-modal-footer">
+        <div class="auto-footer-left">
+          <div class="auto-footer-left-btns">
+            <button type="button" id="btn-shot-analizar" class="btn btn-primary" onclick="analizarPantallazosIA()">🤖 Analizar Pantallazos con IA</button>
+            <button type="button" class="btn btn-outline" onclick="agregarTarjetaPantallazoVacia()">➕ Tarjeta manual</button>
+            <button type="button" class="btn btn-outline" onclick="limpiarPantallazosTodo()">🧹 Limpiar todo</button>
+          </div>
+          <span id="shot-status" class="auto-status-small"></span>
+        </div>
+
+        <div class="auto-footer-right">
+          <button type="button" class="btn btn-outline" onclick="cerrarModal('modal-pantallazo')">Cancelar</button>
+          <button type="button" id="btn-shot-agregar" class="btn btn-success" onclick="agregarPantallazosACotizacion()">✅ Agregar Seleccionados a la Cotización (0)</button>
+        </div>
       </div>
     </div>
   </div>
