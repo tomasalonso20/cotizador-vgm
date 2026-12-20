@@ -4343,7 +4343,7 @@ function limpiezaGeneral() {
       doc.text("+56 9 7397 7696 | ventas@vgmhs.cl", marginX, 45.7);
     }
 
-    function autoFitSingleLinePDF(function formatearDescripcionExport(texto, maxChars = 320) {
+    function formatearDescripcionExport(texto, maxChars = 320) {
       let clean = String(texto || "")
         .replace(/\r\n/g, "\n")
         .replace(/\t+/g, " ")
@@ -4367,7 +4367,9 @@ function limpiezaGeneral() {
         clean = corte.replace(/[,;:\-\s]+$/, "") + "…";
       }
       return clean;
-    }doc, text, cellWidthMm, padXMm, baseFontPt, isBold, minFontPt = 4.8) {
+    }
+
+    function autoFitSingleLinePDF(doc, text, cellWidthMm, padXMm, baseFontPt, isBold, minFontPt = 4.8) {
       const txt = String(text || "").replace(/\s+/g, " ").trim();
       if (!txt) return baseFontPt;
       const maxW = Math.max(4, cellWidthMm - padXMm * 2 - 0.5);
@@ -4380,7 +4382,6 @@ function limpiezaGeneral() {
       }
       return Math.max(minFontPt, sz);
     }
-
     async function generarPDF() {
       if (CARRITO.length === 0) {
         mostrarAviso("Cotización vacía", "Agrega al menos un producto para generar el PDF.");
