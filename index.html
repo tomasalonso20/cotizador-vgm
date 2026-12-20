@@ -4343,7 +4343,31 @@ function limpiezaGeneral() {
       doc.text("+56 9 7397 7696 | ventas@vgmhs.cl", marginX, 45.7);
     }
 
-    function autoFitSingleLinePDF(doc, text, cellWidthMm, padXMm, baseFontPt, isBold, minFontPt = 4.8) {
+    function autoFitSingleLinePDF(function formatearDescripcionExport(texto, maxChars = 320) {
+      let clean = String(texto || "")
+        .replace(/\r\n/g, "\n")
+        .replace(/\t+/g, " ")
+        .replace(/[ \u00A0]{2,}/g, " ")
+        .replace(/ +([,;:.])/g, "$1")
+        .replace(/ *\n */g, "\n")
+        .replace(/\n{2,}/g, "\n")
+        .trim();
+
+      if (maxChars > 0 && clean.length > maxChars) {
+        let corte = clean.slice(0, maxChars);
+        const ultimoSalto = corte.lastIndexOf("\n");
+        const ultimoPunto = corte.lastIndexOf(". ");
+        const mejorCorte = Math.max(ultimoSalto, ultimoPunto);
+        if (mejorCorte >= Math.floor(maxChars * 0.55)) {
+          corte = corte.slice(0, mejorCorte + (mejorCorte === ultimoPunto ? 1 : 0));
+        } else {
+          const ultimoEspacio = corte.lastIndexOf(" ");
+          if (ultimoEspacio > 0) corte = corte.slice(0, ultimoEspacio);
+        }
+        clean = corte.replace(/[,;:\-\s]+$/, "") + "…";
+      }
+      return clean;
+    }doc, text, cellWidthMm, padXMm, baseFontPt, isBold, minFontPt = 4.8) {
       const txt = String(text || "").replace(/\s+/g, " ").trim();
       if (!txt) return baseFontPt;
       const maxW = Math.max(4, cellWidthMm - padXMm * 2 - 0.5);
@@ -4442,7 +4466,8 @@ function limpiezaGeneral() {
 
           const codDisplay = (it.codigo || "").toUpperCase() === "SIN CÓDIGO" ? "SIN\nCÓDIGO" : (it.codigo || "");
           const mechTag = normalizarMecanico(it.mecanico);
-          const descFull = mechTag ? `${it.descripcion || ""}\n[Mecánico/Área: ${mechTag}]` : (it.descripcion || "");
+          const descLimpia = formatearDescripcionExport(it.descripcion, 320);
+          const descFull = mechTag ? `${descLimpia}\n[Mecánico/Área: ${mechTag}]` : descLimpia;
           const marcaSingle = String(it.marca || "").replace(/\s+/g, " ").trim();
           const imgPlaceholder = itemImgs[idx] ? "" : (info.includeImages ? "Imagen no disponible" : "");
           const base = [codDisplay, marcaSingle, descFull, imgPlaceholder];
@@ -4486,28 +4511,28 @@ function limpiezaGeneral() {
         // Anchos exactos en mm (suma = 190.0 mm), ampliados para que IVA/Total y Marca no se corten
         const columnStyles = info.promoMode
           ? {
-              0: { cellWidth: 16.0, halign: "center" },
-              1: { cellWidth: 17.5, halign: "center" },
-              2: { cellWidth: 31.5, halign: "left" },
-              3: { cellWidth: 20.0, halign: "center" },
-              4: { cellWidth: 16.5, halign: "right" },
-              5: { cellWidth: 9.5,  halign: "center" },
-              6: { cellWidth: 16.5, halign: "right" },
-              7: { cellWidth: 8.5,  halign: "right" },
-              8: { cellWidth: 18.0, halign: "right" },
-              9: { cellWidth: 17.0, halign: "right" },
-              10: { cellWidth: 19.0, halign: "right" }
+              0: { cellWidth: 14.5, halign: "center" },
+              1: { cellWidth: 15.0, halign: "center" },
+              2: { cellWidth: 44.5, halign: "left" },
+              3: { cellWidth: 19.0, halign: "center" },
+              4: { cellWidth: 15.5, halign: "right" },
+              5: { cellWidth: 8.5,  halign: "center" },
+              6: { cellWidth: 15.5, halign: "right" },
+              7: { cellWidth: 7.5,  halign: "right" },
+              8: { cellWidth: 16.5, halign: "right" },
+              9: { cellWidth: 15.5, halign: "right" },
+              10: { cellWidth: 18.0, halign: "right" }
             }
           : {
-              0: { cellWidth: 17.5, halign: "center" },
-              1: { cellWidth: 19.5, halign: "center" },
-              2: { cellWidth: 39.0, halign: "left" },
-              3: { cellWidth: 27.0, halign: "center" },
-              4: { cellWidth: 19.0, halign: "right" },
-              5: { cellWidth: 9.5,  halign: "right" },
-              6: { cellWidth: 20.0, halign: "right" },
-              7: { cellWidth: 18.0, halign: "right" },
-              8: { cellWidth: 20.5, halign: "right" }
+              0: { cellWidth: 16.0, halign: "center" },
+              1: { cellWidth: 16.5, halign: "center" },
+              2: { cellWidth: 56.0, halign: "left" },
+              3: { cellWidth: 22.5, halign: "center" },
+              4: { cellWidth: 17.0, halign: "right" },
+              5: { cellWidth: 8.0,  halign: "right" },
+              6: { cellWidth: 18.5, halign: "right" },
+              7: { cellWidth: 16.5, halign: "right" },
+              8: { cellWidth: 19.0, halign: "right" }
             };
 
         const numericCols = info.promoMode ? new Set([4, 6, 8, 9, 10]) : new Set([4, 6, 7, 8]);
@@ -4598,7 +4623,7 @@ function limpiezaGeneral() {
                 const padX = 1.0;
                 const padY = 1.8;
                 const maxW = data.cell.width - padX * 2;
-                const maxH = data.cell.height - padY * 2;
+                const maxH = Math.min(data.cell.height - padY * 2, 26.0);
                 const dim = ajustarProporcion(imgObj.width, imgObj.height, maxW, maxH);
                 const x = data.cell.x + (data.cell.width - dim.w) / 2;
                 const y = data.cell.y + (data.cell.height - dim.h) / 2;
@@ -4757,28 +4782,28 @@ function limpiezaGeneral() {
       // Anchos ampliados para que Marca y montos CLP queden en una sola línea sin ###
       ws.columns = promo
         ? [
-            { width: 12.0 }, // A Código
-            { width: 13.5 }, // B Marca (1 línea)
-            { width: 29.0 }, // C Descripción
-            { width: 16.0 }, // D Imagen
-            { width: 12.5 }, // E Precio Lista
+            { width: 11.5 }, // A Código
+            { width: 13.0 }, // B Marca (1 línea)
+            { width: 40.0 }, // C Descripción
+            { width: 15.0 }, // D Imagen
+            { width: 12.0 }, // E Precio Lista
             { width: 7.5 },  // F Desc.
-            { width: 12.5 }, // G Precio unit. neto
+            { width: 12.0 }, // G Precio unit. neto
             { width: 6.5 },  // H Cant.
-            { width: 13.5 }, // I Total neto
+            { width: 13.0 }, // I Total neto
             { width: 12.0 }, // J IVA
-            { width: 14.0 }  // K Total con IVA
+            { width: 13.5 }  // K Total con IVA
           ]
         : [
-            { width: 13.0 }, // A Código
-            { width: 14.5 }, // B Marca (1 línea)
-            { width: 35.0 }, // C Descripción
-            { width: 18.0 }, // D Imagen
-            { width: 13.5 }, // E Precio unit. neto
-            { width: 7.0 },  // F Cant.
-            { width: 14.0 }, // G Total neto
-            { width: 12.5 }, // H IVA
-            { width: 14.5 }  // I Total con IVA
+            { width: 12.5 }, // A Código
+            { width: 14.0 }, // B Marca (1 línea)
+            { width: 50.0 }, // C Descripción
+            { width: 16.0 }, // D Imagen
+            { width: 13.0 }, // E Precio unit. neto
+            { width: 6.5 },  // F Cant.
+            { width: 13.5 }, // G Total neto
+            { width: 12.0 }, // H IVA
+            { width: 14.0 }  // I Total con IVA
           ];
 
       const borderCell = {
@@ -4909,10 +4934,11 @@ function limpiezaGeneral() {
         const totFila = subNeto + ivaFila;
 
         const mechTag = !subtituloArea ? normalizarMecanico(it.mecanico) : "";
-        const descFull = mechTag ? `${it.descripcion || ""}\n[Mecánico/Área: ${mechTag}]` : (it.descripcion || "");
+        const descLimpia = formatearDescripcionExport(it.descripcion, 320);
+        const descFull = mechTag ? `${descLimpia}\n[Mecánico/Área: ${mechTag}]` : descLimpia;
 
-        const lineasDesc = estimarLineasTexto(descFull, promo ? 30 : 38);
-        const hTexto = lineasDesc * 11.5 + 12;
+        const lineasDesc = estimarLineasTexto(descFull, promo ? 44 : 55);
+        const hTexto = Math.min(390, lineasDesc * 11.5 + 14);
         ws.getRow(r).height = info.includeImages ? Math.max(85, hTexto) : Math.max(24, hTexto);
 
         const codDisplay = (it.codigo || "").toUpperCase() === "SIN CÓDIGO" ? "SIN\nCÓDIGO" : (it.codigo || "");
@@ -5030,7 +5056,7 @@ function limpiezaGeneral() {
 
         if (imgObj && imgId !== undefined && imgId !== null) {
           const rowPx = ws.getRow(r).height * 1.333;
-          const dim = ajustarProporcion(imgObj.width, imgObj.height, imgColPx - 12, rowPx - 12);
+          const dim = ajustarProporcion(imgObj.width, imgObj.height, imgColPx - 12, Math.min(rowPx - 12, 95));
           const offsetCol = Math.max(0.03, ((imgColPx - dim.w) / 2) / imgColPx);
           const offsetRow = Math.max(0.04, ((rowPx - dim.h) / 2) / rowPx);
           ws.addImage(imgId, {
