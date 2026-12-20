@@ -2089,12 +2089,21 @@
       }
     }
 
+    .shot-top-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+      margin-bottom: 12px;
+    }
+
     .shot-dropzone {
       border: 2px dashed #93c5fd;
       background: #eff6ff;
       border-radius: 10px;
-      min-height: 170px;
-      padding: 36px 20px;
+      min-height: 150px;
+      height: 100%;
+      padding: 18px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -2103,7 +2112,7 @@
       text-align: center;
       cursor: pointer;
       transition: all 0.15s ease;
-      margin-bottom: 16px;
+      margin-bottom: 0;
     }
     .shot-dropzone:hover,
     .shot-dropzone:focus-visible,
@@ -2128,6 +2137,9 @@
       gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 12px;
+    }
+    .shot-sources-strip:empty {
+      display: none;
     }
 
     .shot-source-chip {
@@ -2171,10 +2183,10 @@
 
     .shot-config-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-      margin-bottom: 12px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      margin: 0;
+      align-content: center;
     }
 
     .shot-bulk-bar {
@@ -2400,12 +2412,16 @@
     }
 
     @media (max-width: 768px) {
+      .shot-top-grid,
       .shot-config-grid,
       .shot-card-body,
       .shot-row-3,
       .shot-row-4,
       .crop-layout {
         grid-template-columns: minmax(0, 1fr);
+      }
+      .shot-dropzone {
+        min-height: 115px;
       }
       .shot-img-box {
         max-width: 220px;
@@ -2802,15 +2818,14 @@
         </div>
       </div>
 
-      <div id="shot-dropzone" class="shot-dropzone" role="button" tabindex="0" onclick="document.getElementById('shot-files').click()">
-        <input type="file" id="shot-files" accept="image/*" multiple hidden onchange="onShotFilesSelected(event)" />
-        <div class="shot-dropzone-title">📎 Haz clic para subir uno o varios pantallazos, arrástralos aquí o pega con Ctrl+V</div>
-        <div class="shot-dropzone-sub">Soporta múltiples capturas simultáneas (PNG, JPG, WebP). La IA extrae código, marca, descripción, costo y foto.</div>
-      </div>
+      <div class="shot-top-grid">
+        <div id="shot-dropzone" class="shot-dropzone" role="button" tabindex="0" onclick="document.getElementById('shot-files').click()">
+          <input type="file" id="shot-files" accept="image/*" multiple hidden onchange="onShotFilesSelected(event)" />
+          <div class="shot-dropzone-title">📎 Haz clic para subir uno o varios pantallazos, arrástralos aquí o pega con Ctrl+V</div>
+          <div class="shot-dropzone-sub">Soporta múltiples capturas simultáneas (PNG, JPG, WebP). La IA extrae código, marca, descripción, costo y foto.</div>
+        </div>
 
-      <div id="shot-sources-strip" class="shot-sources-strip"></div>
-
-      <div class="shot-config-grid">
+        <div class="shot-config-grid">
         <div class="input-group">
           <label for="shot-provider">Proveedor / Marca por defecto (opcional)</label>
           <input type="text" id="shot-provider" list="shot-providers-list" placeholder="Automático (detectar por IA)" autocomplete="off" />
@@ -2849,7 +2864,10 @@
             <option value="iva">Traen IVA incluido (÷ 1,19 automático)</option>
           </select>
         </div>
+        </div>
       </div>
+
+      <div id="shot-sources-strip" class="shot-sources-strip"></div>
 
       <div id="shot-bulk-bar" class="shot-bulk-bar">
         <div class="shot-bulk-controls">
