@@ -1890,6 +1890,28 @@
     #modal-img { z-index: 600; }
     #modal-dialog { z-index: 650; }
 
+    #modal-pantallazo .modal > * {
+      flex-shrink: 0 !important;
+    }
+
+    #modal-pantallazo #shot-cards-grid {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 12px !important;
+      flex: 0 0 auto !important;
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+
+    #modal-pantallazo #shot-cards-grid > * {
+      flex: 0 0 auto !important;
+      height: auto !important;
+      min-height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+
     .key-ready-bar {
       display: flex;
       align-items: center;
@@ -1905,7 +1927,6 @@
       font-size: 0.82rem;
       font-weight: 600;
     }
-
     .key-ready-actions {
       display: flex;
       align-items: center;
