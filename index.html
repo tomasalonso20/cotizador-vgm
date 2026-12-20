@@ -2607,7 +2607,7 @@
             </label>
 
             <label class="toggle-promo" title="Cuando hay ítems asignados a mecánicos/áreas, genera una hoja Resumen y una hoja individual por cada mecánico en el Excel.">
-              <input type="checkbox" id="split-mechanics" checked onchange="guardarEstadoLocal()" />
+              <input type="checkbox" id="split-mechanics" onchange="guardarEstadoLocal()" />
               <span>Separar hojas por Mecánico (Excel)</span>
             </label>
 
@@ -3527,7 +3527,7 @@ function limpiezaGeneral() {
     document.getElementById("include-images").value = "yes";
     document.getElementById("global-discount").value = "0";
     document.getElementById("promo-mode").checked = false;
-    document.getElementById("split-mechanics").checked = true;
+    document.getElementById("split-mechanics").checked = false;
     document.getElementById("show-costs").checked = false;
     document.getElementById("global-margin").value = "30";
     document.getElementById("margin-formula").value = "margen";
@@ -4364,7 +4364,9 @@ function limpiezaGeneral() {
           const ultimoEspacio = corte.lastIndexOf(" ");
           if (ultimoEspacio > 0) corte = corte.slice(0, ultimoEspacio);
         }
-        clean = corte.replace(/[,;:\-\s]+$/, "") + "…";
+        clean = /\.\s*$/.test(corte)
+          ? corte.replace(/[.,;:\-\s]+$/, "") + "."
+          : corte.replace(/[,;:\-\s]+$/, "") + "…";
       }
       return clean;
     }
