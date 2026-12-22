@@ -2618,21 +2618,20 @@
 
           <div class="toggles-wrap">
             <label class="toggle-promo" title="Por defecto el descuento va oculto en el precio neto final. Actívalo solo en promociones.">
-              <input type="checkbox" id="promo-mode" onchange="renderCarrito()" />
+              <input type="checkbox" id="promo-mode" onchange="togglePromoMode()" />
               <span>Mostrar % descuento (Modo Promoción)</span>
+            </label>
+
+            <label class="toggle-promo" title="Aplica 35% de descuento fijo de distribuidor (editable por fila para precios especiales) y lo refleja en pantalla, PDF y Excel.">
+              <input type="checkbox" id="distribuidor-mode" onchange="toggleDistribuidorMode()" />
+              <span>Modo Distribuidor (35% desc.)</span>
             </label>
 
             <label class="toggle-promo" title="Cuando hay ítems asignados a mecánicos/áreas, genera una hoja Resumen y una hoja individual por cada mecánico en el Excel.">
               <input type="checkbox" id="split-mechanics" onchange="guardarEstadoLocal()" />
-              <span>Separar hojas por Mecánico (Excel)</span>
-            </label>
-
-            <label class="toggle-promo" title="Solo visible en pantalla. Nunca aparece en PDF ni Excel.">
-              <input type="checkbox" id="show-costs" onchange="renderCarrito()" />
-              <span>Ver costos y % de margen</span>
+              <span>Asignar a un mecánico</span>
             </label>
           </div>
-        </div>
 
         <!-- CONTROL INTERNO DE COSTOS Y % DE MARGEN (USO INTERNO, NO SE EXPORTA) -->
         <div id="cost-bar" class="cost-bar" style="display: none;">
@@ -3447,8 +3446,8 @@
         "quote-notes",
         "global-discount",
         "promo-mode",
+        "distribuidor-mode",
         "split-mechanics",
-        "show-costs",
         "global-margin",
         "margin-formula",
         "include-images"
@@ -3487,8 +3486,9 @@
         notes: document.getElementById("quote-notes").value,
         globalDiscount: document.getElementById("global-discount").value,
         promoMode: document.getElementById("promo-mode").checked,
+        distribuidorMode: Boolean(document.getElementById("distribuidor-mode")?.checked),
         splitMechanics: document.getElementById("split-mechanics").checked,
-        showCosts: document.getElementById("show-costs").checked,
+        showCosts: false,
         globalMargin: document.getElementById("global-margin").value,
         marginFormula: document.getElementById("margin-formula").value,
         includeImages: document.getElementById("include-images").value,
@@ -3515,8 +3515,11 @@
         if (s.notes !== undefined) document.getElementById("quote-notes").value = s.notes;
         if (s.globalDiscount !== undefined) document.getElementById("global-discount").value = s.globalDiscount;
         if (s.promoMode !== undefined) document.getElementById("promo-mode").checked = Boolean(s.promoMode);
+        if (s.distribuidorMode !== undefined) {
+          const dmEl = document.getElementById("distribuidor-mode");
+          if (dmEl) dmEl.checked = Boolean(s.distribuidorMode);
+        }
         if (s.splitMechanics !== undefined) document.getElementById("split-mechanics").checked = Boolean(s.splitMechanics);
-        if (s.showCosts !== undefined) document.getElementById("show-costs").checked = Boolean(s.showCosts);
         if (s.globalMargin !== undefined) document.getElementById("global-margin").value = s.globalMargin;
         if (s.marginFormula === "recargo" || s.marginFormula === "margen") document.getElementById("margin-formula").value = s.marginFormula;
         sincronizarLimitesMargen();
@@ -3545,8 +3548,9 @@ function limpiezaGeneral() {
     document.getElementById("include-images").value = "yes";
     document.getElementById("global-discount").value = "0";
     document.getElementById("promo-mode").checked = false;
+    const dmEl = document.getElementById("distribuidor-mode");
+    if (dmEl) dmEl.checked = false;
     document.getElementById("split-mechanics").checked = false;
-    document.getElementById("show-costs").checked = false;
     document.getElementById("global-margin").value = "30";
     document.getElementById("margin-formula").value = "margen";
     if (typeof sincronizarLimitesMargen === "function") sincronizarLimitesMargen();
@@ -3698,6 +3702,27 @@ function limpiezaGeneral() {
       showToast(`Agregado: ${prod.codigo}${mechClean ? ` (${mechClean})` : ""}`);
     }
 
+    function togglePromoMode() {
+      const promoEl = document.getElementById("promo-mode");
+      const distEl = document.getElementById("distribuidor-mode");
+      if (promoEl && promoEl.checked && distEl) distEl.checked = false;
+      renderCarrito();
+    }
+
+    function toggleDistribuidorMode() {
+      const distEl = document.getElementById("distribuidor-mode");
+      const promoEl = document.getElementById("promo-mode");
+      if (distEl && distEl.checked) {
+        if (promoEl) promoEl.checked = false;
+        const gd = document.getElementById("global-discount");
+        if (gd) gd.value = "35";
+        aplicarDescuentoGlobal();
+        showToast("Modo Distribuidor activado (35% aplicado; puedes editar excepciones por fila)");
+        return;
+      }
+      renderCarrito();
+    }
+
     function aplicarDescuentoGlobal() {
       const desc = Math.max(0, Math.min(95, parseFloat(document.getElementById("global-discount").value) || 0));
       const formula = obtenerFormulaMargen();
@@ -3827,7 +3852,8 @@ function limpiezaGeneral() {
     }
 
     function renderCarrito() {
-      const promoMode = document.getElementById("promo-mode").checked;
+      const distribuidorMode = Boolean(document.getElementById("distribuidor-mode")?.checked);
+      const promoMode = document.getElementById("promo-mode").checked || distribuidorMode;
       const showCostsEl = document.getElementById("show-costs");
       const showCosts = Boolean(showCostsEl && showCostsEl.checked);
       const costBar = document.getElementById("cost-bar");
@@ -3930,6 +3956,7 @@ function limpiezaGeneral() {
     function actualizarTotales(neto, ahorro) {
       const iva = Math.round(neto * 0.19);
       const total = neto + iva;
+      const distribuidorMode = Boolean(document.getElementById("distribuidor-mode")?.checked);
       const promoMode = document.getElementById("promo-mode").checked;
 
       document.getElementById("sum-net").textContent = formatCLP(neto);
@@ -3937,7 +3964,9 @@ function limpiezaGeneral() {
       document.getElementById("sum-total").textContent = formatCLP(total);
 
       const savingEl = document.getElementById("promo-saving-text");
-      if (promoMode && ahorro > 0) {
+      if (distribuidorMode && ahorro > 0) {
+        savingEl.textContent = `🏷️ Descuento distribuidor aplicado: ${formatCLP(ahorro)} + IVA`;
+      } else if (promoMode && ahorro > 0) {
         savingEl.textContent = `🎉 Ahorro total en esta promoción: ${formatCLP(ahorro)} + IVA`;
       } else {
         savingEl.textContent = "";
@@ -4270,7 +4299,8 @@ function limpiezaGeneral() {
         despacho: document.getElementById("client-dispatch").value.trim() || "Por confirmar",
         condicion: document.getElementById("quote-payment").value.trim() || "Stock, despacho y condiciones de pago sujetos a confirmación.",
         notas: document.getElementById("quote-notes").value.trim(),
-        promoMode: document.getElementById("promo-mode").checked,
+        distribuidorMode: Boolean(document.getElementById("distribuidor-mode")?.checked),
+        promoMode: document.getElementById("promo-mode").checked || Boolean(document.getElementById("distribuidor-mode")?.checked),
         splitMechanics: document.getElementById("split-mechanics").checked,
         includeImages: document.getElementById("include-images").value === "yes",
         dias,
@@ -4718,7 +4748,8 @@ function limpiezaGeneral() {
           doc.setFont("helvetica", "normal");
           doc.setFontSize(8);
           doc.setTextColor(0, 0, 0);
-          doc.text(`Ahorro promocional aplicado: ${formatCLP(ahorro)} + IVA`, marginX, afterY);
+          const etiquetaAhorro = info.distribuidorMode ? "Descuento distribuidor aplicado" : "Ahorro promocional aplicado";
+          doc.text(`${etiquetaAhorro}: ${formatCLP(ahorro)} + IVA`, marginX, afterY);
           afterY += 6.0;
         }
 
@@ -5137,7 +5168,8 @@ function limpiezaGeneral() {
         ws.getRow(cur).height = 17;
         ws.mergeCells(`A${cur}:${lastColLetter}${cur}`);
         const sav = ws.getCell(`A${cur}`);
-        sav.value = `Ahorro promocional aplicado: ${formatCLP(ahorro)} + IVA`;
+        const etiquetaAhorro = info.distribuidorMode ? "Descuento distribuidor aplicado" : "Ahorro promocional aplicado";
+        sav.value = `${etiquetaAhorro}: ${formatCLP(ahorro)} + IVA`;
         sav.font = { name: fontBase, size: 8, color: { argb: "FF000000" } };
         sav.alignment = { vertical: "middle", horizontal: "left" };
         cur++;
