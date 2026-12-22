@@ -4526,7 +4526,7 @@ function limpiezaGeneral() {
           if (info.promoMode) {
             base.push(
               formatCLP(it.precio_lista),
-              `${it.descuento}%`,
+              `${String(Math.round((Number(it.descuento) || 0) * 10) / 10).replace(".", ",")}%`,
               formatCLP(it.precio_unitario),
               String(it.cantidad),
               formatCLP(subNeto),
@@ -4564,10 +4564,10 @@ function limpiezaGeneral() {
           ? {
               0: { cellWidth: 14.5, halign: "center" },
               1: { cellWidth: 15.0, halign: "center" },
-              2: { cellWidth: 44.5, halign: "left" },
+              2: { cellWidth: 41.5, halign: "left" },
               3: { cellWidth: 19.0, halign: "center" },
               4: { cellWidth: 15.5, halign: "right" },
-              5: { cellWidth: 8.5,  halign: "center" },
+              5: { cellWidth: 11.5, halign: "center" },
               6: { cellWidth: 15.5, halign: "right" },
               7: { cellWidth: 7.5,  halign: "right" },
               8: { cellWidth: 16.5, halign: "right" },
@@ -4648,6 +4648,12 @@ function limpiezaGeneral() {
                 const colW = columnStyles[1].cellWidth;
                 data.cell.styles.cellPadding = { top: 2.0, right: 0.9, bottom: 2.0, left: 0.9 };
                 data.cell.styles.fontSize = autoFitSingleLinePDF(doc, rawBrand, colW, 0.9, 7.2, false, 4.8);
+                data.cell.styles.overflow = "hidden";
+              } else if (info.promoMode && data.column.index === 5) {
+                const rawDesc = String(data.cell.raw || "");
+                const colW = columnStyles[5].cellWidth;
+                data.cell.styles.cellPadding = { top: 2.0, right: 0.7, bottom: 2.0, left: 0.7 };
+                data.cell.styles.fontSize = autoFitSingleLinePDF(doc, rawDesc, colW, 0.7, 7.5, false, 5.5);
                 data.cell.styles.overflow = "hidden";
               } else if (numericCols.has(data.column.index)) {
                 const rawVal = String(data.cell.raw || "");
@@ -4836,10 +4842,10 @@ function limpiezaGeneral() {
         ? [
             { width: 11.5 }, // A Código
             { width: 13.0 }, // B Marca (1 línea)
-            { width: 40.0 }, // C Descripción
+            { width: 38.5 }, // C Descripción
             { width: 15.0 }, // D Imagen
             { width: 12.0 }, // E Precio Lista
-            { width: 7.5 },  // F Desc.
+            { width: 9.0 },  // F Desc.
             { width: 12.0 }, // G Precio unit. neto
             { width: 6.5 },  // H Cant.
             { width: 13.0 }, // I Total neto
