@@ -2442,6 +2442,86 @@
         padding: 14px;
       }
     }
+
+    .man-item-card.is-paste-target {
+      border-color: #60a5fa !important;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.14);
+    }
+    .man-img-dropzone {
+      border: 2px dashed #93c5fd;
+      background: #eff6ff;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .man-img-dropzone:hover,
+    .man-img-dropzone:focus-visible,
+    .man-img-dropzone.dragover {
+      border-color: var(--blue);
+      background: #dbeafe;
+      outline: none;
+    }
+    .man-img-dropzone.has-image {
+      border-style: solid;
+      border-color: #cbd5e1;
+      background: #ffffff;
+      padding: 8px 10px;
+      justify-content: flex-start;
+      text-align: left;
+    }
+    .man-img-dropzone.has-image:hover,
+    .man-img-dropzone.has-image:focus-visible,
+    .man-img-dropzone.has-image.dragover {
+      border-color: var(--blue);
+      background: #eff6ff;
+    }
+    .man-img-dz-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+    .man-img-dz-sub {
+      font-size: 0.74rem;
+      color: #3b82f6;
+      margin-top: 2px;
+    }
+    .man-img-filled {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .man-img-filled img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      background: #fff;
+      cursor: zoom-in;
+      flex-shrink: 0;
+    }
+    .man-img-meta {
+      min-width: 0;
+      flex: 1;
+    }
+    .man-img-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #1f2937;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .man-img-state {
+      font-size: 0.72rem;
+      color: #4b5563;
+    }
   </style>
 </head>
 <body>
@@ -4025,6 +4105,7 @@ function limpiezaGeneral() {
     }
 
     let MAN_CARD_SEQ = 0;
+    let MAN_ACTIVE_CARD_ID = null;
 
     function escaparAttrManual(v) {
       return String(v || "")
@@ -4059,7 +4140,7 @@ function limpiezaGeneral() {
 
     function crearTarjetaManualHTML(id, margenDefault) {
       return `
-        <div class="man-item-card" data-man-id="${id}" style="border:1px solid #cbd5e1;border-radius:10px;padding:12px;background:#f8fafc;display:flex;flex-direction:column;gap:10px;">
+        <div class="man-item-card" data-man-id="${id}" onfocusin="activarTarjetaManual('${id}')" onmousedown="activarTarjetaManual('${id}')" style="border:1px solid #cbd5e1;border-radius:10px;padding:12px;background:#f8fafc;display:flex;flex-direction:column;gap:10px;">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #e2e8f0;padding-bottom:6px;">
             <strong class="man-card-num" style="font-size:0.92rem;color:#0f172a;">Producto #1</strong>
             <button type="button" class="btn btn-danger-ghost btn-sm man-card-remove" onclick="eliminarTarjetaManual('${id}')" title="Quitar este producto">✕ Quitar</button>
@@ -4077,11 +4158,7 @@ function limpiezaGeneral() {
           <div class="input-group">
             <label for="man-desc-${id}">Descripción técnica</label>
             <textarea id="man-desc-${id}" class="man-desc" rows="2" placeholder="Detalle completo del producto o servicio..."></textarea>
-          </div>
-          <div class="input-group">
-            <label for="man-mecanico-${id}">Mecánico / Área (Opcional — para separar hojas Excel)</label>
-            <input type="text" id="man-mecanico-${id}" class="man-mecanico" list="mecanicos-list" placeholder="Ej: LEANDRO ROJAS / PARA TALLER" />
-          </div>
+          </div>          
           <div class="modal-grid-2">
             <div class="input-group">
               <label for="man-costo-${id}">Costo Neto (CLP, opcional)</label>
@@ -4104,15 +4181,38 @@ function limpiezaGeneral() {
           </div>
           <div id="man-cost-preview-${id}" class="cost-preview-box man-cost-preview" style="display:none;"></div>
           <div class="input-group">
-            <label for="man-img-${id}">Imagen del producto (Opcional)</label>
-            <div class="auto-field-row center">
-              <input type="file" id="man-img-${id}" class="man-img" accept="image/*" style="flex:1;" onchange="previsualizarImgManual(event, '${id}')" />
-              <img id="man-img-preview-${id}" src="" alt="" style="display:none;width:48px;height:48px;object-fit:contain;border:1px solid #d1d5db;border-radius:6px;background:#fff;" />
-              <button type="button" id="man-img-clear-${id}" class="btn-icon-clear" style="display:none;" onclick="limpiarImgManual('${id}')" title="Quitar imagen">×</button>
+            <label>Imagen del producto (Opcional — 1 imagen, sin IA)</label>
+            <input type="file" id="man-img-${id}" class="man-img" accept="image/*" hidden onchange="previsualizarImgManual(event, '${id}')" />
+            <div id="man-img-dropzone-${id}" class="man-img-dropzone" role="button" tabindex="0"
+              onclick="clicZonaImgManual('${id}')"
+              onkeydown="teclaZonaImgManual(event, '${id}')"
+              ondragenter="dragZonaImgManual(event, '${id}', true)"
+              ondragover="dragZonaImgManual(event, '${id}', true)"
+              ondragleave="dragZonaImgManual(event, '${id}', false)"
+              ondrop="dropZonaImgManual(event, '${id}')">
+              <div id="man-img-empty-${id}">
+                <div class="man-img-dz-title">📎 Haz clic para subir, arrastra una imagen o pega con Ctrl+V</div>
+                <div class="man-img-dz-sub">1 imagen por producto (PNG, JPG, WebP) · Sin análisis IA</div>
+              </div>
+              <div id="man-img-filled-${id}" class="man-img-filled" style="display:none;">
+                <img id="man-img-preview-${id}" src="" alt="Vista previa" onclick="event.stopPropagation(); verImgManual('${id}')" title="Clic para ampliar" />
+                <div class="man-img-meta">
+                  <div class="man-img-name" id="man-img-name-${id}">imagen.png</div>
+                  <div class="man-img-state">Imagen lista · Haz clic o pega Ctrl+V para reemplazar</div>
+                </div>
+                <button type="button" id="man-img-clear-${id}" class="btn-icon-clear" onclick="event.stopPropagation(); limpiarImgManual('${id}')" title="Quitar imagen">×</button>
+              </div>
             </div>
           </div>
         </div>
       `;
+    }
+
+    function activarTarjetaManual(id) {
+      MAN_ACTIVE_CARD_ID = id;
+      document.querySelectorAll("#man-items-container .man-item-card").forEach(c => {
+        c.classList.toggle("is-paste-target", c.dataset.manId === id);
+      });
     }
 
     function agregarTarjetaManual() {
@@ -4123,8 +4223,13 @@ function limpiezaGeneral() {
       const margenDefault = obtenerMargenDefaultManual();
       container.insertAdjacentHTML("beforeend", crearTarjetaManualHTML(id, margenDefault));
       actualizarContadorManual();
-      const descEl = document.getElementById(`man-desc-${id}`);
-      if (descEl && MAN_CARD_SEQ > 1) descEl.focus();
+      activarTarjetaManual(id);
+      if (MAN_CARD_SEQ > 1) {
+        const card = container.querySelector(`.man-item-card[data-man-id="${id}"]`);
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        const descEl = document.getElementById(`man-desc-${id}`);
+        if (descEl) descEl.focus();
+      }
     }
 
     function eliminarTarjetaManual(id) {
@@ -4134,6 +4239,11 @@ function limpiezaGeneral() {
       if (total <= 1) return;
       card.remove();
       actualizarContadorManual();
+      if (MAN_ACTIVE_CARD_ID === id) {
+        const restantes = document.querySelectorAll("#man-items-container .man-item-card");
+        const ultima = restantes[restantes.length - 1];
+        if (ultima) activarTarjetaManual(ultima.dataset.manId);
+      }
     }
 
     function recalcularManualDesdeMargen(id) {
@@ -4183,31 +4293,102 @@ function limpiezaGeneral() {
       }
     }
 
-    function previsualizarImgManual(event, id) {
-      const file = event?.target?.files?.[0];
-      const card = id ? document.querySelector(`.man-item-card[data-man-id="${id}"]`) : event?.target?.closest(".man-item-card");
+    function clicZonaImgManual(id) {
+      activarTarjetaManual(id);
+      const inp = document.getElementById(`man-img-${id}`);
+      if (inp) inp.click();
+    }
+
+    function teclaZonaImgManual(event, id) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        clicZonaImgManual(id);
+      }
+    }
+
+    function dragZonaImgManual(event, id, activo) {
+      event.preventDefault();
+      event.stopPropagation();
+      const dz = document.getElementById(`man-img-dropzone-${id}`);
+      if (!dz) return;
+      if (activo) {
+        dz.classList.add("dragover");
+        activarTarjetaManual(id);
+      } else if (!dz.contains(event.relatedTarget)) {
+        dz.classList.remove("dragover");
+      }
+    }
+
+    function dropZonaImgManual(event, id) {
+      event.preventDefault();
+      event.stopPropagation();
+      const dz = document.getElementById(`man-img-dropzone-${id}`);
+      if (dz) dz.classList.remove("dragover");
+      const file = event.dataTransfer && event.dataTransfer.files ? event.dataTransfer.files[0] : null;
+      if (file) aplicarArchivoImgManual(file, id);
+    }
+
+    function aplicarArchivoImgManual(file, id, origen = "cargada") {
+      const card = id ? document.querySelector(`.man-item-card[data-man-id="${id}"]`) : document.querySelector(".man-item-card");
       if (!file || !card) return;
+      if (!file.type || !file.type.startsWith("image/")) {
+        if (typeof showToast === "function") showToast("Selecciona o pega un archivo de imagen (PNG, JPG, WebP)");
+        return;
+      }
       const reader = new FileReader();
       reader.onload = e => {
-        card.dataset.imgDataUrl = e.target.result || "";
-        const prev = card.querySelector("img");
-        const clr = card.querySelector(".btn-icon-clear");
-        if (prev) { prev.src = card.dataset.imgDataUrl; prev.style.display = "block"; }
-        if (clr) clr.style.display = "inline-flex";
+        const dataUrl = e.target.result || "";
+        card.dataset.imgDataUrl = dataUrl;
+        const cid = card.dataset.manId;
+        const dz = document.getElementById(`man-img-dropzone-${cid}`);
+        const empty = document.getElementById(`man-img-empty-${cid}`);
+        const filled = document.getElementById(`man-img-filled-${cid}`);
+        const prev = document.getElementById(`man-img-preview-${cid}`);
+        const nameEl = document.getElementById(`man-img-name-${cid}`);
+        const input = document.getElementById(`man-img-${cid}`);
+        if (prev) prev.src = dataUrl;
+        if (nameEl) nameEl.textContent = file.name && file.name !== "image.png" ? file.name : "imagen.png";
+        if (empty) empty.style.display = "none";
+        if (filled) filled.style.display = "flex";
+        if (dz) dz.classList.add("has-image");
+        if (input) input.value = "";
+        activarTarjetaManual(cid);
+        if (origen === "pegada" && typeof showToast === "function") {
+          const num = card.querySelector(".man-card-num")?.textContent || "producto";
+          showToast(`Imagen pegada en ${num}`);
+        }
       };
       reader.readAsDataURL(file);
+    }
+
+    function verImgManual(id) {
+      const card = id ? document.querySelector(`.man-item-card[data-man-id="${id}"]`) : null;
+      if (!card || !card.dataset.imgDataUrl) return;
+      const num = card.querySelector(".man-card-num")?.textContent || "Imagen del producto";
+      if (typeof verImagen === "function") verImagen(card.dataset.imgDataUrl, num);
+    }
+
+    function previsualizarImgManual(event, id) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      aplicarArchivoImgManual(file, id);
     }
 
     function limpiarImgManual(id) {
       const card = id ? document.querySelector(`.man-item-card[data-man-id="${id}"]`) : document.querySelector(".man-item-card");
       if (!card) return;
       card.dataset.imgDataUrl = "";
-      const input = card.querySelector(".man-img");
-      const prev = card.querySelector("img");
-      const clr = card.querySelector(".btn-icon-clear");
+      const cid = card.dataset.manId;
+      const dz = document.getElementById(`man-img-dropzone-${cid}`);
+      const empty = document.getElementById(`man-img-empty-${cid}`);
+      const filled = document.getElementById(`man-img-filled-${cid}`);
+      const prev = document.getElementById(`man-img-preview-${cid}`);
+      const input = document.getElementById(`man-img-${cid}`);
       if (input) input.value = "";
-      if (prev) { prev.src = ""; prev.style.display = "none"; }
-      if (clr) clr.style.display = "none";
+      if (prev) prev.src = "";
+      if (filled) filled.style.display = "none";
+      if (empty) empty.style.display = "block";
+      if (dz) dz.classList.remove("has-image");
     }
 
     function abrirModalManual() {
@@ -4241,8 +4422,7 @@ function limpiezaGeneral() {
         }
         const code = (card.querySelector(".man-code")?.value || "").trim() || "SIN CÓDIGO";
         const brand = (card.querySelector(".man-brand")?.value || "").trim() || "";
-        const rawMec = card.querySelector(".man-mecanico")?.value || "";
-        const mecanico = typeof normalizarMecanico === "function" ? normalizarMecanico(rawMec) : rawMec.trim();
+        const mecanico = "";
         const costoNeto = Math.max(0, Math.round(parseFloat(card.querySelector(".man-costo")?.value) || 0));
         const price = Math.max(0, Math.round(parseFloat(card.querySelector(".man-price")?.value) || 0));
         const qty = Math.max(1, parseInt(card.querySelector(".man-qty")?.value, 10) || 1);
@@ -7721,19 +7901,37 @@ function limpiezaGeneral() {
 
       document.addEventListener("paste", ev => {
         const modalShot = document.getElementById("modal-pantallazo");
+        const modalManual = document.getElementById("modal-manual");
+        const modalAuto = document.getElementById("modal-auto");
         const modalCrop = document.getElementById("modal-crop-editor");
         const modalImg = document.getElementById("modal-img");
         const modalDlg = document.getElementById("modal-dialog");
-        if (!modalShot || !modalShot.classList.contains("open")) return;
         if ((modalCrop && modalCrop.classList.contains("open")) ||
             (modalImg && modalImg.classList.contains("open")) ||
             (modalDlg && modalDlg.classList.contains("open"))) return;
 
         const items = ev.clipboardData && ev.clipboardData.items ? Array.from(ev.clipboardData.items) : [];
         const imgs = items.filter(it => it.type && it.type.startsWith("image/")).map(it => it.getAsFile()).filter(Boolean);
-        if (imgs.length > 0) {
+        if (imgs.length === 0) return;
+
+        if (modalShot && modalShot.classList.contains("open")) {
           ev.preventDefault();
           agregarArchivosPantallazo(imgs);
+        } else if (modalManual && modalManual.classList.contains("open") &&
+                   !(modalAuto && modalAuto.classList.contains("open"))) {
+          const enCampoTexto = ev.target && ev.target.closest && ev.target.closest("input[type='text'], input[type='number'], textarea");
+          const tieneTexto = ev.clipboardData && ev.clipboardData.getData("text/plain");
+          if (enCampoTexto && tieneTexto) return;
+
+          ev.preventDefault();
+          const cardDesdeFoco = ev.target && ev.target.closest ? ev.target.closest("#man-items-container .man-item-card") : null;
+          let targetId = cardDesdeFoco ? cardDesdeFoco.dataset.manId : MAN_ACTIVE_CARD_ID;
+          if (!targetId || !document.querySelector(`#man-items-container .man-item-card[data-man-id="${targetId}"]`)) {
+            const cards = Array.from(document.querySelectorAll("#man-items-container .man-item-card"));
+            const sinImg = cards.find(c => !c.dataset.imgDataUrl);
+            targetId = (sinImg || cards[cards.length - 1])?.dataset.manId;
+          }
+          if (targetId) aplicarArchivoImgManual(imgs[0], targetId, "pegada");
         }
       });
 
